@@ -1,0 +1,15 @@
+import cv2, numpy as np, sys
+im=cv2.imread(sys.argv[1]); print(im.shape)
+d=cv2.fastNlMeansDenoisingColored(im,None,4,4,7,21)
+up=cv2.resize(d,None,fx=2,fy=2,interpolation=cv2.INTER_LANCZOS4)
+lab=cv2.cvtColor(up,cv2.COLOR_BGR2LAB); l,a,b=cv2.split(lab)
+l=cv2.createCLAHE(clipLimit=1.3,tileGridSize=(8,8)).apply(l)
+up=cv2.cvtColor(cv2.merge([l,a,b]),cv2.COLOR_LAB2BGR)
+bl=cv2.GaussianBlur(up,(0,0),2.2); sh=cv2.addWeighted(up,1.55,bl,-0.55,0)
+bl2=cv2.GaussianBlur(sh,(0,0),0.8); sh=cv2.addWeighted(sh,1.3,bl2,-0.3,0)
+hsv=cv2.cvtColor(sh,cv2.COLOR_BGR2HSV).astype(np.float32); hsv[...,1]*=1.08
+sh=cv2.cvtColor(np.clip(hsv,0,255).astype(np.uint8),cv2.COLOR_HSV2BGR)
+cv2.imwrite(sys.argv[2],sh,[cv2.IMWRITE_JPEG_QUALITY,95])
+h=up.shape[0]; crop=lambda x:cv2.resize(x[int(h*.22):int(h*.55),int(x.shape[1]*.2):int(x.shape[1]*.75)],(600,560))
+orig=cv2.resize(im,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
+cv2.imwrite(sys.argv[3],np.hstack([crop(orig),crop(sh)]))
