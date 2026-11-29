@@ -25,3 +25,4 @@ edit/**/*.mp4
 edit/parts/
 edit/monk/*.json
 !edit/monk/plan.json
+edit/*.jpg
