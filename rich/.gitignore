@@ -6,3 +6,4 @@ models/
 node_modules
 assets/receipts/
 assets/stock/
+__pycache__/
