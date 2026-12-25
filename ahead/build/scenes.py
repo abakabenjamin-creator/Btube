@@ -260,7 +260,7 @@ a = wt(4, 'five')
 overlays.append(dict(t0=round(a, 2), t1=round(lend(4) - 0.4, 2), els=[dict(type='marks', at=a, x=960, y=70, n=5, active=0, stagger=0.12, small=True)]))
 # close: comment bubble above his shoulder
 a = wt(35, 'Then')
-overlays.append(dict(t0=round(a, 2), t1=round(E['duration'] + 1.6, 2), els=[dict(type='bubble', at=a, x=1240, y=300, w=560,
+overlays.append(dict(t0=round(a, 2), t1=round(E['duration'] + 1.4, 2), els=[dict(type='bubble', at=a, x=1240, y=300, w=560,
     str='Tell me in the comments what you wrote.')]))
 
 # =============== side view: pushed left, words spat out letter by letter ===============
@@ -336,11 +336,11 @@ for c in cards:
     for e in c['els']:
         if e['type'] == 'calc':
             for st in e['seq']: sfx.append(('tap', st[0]))
-END = round(E['duration'] + 1.8, 2)
+END = round(E['duration'] + 1.4, 2)
 S = dict(duration=END, broll=broll, images=[RC + n + '.png' for n in PROOFS] + [RC + n + '_z.png' for n in PROOFS], cards=cards,
          overlays=overlays, captions=[], sides=[], chapters=[], thoughts=thoughts, end=None, fadeout=END - 0.8)
 json.dump(S, open(f'{ROOT}/build/scenes.json', 'w'), indent=0)
-json.dump(dict(broll=broll, slide=SLIDES, push=PUSHES, pushp=PUSH, punch=PUNCH, close=[round(P[35]['start'], 2), round(E['duration'] + 1.8, 2)]), open(f'{ROOT}/build/broll.json', 'w'), indent=0)
+json.dump(dict(broll=broll, slide=SLIDES, push=PUSHES, pushp=PUSH, punch=PUNCH, close=[round(P[35]['start'], 2), round(E['duration'] + 1.4, 2)]), open(f'{ROOT}/build/broll.json', 'w'), indent=0)
 json.dump(dict(sfx=sorted(sfx, key=lambda x: x[1]), reveals=REVEALS, cold_end=lend(4), end=END), open(f'{ROOT}/build/sound.json', 'w'), indent=0)
 vo = sum(P[i]['out'] - P[i]['in_'] for i in P if P[i]['src'] == 'V')
 print(f"cards {len(cards)} ({sum(c['t1'] - c['t0'] for c in cards):.0f}s) entrances {[c['enter'] for c in cards]}")
