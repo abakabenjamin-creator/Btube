@@ -241,7 +241,7 @@ function drawMap(e, t) {
 function drawPill(label, t, a0, compact) {   // template chapter pill: frosted glass, top-left
   const p = ease(prog(t, a0, 0.45)); if (p <= 0) return;
   font(36, 800); const tw = g.measureText(label).width; SHADOW = true;
-  const x = compact ? 36 : 60, y = (compact ? 40 : 96) - (1 - p) * 14, w = compact ? tw + 56 : 350, h = 62; g.globalAlpha = p;
+  const x = compact ? 36 : 60, y = (compact ? 40 : 96) - (1 - p) * 14, w = compact ? tw + 56 : Math.max(350, tw + 72), h = 62; g.globalAlpha = p;
   glass(x, y, w, h, h / 2, null);
   g.fillStyle = C.white; g.textBaseline = 'middle'; shadowOn(0.9); g.fillText(label, x + (w - tw) / 2, y + h / 2 + 2); shadowOff();
   g.textBaseline = 'alphabetic'; g.globalAlpha = 1;

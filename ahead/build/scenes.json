@@ -1605,7 +1605,7 @@
 },
 {
 "t0": 338.5,
-"t1": 346.71,
+"t1": 349.42,
 "els": [
 {
 "type": "text",
@@ -4307,62 +4307,6 @@
 ]
 },
 {
-"t0": 346.86,
-"t1": 348.04,
-"upper": true,
-"pos": "c",
-"words": [
-{
-"w": "and",
-"t": 346.86,
-"key": false,
-"gkey": false
-},
-{
-"w": "eighty",
-"t": 347.08,
-"key": false,
-"gkey": false
-},
-{
-"w": "hours.",
-"t": 347.31,
-"key": false,
-"gkey": false
-}
-],
-"broll": true,
-"size": 66
-},
-{
-"t0": 348.37,
-"t1": 349.27,
-"upper": true,
-"pos": "c",
-"words": [
-{
-"w": "On",
-"t": 348.37,
-"key": false,
-"gkey": false
-},
-{
-"w": "one",
-"t": 348.57,
-"key": false,
-"gkey": false
-},
-{
-"w": "thing!",
-"t": 348.91,
-"key": true,
-"gkey": false
-}
-],
-"broll": true,
-"size": 66
-},
-{
 "t0": 356.21,
 "t1": 357.05,
 "upper": true,
@@ -6980,11 +6924,13 @@
 "body": [
 {
 "str": "Know what *ahead* means",
+"span": 0.45,
 "at": 89.25
 },
 {
 "str": "for *you*",
-"at": 91.58
+"span": 0.45,
+"at": 91.23
 }
 ]
 },
@@ -6995,11 +6941,13 @@
 "body": [
 {
 "str": "Buy yourself",
-"at": 197.29
+"span": 0.45,
+"at": 196.79
 },
 {
 "str": "some *room*",
-"at": 197.79
+"span": 0.45,
+"at": 197.24
 }
 ]
 },
@@ -7010,10 +6958,12 @@
 "body": [
 {
 "str": "Get good at something",
+"span": 0.45,
 "at": 301.85
 },
 {
 "str": "people *pay* for",
+"span": 0.45,
 "at": 302.55
 }
 ]
@@ -7025,10 +6975,12 @@
 "body": [
 {
 "str": "Own *something*",
+"span": 0.45,
 "at": 372.83
 },
 {
 "str": "Even if it's small",
+"span": 0.45,
 "at": 373.46
 }
 ]
@@ -7040,11 +6992,13 @@
 "body": [
 {
 "str": "One small *promise*",
+"span": 0.45,
 "at": 498.21
 },
 {
 "str": "The one I'm fighting with",
-"at": 499.94
+"span": 0.45,
+"at": 499.65
 }
 ]
 },
@@ -7054,23 +7008,28 @@
 "heading": "The five",
 "body": [
 {
-"str": "Know what *ahead* means",
+"str": "What *ahead* means",
+"span": 0.45,
 "at": 574.37
 },
 {
-"str": "Buy yourself some *room*",
+"str": "Buy some *room*",
+"span": 0.45,
 "at": 575.72
 },
 {
 "str": "Get good at *one* thing",
+"span": 0.45,
 "at": 577.46
 },
 {
 "str": "Own *something*",
+"span": 0.45,
 "at": 579.18
 },
 {
 "str": "The *promise*",
+"span": 0.45,
 "at": 582.38
 }
 ]

@@ -88,7 +88,7 @@ card(15, [T('Start with *$400*', a, 960, 250, 84, weight=900),
           dict(type='line', at=wt(15, 'twenty', 2) - 0.3, x1=930, y1=568, x2=1080, y2=568, color='rgba(255,255,255,0.6)', lw=4),
           T('Then a tire is just a tire.', wt(15, 'But'), 960, 790, 60, weight=800)], a=a, bg=CARD_BG[15])
 # ---- 20: thirty minutes a day
-b = wt(20, 'And', 2) - 0.15
+b = wt(20, 'And', 3) - 0.15
 card(20, [T('[30] minutes a day', wt(20, 'thirty'), 960, 280, 80, weight=900),
           T('every day, for a year', wt(20, 'Every'), 960, 400, 60, weight=700, color=DIM),
           dict(type='num', at=wt(20, 'more'), to=182, suffix='+', x=960, y=650, size=220, color='#00A651', dur=1.4),
@@ -154,7 +154,9 @@ for sd in SIDES:
     a, b = sd['lines']; cue = CUES[a]
     s0 = max(t0(a) + 0.8, wt(a, cue[0]) - 0.6); s1 = s0 + 0.45      # original framing first, then a 0.45 s slide
     end = P[b]['start'] + P[b]['out'] - P[b]['in_']
-    body = [dict(str=line, at=round(max(s1 + 0.25 + 0.5 * k, wt(a, cue[k]) - 0.15), 2)) for k, line in enumerate(sd['body'])]
+    n = len(sd['body'])
+    body = [dict(str=line, span=0.45, at=round(min(max(s1 + 0.25 + 0.5 * k, wt(a, cue[k]) - 0.15), end - 1.2 - 0.45 * (n - 1 - k)), 2))
+            for k, line in enumerate(sd['body'])]
     sides.append(dict(t0=round(s1, 2), t1=round(end + 0.25, 2), heading=sd['heading'], body=body))
     SLIDE.append((round(s0, 2), round(s1, 2), round(end + 0.25, 2)))
 SIDE_LINES = {i for sd in SIDES for i in range(sd['lines'][0], sd['lines'][1] + 1)}

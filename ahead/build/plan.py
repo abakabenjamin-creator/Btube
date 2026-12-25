@@ -22,8 +22,7 @@ SIDES = [
     dict(lines=(17, 17), heading='Thing 3', body=['Get good at something', 'people *pay* for']),
     dict(lines=(22, 22), heading='Thing 4', body=['Own *something*', "Even if it's small"]),
     dict(lines=(29, 29), heading='Thing 5', body=['One small *promise*', "The one I'm fighting with"]),
-    dict(lines=(34, 34), heading='The five', body=['Know what *ahead* means', 'Buy yourself some *room*', 'Get good at *one* thing',
-                                                   'Own *something*', 'The *promise*']),
+    dict(lines=(34, 34), heading='The five', body=['What *ahead* means', 'Buy some *room*', 'Get good at *one* thing', 'Own *something*', 'The *promise*']),
 ]
 # key words (yellow), matched without punctuation
 KEY = {'ahead', 'harder', 'laziness', 'room', 'friday', 'coffee', 'in', 'customer', 'cousin', 'deadlines', 'promise', 'week',
