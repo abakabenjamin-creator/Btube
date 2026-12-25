@@ -59,6 +59,23 @@ for k,p in enumerate(P_):
         pe=[w['e'] for w in SWd if w['e']<=p['in_']+0.02]; ns=[w['s'] for w in SWd if w['s']>=p['out']-0.02]
         if pe: h0=max(0.0,min(h0,p['in_']-(pe[-1]+0.08)))
         if ns: h1=max(0.0,min(h1,(ns[0]-0.08)-p['out']))
+        if p['src']!='V' and nxt is not None and not cont_next:   # presenter line before the voiceover: let his last word release naturally
+            x=A[p['src']]; o=int(p['out']*SR); w=int(0.005*SR); lim=min(int(0.3*SR), int(max(0,(nxt['start']-pend(p))-0.05)*SR))
+            if ns: lim=min(lim,int(max(0,(ns[0]-0.08)-p['out'])*SR))
+            fl=np.percentile(np.abs(x[::50]),20)+1e-6; j=0
+            while j<lim and np.sqrt(np.mean(x[o+j:o+j+w*2]**2))>fl*4: j+=w
+            h1=max(h1,j/SR+0.04 if j else 0)
+        # timestamps lie by up to ~0.2 s: measure on the audio itself, so a handle never catches the tail/onset of another word
+        xs=A[p['src']]; w5=int(0.005*SR); flo=np.percentile(np.abs(xs[::50]),20)+1e-6
+        lvl=lambda t0: np.sqrt(np.mean(xs[max(0,int(t0*SR)):max(0,int(t0*SR))+2*w5]**2))
+        if pe and h0>0:
+            t=pe[-1]
+            while t<p['in_'] and lvl(t)>flo*4: t+=0.005       # previous word still sounding
+            h0=max(0.0,min(h0,p['in_']-(t+0.04)))
+        if ns and h1>0:
+            t=ns[0]
+            while t>p['out'] and lvl(t-0.01)>flo*4: t-=0.005  # next word already starting
+            h1=max(0.0,min(h1,(t-0.04)-p['out']))
     a=int((p['in_']-h0)*SR); b=int((p['out']+h1)*SR); seg=A[p['src']][a:b]*GAIN[p['src']]
     r=np.ones(len(seg))
     if not cont_prev: r[:F]=ramp(F,1)

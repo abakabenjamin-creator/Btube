@@ -3,13 +3,28 @@ V=DR. REP voiceover) by word matching, and lay them out in script order -> build
 import json, re, difflib
 ROOT='/home/user/Btube/rich'
 norm=lambda s: re.sub(r'[^a-z0-9]','',s.lower())
-def toks(s): 
-    s=s.replace('[pause]',' ').replace('-',' ').replace('%',' percent ')
+_O='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_T='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def num2words(n):
+    if n<20: return _O[n]
+    if n<100: return _T[n//10]+('' if n%10==0 else ' '+_O[n%10])
+    if n<1000: return _O[n//100]+' hundred'+('' if n%100==0 else ' '+num2words(n%100))
+    if n<10**6: return num2words(n//1000)+' thousand'+('' if n%1000==0 else ' '+num2words(n%1000))
+    return str(n)
+def spoken(w):   # whisper digits -> the words the script uses ("52." -> "fiftytwo", "20s" -> "twenties", "$500" -> "fivehundreddollars"-ish)
+    x=w.lower().replace(',','')
+    m=re.fullmatch(r'[^0-9]*?(\$?)([0-9]+)(s?)[^0-9a-z]*',x)
+    if not m: return norm(w.replace('%','percent'))
+    n=int(m.group(2)); t=num2words(n).replace(' and ',' ')
+    if m.group(3): t=t[:-1]+'ies' if t.endswith('y') else t+'s'
+    return norm(t)
+def toks(s):
+    s=s.replace('[pause]',' ').replace('%',' percent ')
     return [norm(x) for x in s.split() if norm(x)]
 SRC={'P':json.load(open(f'{ROOT}/src/front_words.json')),'S':json.load(open(f'{ROOT}/src/side_words.json')),
      'V':[dict(w=w['text'],s=w['start_time'],e=w['end_time']) for w in json.load(open(f'{ROOT}/src/vo_words.json'))]}
 for k,W in SRC.items():
-    for w in W: w['n']=norm(w['w'].replace('%','percent'))
+    for w in W: w['n']=spoken(w['w'])
 NUM={'fortyfive':'4','hundred':'','thousand':'','twenty':'20','percent':'percent'}
 lines=open(f'{ROOT}/script.txt').read().strip().split('\n')
 mp={i:s for i,s,_ in json.load(open(f'{ROOT}/work/linemap.json'))}

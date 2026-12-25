@@ -1,5 +1,5 @@
 {
-"duration": 526.35,
+"duration": 526.77,
 "broll": [
 {
 "t0": 14.07,
@@ -147,18 +147,18 @@
 "id": 48394
 },
 {
-"t0": 431.491,
-"t1": 447.878,
+"t0": 431.911,
+"t1": 448.29799999999994,
 "id": 46768
 },
 {
-"t0": 492.52,
-"t1": 496.85,
+"t0": 492.94,
+"t1": 497.27,
 "id": 42716
 },
 {
-"t0": 496.85,
-"t1": 501.01,
+"t0": 497.27,
+"t1": 501.42,
 "id": 47028
 }
 ],
@@ -171,14 +171,14 @@
 ],
 "cards": [
 {
-"t0": 505.95,
-"t1": 508.45,
+"t0": 506.38,
+"t1": 508.88,
 "nopill": true,
 "els": [
 {
 "type": "photo",
 "src": "file:///home/user/Btube/rich/assets/receipts/emerg_z.png",
-"at": 505.955,
+"at": 506.375,
 "x": 0,
 "y": 0,
 "w": 1920,
@@ -190,7 +190,7 @@
 {
 "type": "pill",
 "str": "Source: Bankrate 2026: only 47% could cover a $1,000 emergency",
-"at": 506.10499999999996,
+"at": 506.525,
 "x": 960,
 "y": 1000,
 "size": 34,
@@ -199,14 +199,14 @@
 ]
 },
 {
-"t0": 467.55,
-"t1": 473.44,
+"t0": 467.97,
+"t1": 473.86,
 "nopill": true,
 "els": [
 {
 "type": "photo",
 "src": "file:///home/user/Btube/rich/assets/receipts/apr_z.png",
-"at": 467.548,
+"at": 467.968,
 "x": 0,
 "y": 0,
 "w": 1920,
@@ -218,7 +218,7 @@
 {
 "type": "pill",
 "str": "Source: LendingTree: average credit card rate",
-"at": 467.698,
+"at": 468.118,
 "x": 960,
 "y": 1000,
 "size": 34,
@@ -692,13 +692,13 @@
 ]
 },
 {
-"t0": 431.6,
-"t1": 447.87,
+"t0": 432.02,
+"t1": 448.29,
 "els": [
 {
 "type": "text",
 "str": "Tonight: one piece of paper",
-"at": 431.65099999999995,
+"at": 432.07099999999997,
 "x": 960,
 "y": 210,
 "size": 60,
@@ -708,7 +708,7 @@
 },
 {
 "type": "line",
-"at": 432.751,
+"at": 433.171,
 "x1": 960,
 "y1": 300,
 "x2": 960,
@@ -719,7 +719,7 @@
 {
 "type": "text",
 "str": "{Takes money from you}",
-"at": 435.908,
+"at": 436.328,
 "x": 560,
 "y": 360,
 "size": 46,
@@ -730,7 +730,7 @@
 {
 "type": "text",
 "str": "[Pays you]",
-"at": 440.554,
+"at": 440.974,
 "x": 1360,
 "y": 360,
 "size": 46,
@@ -741,7 +741,7 @@
 {
 "type": "text",
 "str": "Nobody sees it but you.",
-"at": 433.742,
+"at": 434.162,
 "x": 960,
 "y": 920,
 "size": 48,
@@ -3540,852 +3540,852 @@
 "side": "r"
 },
 {
-"t0": 448.14,
-"t1": 450.09999999999997,
+"t0": 448.56,
+"t1": 450.52,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "If",
-"t": 448.14,
+"t": 448.56,
 "key": false,
 "gkey": false
 },
 {
 "w": "that",
-"t": 449.0,
+"t": 449.42,
 "key": false,
 "gkey": false
 },
 {
 "w": "second",
-"t": 449.18,
+"t": 449.6,
 "key": false,
 "gkey": false
 },
 {
 "w": "side",
-"t": 449.54,
+"t": 449.96,
 "key": false,
 "gkey": false
 },
 {
 "w": "is",
-"t": 449.84,
+"t": 450.26,
 "key": false,
 "gkey": false
 },
 {
 "w": "empty,",
-"t": 450.0,
+"t": 450.42,
 "key": true,
 "gkey": false
 }
 ]
 },
 {
-"t0": 450.4,
-"t1": 452.65999999999997,
+"t0": 450.82,
+"t1": 453.08,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "don't",
-"t": 450.4,
+"t": 450.82,
 "key": false,
 "gkey": false
 },
 {
 "w": "panic,",
-"t": 451.18,
+"t": 451.6,
 "key": false,
 "gkey": false
 },
 {
 "w": "and",
-"t": 451.5,
+"t": 451.92,
 "key": false,
 "gkey": false
 },
 {
 "w": "don't",
-"t": 452.18,
+"t": 452.6,
 "key": false,
 "gkey": false
 },
 {
 "w": "beat",
-"t": 452.5,
+"t": 452.92,
 "key": false,
 "gkey": false
 },
 {
 "w": "yourself",
-"t": 452.64,
+"t": 453.06,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 452.96,
-"t1": 454.34,
+"t0": 453.38,
+"t1": 454.76,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "up.",
-"t": 452.96,
+"t": 453.38,
 "key": false,
 "gkey": false
 },
 {
 "w": "Just",
-"t": 453.36,
+"t": 453.78,
 "key": false,
 "gkey": false
 },
 {
 "w": "go",
-"t": 453.92,
-"key": false,
-"gkey": false
-},
-{
-"w": "back",
-"t": 454.12,
-"key": false,
-"gkey": false
-},
-{
-"w": "to",
 "t": 454.34,
 "key": false,
 "gkey": false
 },
 {
+"w": "back",
+"t": 454.54,
+"key": false,
+"gkey": false
+},
+{
+"w": "to",
+"t": 454.76,
+"key": false,
+"gkey": false
+},
+{
 "w": "the",
-"t": 454.5,
+"t": 454.92,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 454.64,
-"t1": 456.08,
+"t0": 455.06,
+"t1": 456.5,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "first",
-"t": 454.64,
+"t": 455.06,
 "key": false,
 "gkey": false
 },
 {
 "w": "side",
-"t": 454.86,
+"t": 455.28,
 "key": false,
 "gkey": false
 },
 {
 "w": "and",
-"t": 455.24,
+"t": 455.66,
 "key": false,
 "gkey": false
 },
 {
 "w": "find",
-"t": 455.5,
+"t": 455.92,
 "key": false,
 "gkey": false
 },
 {
 "w": "one",
-"t": 455.74,
+"t": 456.16,
 "key": false,
 "gkey": false
 },
 {
 "w": "thing",
-"t": 456.1,
+"t": 456.52,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 456.38,
-"t1": 456.78,
+"t0": 456.8,
+"t1": 457.2,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "you",
-"t": 456.38,
+"t": 456.8,
 "key": false,
 "gkey": false
 },
 {
 "w": "don't",
-"t": 456.58,
+"t": 457.0,
 "key": false,
 "gkey": false
 },
 {
 "w": "need.",
-"t": 456.82,
+"t": 457.24,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 457.08,
-"t1": 458.46,
+"t0": 457.5,
+"t1": 458.88,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "It",
-"t": 457.08,
+"t": 457.5,
 "key": false,
 "gkey": false
 },
 {
 "w": "doesn't",
-"t": 457.7,
+"t": 458.12,
 "key": false,
 "gkey": false
 },
 {
 "w": "have",
-"t": 457.98,
+"t": 458.4,
 "key": false,
 "gkey": false
 },
 {
 "w": "to",
-"t": 458.18,
+"t": 458.6,
 "key": false,
 "gkey": false
 },
 {
 "w": "be",
-"t": 458.32,
+"t": 458.74,
 "key": false,
 "gkey": false
 },
 {
 "w": "something",
-"t": 458.46,
+"t": 458.88,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 458.76,
-"t1": 460.34,
+"t0": 459.18,
+"t1": 460.76,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "you",
-"t": 458.76,
+"t": 459.18,
 "key": false,
 "gkey": false
 },
 {
 "w": "hate.",
-"t": 458.98,
+"t": 459.4,
 "key": false,
 "gkey": false
 },
 {
 "w": "You",
-"t": 459.3,
+"t": 459.72,
 "key": false,
 "gkey": false
 },
 {
 "w": "can",
-"t": 459.9,
+"t": 460.32,
 "key": false,
 "gkey": false
 },
 {
 "w": "love",
-"t": 460.08,
+"t": 460.5,
 "key": false,
 "gkey": false
 },
 {
 "w": "it,",
-"t": 460.36,
+"t": 460.78,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 460.64,
-"t1": 461.59999999999997,
+"t0": 461.06,
+"t1": 462.02,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "like",
-"t": 460.64,
+"t": 461.06,
 "key": false,
 "gkey": false
 },
 {
 "w": "me",
-"t": 461.02,
+"t": 461.44,
 "key": false,
 "gkey": false
 },
 {
 "w": "and",
-"t": 461.28,
+"t": 461.7,
 "key": false,
 "gkey": false
 },
 {
 "w": "my",
-"t": 461.4,
+"t": 461.82,
 "key": false,
 "gkey": false
 },
 {
 "w": "shoes,",
-"t": 461.58,
+"t": 462.0,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 461.9,
-"t1": 463.32,
+"t0": 462.32,
+"t1": 463.74,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "and",
-"t": 461.9,
+"t": 462.32,
 "key": false,
 "gkey": false
 },
 {
 "w": "still",
-"t": 462.54,
+"t": 462.96,
 "key": false,
 "gkey": false
 },
 {
 "w": "not",
-"t": 462.86,
+"t": 463.28,
 "key": false,
 "gkey": false
 },
 {
 "w": "need",
-"t": 463.1,
+"t": 463.52,
 "key": false,
 "gkey": false
 },
 {
 "w": "it",
-"t": 463.3,
+"t": 463.72,
 "key": false,
 "gkey": false
 },
 {
 "w": "right",
-"t": 463.48,
+"t": 463.9,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 463.62,
-"t1": 465.78,
+"t0": 464.04,
+"t1": 466.2,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "now.",
-"t": 463.62,
+"t": 464.04,
 "key": false,
 "gkey": false
 },
 {
 "w": "Then",
-"t": 464.2,
+"t": 464.62,
 "key": false,
 "gkey": false
 },
 {
 "w": "take",
-"t": 464.78,
+"t": 465.2,
 "key": false,
 "gkey": false
 },
 {
 "w": "that",
-"t": 465.04,
+"t": 465.46,
 "key": false,
 "gkey": false
 },
 {
 "w": "money",
-"t": 465.28,
+"t": 465.7,
 "key": false,
 "gkey": false
 },
 {
 "w": "and",
-"t": 465.54,
+"t": 465.96,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 466.08,
-"t1": 467.33,
+"t0": 466.5,
+"t1": 467.75,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "send",
-"t": 466.08,
+"t": 466.5,
 "key": false,
 "gkey": false
 },
 {
 "w": "it",
-"t": 466.34,
+"t": 466.76,
 "key": false,
 "gkey": false
 },
 {
 "w": "somewhere",
-"t": 466.48,
+"t": 466.9,
 "key": false,
 "gkey": false
 },
 {
 "w": "useful.",
-"t": 466.84,
+"t": 467.26,
 "key": true,
 "gkey": false
 }
 ]
 },
 {
-"t0": 501.21,
-"t1": 502.71,
+"t0": 501.63,
+"t1": 503.14,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "But",
-"t": 501.21,
+"t": 501.63,
 "key": false,
 "gkey": false
 },
 {
 "w": "when",
-"t": 502.0,
+"t": 502.42,
 "key": false,
 "gkey": false
 },
 {
 "w": "you're",
-"t": 502.13,
+"t": 502.56,
 "key": false,
 "gkey": false
 },
 {
 "w": "driving",
-"t": 502.31,
+"t": 502.74,
 "key": false,
 "gkey": false
 },
 {
 "w": "home,",
-"t": 502.6,
+"t": 503.01,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 503.01,
-"t1": 505.40999999999997,
+"t0": 503.44,
+"t1": 505.83,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "ask",
-"t": 503.01,
+"t": 503.44,
 "key": false,
 "gkey": false
 },
 {
 "w": "yourself,",
-"t": 503.56,
+"t": 503.98,
 "key": false,
 "gkey": false
 },
 {
 "w": "\"If",
-"t": 504.0,
+"t": 504.42,
 "key": false,
 "gkey": false
 },
 {
 "w": "my",
-"t": 504.77,
+"t": 505.19,
 "key": false,
 "gkey": false
 },
 {
 "w": "paycheck",
-"t": 504.98,
+"t": 505.39,
 "key": false,
 "gkey": false
 },
 {
 "w": "stopped",
-"t": 505.33,
+"t": 505.75,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 505.71,
-"t1": 507.18,
+"t0": 506.13,
+"t1": 507.59,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "today,",
-"t": 505.71,
+"t": 506.13,
 "key": false,
 "gkey": false
 },
 {
 "w": "how",
-"t": 506.21,
+"t": 506.63,
 "key": false,
 "gkey": false
 },
 {
 "w": "long",
-"t": 506.81,
+"t": 507.24,
 "key": false,
 "gkey": false
 },
 {
 "w": "would",
-"t": 507.04,
+"t": 507.45,
 "key": false,
 "gkey": false
 },
 {
 "w": "I",
-"t": 507.21,
+"t": 507.63,
 "key": false,
 "gkey": false
 },
 {
 "w": "be",
-"t": 507.33,
+"t": 507.75,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 507.48,
-"t1": 508.90999999999997,
+"t0": 507.89,
+"t1": 509.33,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "okay?\"",
-"t": 507.48,
+"t": 507.89,
 "key": true,
 "gkey": false
 },
 {
 "w": "And",
-"t": 508.56,
+"t": 508.98,
 "key": false,
 "gkey": false
 },
 {
 "w": "if",
-"t": 508.65,
+"t": 509.07,
 "key": false,
 "gkey": false
 },
 {
 "w": "you",
-"t": 508.77,
+"t": 509.19,
 "key": false,
 "gkey": false
 },
 {
 "w": "don't",
-"t": 508.88,
+"t": 509.3,
 "key": false,
 "gkey": false
 },
 {
 "w": "like",
-"t": 509.07,
+"t": 509.5,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 509.21,
-"t1": 510.59,
+"t0": 509.63,
+"t1": 511.01,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "the",
-"t": 509.21,
+"t": 509.63,
 "key": false,
 "gkey": false
 },
 {
 "w": "answer,",
-"t": 509.38,
+"t": 509.8,
 "key": false,
 "gkey": false
 },
 {
 "w": "that's",
-"t": 509.74,
+"t": 510.15,
 "key": false,
 "gkey": false
 },
 {
 "w": "fine.",
-"t": 510.45,
+"t": 510.88,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 512.12,
-"t1": 513.4000000000001,
+"t0": 512.53,
+"t1": 513.82,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "I",
-"t": 512.12,
+"t": 512.53,
 "key": false,
 "gkey": false
 },
 {
 "w": "spent",
-"t": 512.63,
+"t": 513.05,
 "key": false,
 "gkey": false
 },
 {
 "w": "a",
-"t": 512.84,
+"t": 513.25,
 "key": false,
 "gkey": false
 },
 {
 "w": "lot",
-"t": 513.01,
+"t": 513.43,
 "key": false,
 "gkey": false
 },
 {
 "w": "of",
-"t": 513.32,
+"t": 513.74,
 "key": false,
 "gkey": false
 },
 {
 "w": "years",
-"t": 513.46,
+"t": 513.88,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 513.7,
-"t1": 514.47,
+"t0": 514.12,
+"t1": 514.9000000000001,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "trying",
-"t": 513.7,
+"t": 514.12,
 "key": false,
 "gkey": false
 },
 {
 "w": "to",
-"t": 514.01,
+"t": 514.43,
 "key": false,
 "gkey": false
 },
 {
 "w": "be",
-"t": 514.17,
+"t": 514.6,
 "key": false,
 "gkey": false
 },
 {
 "w": "Rich.",
-"t": 514.32,
+"t": 514.74,
 "key": true,
 "gkey": false
 }
 ]
 },
 {
-"t0": 514.77,
-"t1": 516.9200000000001,
+"t0": 515.2,
+"t1": 517.33,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "These",
-"t": 514.77,
+"t": 515.2,
 "key": false,
 "gkey": false
 },
 {
 "w": "days,",
-"t": 515.41,
+"t": 515.84,
 "key": false,
 "gkey": false
 },
 {
 "w": "I'm",
-"t": 516.05,
+"t": 516.48,
 "key": false,
 "gkey": false
 },
 {
 "w": "working",
-"t": 516.53,
+"t": 516.96,
 "key": false,
 "gkey": false
 },
 {
 "w": "on",
-"t": 516.75,
+"t": 517.17,
 "key": false,
 "gkey": false
 },
 {
 "w": "being",
-"t": 517.01,
+"t": 517.43,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 517.22,
-"t1": 518.94,
+"t0": 517.63,
+"t1": 519.35,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "Freedom.",
-"t": 517.22,
+"t": 517.63,
 "key": true,
 "gkey": false
 },
 {
 "w": "So",
-"t": 517.72,
+"t": 518.13,
 "key": false,
 "gkey": false
 },
 {
 "w": "which",
-"t": 518.6,
+"t": 519.01,
 "key": false,
 "gkey": false
 },
 {
 "w": "one",
-"t": 518.77,
+"t": 519.2,
 "key": false,
 "gkey": false
 },
 {
 "w": "do",
-"t": 519.0,
+"t": 519.41,
 "key": false,
 "gkey": false
 },
 {
 "w": "you",
-"t": 519.15,
+"t": 519.58,
 "key": false,
 "gkey": false
 }
 ]
 },
 {
-"t0": 519.24,
-"t1": 520.35,
+"t0": 519.65,
+"t1": 520.76,
 "upper": true,
 "pos": "c",
 "words": [
 {
 "w": "want",
-"t": 519.24,
+"t": 519.65,
 "key": false,
 "gkey": false
 },
 {
 "w": "to",
-"t": 519.41,
+"t": 519.84,
 "key": false,
 "gkey": false
 },
 {
 "w": "be,",
-"t": 519.58,
+"t": 520.0,
 "key": false,
 "gkey": false
 },
 {
 "w": "my",
-"t": 519.72,
+"t": 520.13,
 "key": false,
 "gkey": false
 },
 {
 "w": "friend?",
-"t": 519.89,
+"t": 520.32,
 "key": true,
 "gkey": false
 }
@@ -4477,17 +4477,17 @@
 "label": "Freedom"
 },
 {
-"t": 431.59,
+"t": 432.01,
 "label": "Tonight"
 }
 ],
 "end": {
-"t0": 520.8549999999999,
+"t0": 521.275,
 "els": [
 {
 "type": "text",
 "str": "Rich or *Freedom*?",
-"at": 521.1549999999999,
+"at": 521.5749999999999,
 "x": 960,
 "y": 380,
 "size": 84,
@@ -4498,7 +4498,7 @@
 {
 "type": "text",
 "str": "Which one do you want to be? Tell me in the comments.",
-"at": 521.6549999999999,
+"at": 522.0749999999999,
 "x": 960,
 "y": 500,
 "size": 46,
@@ -4510,7 +4510,7 @@
 {
 "type": "text",
 "str": "Tonight: draw the line. Find one thing to cut.",
-"at": 522.2549999999999,
+"at": 522.675,
 "x": 960,
 "y": 650,
 "size": 54,

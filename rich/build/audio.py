@@ -6,7 +6,7 @@ from scipy.ndimage import uniform_filter1d
 from scipy.io import wavfile
 ROOT='/home/user/Btube/rich'; SR=48000
 S=json.load(open(f'{ROOT}/build/scenes.json')); DUR=S['duration']; N=int(DUR*SR)
-sr,d=wavfile.read(f'{ROOT}/work/dialog.wav'); d=d.astype(float)/32768; d=np.pad(d,(0,max(0,N-len(d))))[:N]
+sr,d=wavfile.read(f'{ROOT}/work/dialog_clear.wav'); d=d.astype(float)/32768; d=np.pad(d,(0,max(0,N-len(d))))[:N]
 hz=lambda m:440*2**((m-69)/12); chords=[[57,60,64,67],[53,57,60,64],[48,55,59,64],[55,59,62,64]]
 pad=np.zeros(N); seg=8.0
 for k in range(int(DUR/seg)+1):
@@ -16,7 +16,7 @@ for k in range(int(DUR/seg)+1):
 pad=sosfilt(butter(4,1200,'lowpass',fs=SR,output='sos'),pad); pad/=np.abs(pad).max()
 mavg=lambda x,n: uniform_filter1d(x,max(1,int(n)),mode='nearest')
 act=mavg((np.sqrt(mavg(d**2,0.05*SR))>0.01).astype(float),0.5*SR); t=np.arange(N)/SR
-base=np.where(t>S["end"]["t0"],-12,-20); db=lambda x:10**(x/20)
+base=np.where(t>S["end"]["t0"],-12,-27); db=lambda x:10**(x/20)
 m=pad*mavg(db(base-4*act),0.4*SR)*np.minimum(1,t/1.5)*np.minimum(1,np.maximum(0,(DUR-t)/2.5))
 mix=np.stack([d+m*0.92,d+m],1); mix/=max(1,np.abs(mix).max()/0.98)
 wavfile.write(f'{ROOT}/work/mix.wav',SR,mix.astype(np.float32))

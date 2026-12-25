@@ -1419,7 +1419,7 @@
 "src": "S",
 "start": 15.06,
 "end": 45.94,
-"ratio": 0.99,
+"ratio": 1.0,
 "text": "Then I got into my twenties, and you'd think I'd get smarter. No. I just found more things to buy. If I had been investing that whole time, I could be retired by now. But I'm going to be honest with you, I don't regret it. Not the club, not the shoes, none of it. Those were lessons. They were expensive lessons, I mean, really expensive, but I learned them. And if I hadn't gone through that, I wouldn't have anything to tell you today. So I already paid for this one. You can have it for free.",
 "words": [
 {
@@ -4854,7 +4854,7 @@
 "src": "V",
 "start": 126.548,
 "end": 163.721,
-"ratio": 1.0,
+"ratio": 0.95,
 "text": "Let me give you some numbers, and I'll keep it simple. Say you put three hundred dollars a month in an index fund, and say it averages seven percent a year. Nobody can promise you that, and some years it will go down, but let's just use it. After ten years, you put in thirty-six thousand, and you have around fifty-two thousand. Okay, that's nice. It's not going to change your life. But you keep going. Same three hundred dollars, ten more years. Now it's around a hundred and fifty-six thousand. So the first ten years gave you fifty-two, and the next ten gave you over a hundred, and you didn't do anything different.",
 "words": [
 {
@@ -5454,7 +5454,7 @@
 "src": "P",
 "start": 104.14,
 "end": 120.98,
-"ratio": 0.95,
+"ratio": 0.97,
 "text": "Now, is that enough to retire on? For most people, no. But that's only three hundred. This is why I keep talking about the business. If that side business brings in another thousand a month, and you invest that too, now you're not waiting twenty years to feel something.",
 "words": [
 {
@@ -6304,7 +6304,7 @@
 "src": "V",
 "start": 180.593,
 "end": 187.467,
-"ratio": 1.0,
+"ratio": 0.93,
 "text": "Then he turned thirty-five, and the things he owned were covering his bills. All of them. He didn't have to work anymore.",
 "words": [
 {
@@ -6428,8 +6428,8 @@
 "i": 23,
 "src": "S",
 "start": 96.82,
-"end": 119.3,
-"ratio": 0.97,
+"end": 119.72,
+"ratio": 1.0,
 "text": "So now you know why I call him Freedom. And my guy Rich, with the big house, still can't take two weeks off. So look, my friend, the club has my money, and they're not giving it back. That's fine. They kept the money, and I kept the lesson. But a lesson only counts if you do something with it. I can do something with this month, and so can you. I don't care if you're twenty-two or fifty-two.",
 "words": [
 {
@@ -6821,6 +6821,11 @@
 "w": "or",
 "s": 118.96,
 "e": 119.3
+},
+{
+"w": "52.",
+"s": 119.3,
+"e": 119.72
 }
 ]
 },
