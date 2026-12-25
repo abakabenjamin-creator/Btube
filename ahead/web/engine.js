@@ -18,7 +18,8 @@ const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
 const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const prog = (t, a, d) => clamp((t - a) / d);
 function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-function font(size, weight = 700, fam) {   // channel font: Inter, heavy weights; 900 = impact
+function font(size, weight = 700, fam) {   // Inter for everything; Poppins Bold for big titles and numbers (fam 'pop')
+  if (fam === 'pop') { g.font = `${weight >= 800 ? 800 : 700} ${size}px "Poppins", sans-serif`; g.letterSpacing = `${(-0.01 * size).toFixed(2)}px`; return; }
   const w = weight === 900 ? 900 : weight >= 750 ? 800 : weight >= 650 ? 700 : 600;
   g.font = `${w} ${size}px "Inter", sans-serif`; g.letterSpacing = `${(-0.015 * size).toFixed(2)}px`; }
 // Word entrance (template DNA): the next word rises slowly from below, small and dim, and settles into line beside the previous one.
@@ -55,19 +56,23 @@ function parseRich(s) {
   }
   if (i < s.length) out.push({ s: s.slice(i), c: null });
   // split into words keeping color
-  const words = [];
-  for (const p of out) for (const w of p.s.split(/(\s+)/)) if (w.trim()) words.push({ w, c: p.c });
+  const words = []; let lastSpace = true;
+  for (const p of out) { const toks = p.s.split(/(\s+)/);
+    toks.forEach(w => { if (!w) return; if (!w.trim()) { lastSpace = true; return; }
+      if (w === '|') { words.push({ w: '', br: true, c: null }); lastSpace = true; return; }
+      words.push({ w, c: p.c, glue: !lastSpace && words.length > 0 }); lastSpace = false; }); }
   return words;
 }
 
 // Draw a line of rich text, optionally word-by-word reveal. Returns width.
 function richLine(e, t) {
-  let size = (e.size || 64) * (e.impact ? 1.15 : 1); font(size, e.impact ? 900 : (e.weight || 700));
+  let size = (e.size || 64) * (e.impact ? 1.15 : 1); font(size, e.impact ? 900 : (e.weight || 700), e.fam);
   const words = parseRich(e.str); let sp = g.measureText(' ').width;
   let widths = words.map(w => g.measureText(w.w).width);
-  let total = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  const gaps = words.filter((w, i) => i && !w.glue).length;
+  let total = widths.reduce((a, b) => a + b, 0) + sp * gaps;
   if (e.maxw && total > e.maxw) { size *= e.maxw / total; font(size, e.impact ? 900 : (e.weight || 700));
-    sp = g.measureText(' ').width; widths = words.map(w => g.measureText(w.w).width); total = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1); }
+    sp = g.measureText(' ').width; widths = words.map(w => g.measureText(w.w).width); total = widths.reduce((a, b) => a + b, 0) + sp * gaps; }
   let x = e.align === 'left' ? e.x : e.align === 'right' ? e.x - total : e.x - total / 2;
   const n = words.length, span = e.span ?? (e.words ? Math.min(1.2, 0.18 * n) : 0);
   g.textBaseline = 'alphabetic';
@@ -80,7 +85,7 @@ function richLine(e, t) {
       const sc = wi.sc; g.save(); g.translate(x, e.y + wi.dy * size); g.scale(sc, sc);
       shadowOn(); g.fillText(w.w, 0, 0); shadowOff(); g.restore();
     }
-    x += widths[i] + sp;
+    x += widths[i] + ((words[i + 1] && !words[i + 1].glue) ? sp : 0);
   });
   g.globalAlpha = 1;
   if (e.strike != null) {   // red strike-through drawn left→right
@@ -98,7 +103,7 @@ const EL = {
   num(e, t) {   // count-up number
     const p = easeIO(prog(t, e.at, e.dur ?? 1.2)); if (t < e.at) return;
     const v = (e.from ?? 0) + ((e.to) - (e.from ?? 0)) * p;
-    font(e.size || 120, e.impact === false ? 700 : 900); g.fillStyle = e.color || C.white;
+    font(e.size || 120, e.impact === false ? 700 : 900, e.fam); g.fillStyle = e.color || C.white;
     g.textAlign = e.align || 'center'; g.globalAlpha = ease(prog(t, e.at, 0.25)) * fadeOut(e, t);
     g.fillText(fmtNum(v, e), e.x, e.y); g.textAlign = 'left'; g.globalAlpha = 1;
   },
@@ -121,7 +126,8 @@ const EL = {
     g.beginPath(); g.arc(e.x, e.y, (e.r || 12) * p, 0, 7); g.fill(); g.globalAlpha = 1; },
   lower(e, t) { const p = ease(prog(t, e.at, 0.4)); if (p <= 0) return; g.globalAlpha = p * fadeOut(e, t);
     glass(e.x, e.y - (1 - p) * 14, e.w, e.h, 30, null); g.globalAlpha = 1; },
-  photo(e, t) { const im = IMG[e.src]; if (!im || t < e.at) return; const p = ease(prog(t, e.at, 0.6));
+  photo(e, t) { if (e.scroll) return receipt(e, t);
+    const im = IMG[e.src]; if (!im || t < e.at) return; const p = ease(prog(t, e.at, 0.6));
     const z = 1.04 + 0.06 * prog(t, e.at, e.dur ?? 8), iw = im.width, ih = im.height;
     const sc = Math.max(e.w / iw, e.h / ih) * z, dw = iw * sc, dh = ih * sc;
     const fx = e.fx ?? 0.5, fy = e.fy ?? 0.35;
@@ -136,9 +142,118 @@ const EL = {
     g.restore();
     if (e.credit) { g.globalAlpha = p * fadeOut(e, t); font(20, 600); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillText(e.credit, e.x + 280, e.y + e.h - 18); g.globalAlpha = 1; }
   },
+  para: drawPara, marks: drawMarks, rule: drawRule, calc: drawCalc, minicard: drawMini, bubble: drawBubble,
   chart: drawChart, bars: drawBars, wave: drawWave, tree: drawTree, map: drawMap,
 };
 
+// Wrapped rich paragraph, centred block (principle / framework titles); set with the card, no typing
+function drawPara(e, t) {
+  if (t < e.at) return; font(e.size, e.weight || 700, e.fam); const words = parseRich(e.str); const sp = g.measureText(' ').width;
+  const lines = [[]]; let lw = 0;
+  for (const w of words) { if (w.br) { lines.push([]); lw = 0; continue; } const ww = g.measureText(w.w).width;
+    if (!w.glue && lw + ww > e.maxw && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+    lines[lines.length - 1].push({ ...w, ww }); lw += ww + (w.glue ? 0 : sp); }
+  const lh = e.size * 1.18, y0 = e.y - (lines.length - 1) * lh / 2 + e.size * 0.35;
+  g.globalAlpha = (e.alpha ?? 1) * fadeOut(e, t);
+  lines.forEach((ln, k) => { const tot = ln.reduce((a, w, j) => a + w.ww + (j && !w.glue ? sp : 0), 0); let x = e.left ? e.x : e.x - tot / 2;
+    ln.forEach((w, j) => { if (j && !w.glue) x += sp; g.fillStyle = w.c || e.color || C.white; shadowOn(); g.fillText(w.w, x, y0 + k * lh); shadowOff(); x += w.ww; }); });
+  g.globalAlpha = 1;
+}
+function drawRule(e, t) { if (t < e.at) return; g.fillStyle = C.yellow; rr(e.x - e.w / 2, e.y, e.w, 8, 4); g.fill(); }
+// Five framework markers: done = white, current = red with a white ring, to come = outline
+function drawMarks(e, t) {
+  const R = e.small ? 15 : 22, gap = e.small ? 48 : 70, x0 = e.x - gap * (e.n - 1) / 2;
+  for (let k = 0; k < e.n; k++) {
+    const p = ease(prog(t, e.at + (e.stagger || 0) * k, 0.3)); if (p <= 0) continue;
+    const x = x0 + gap * k, n = k + 1; g.globalAlpha = p * fadeOut(e, t); shadowOn(0.6);
+    g.beginPath(); g.arc(x, e.y, R * (0.6 + 0.4 * p), 0, 7);
+    if (e.active && n < e.active) { g.fillStyle = C.white; g.fill(); }
+    else if (n === e.active) { g.fillStyle = C.red; g.fill(); g.lineWidth = 4; g.strokeStyle = C.white; g.stroke(); }
+    else { g.fillStyle = e.active ? 'rgba(10,10,10,0.6)' : 'rgba(10,10,10,0.55)'; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(); }
+    shadowOff(); font(e.small ? 17 : 24, 800); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = (e.active && n < e.active) ? C.black : C.white; g.fillText(String(n), x, e.y + 1); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  g.globalAlpha = 1;
+}
+// Phone calculator: the math worked out key by key (state replayed in Python: [t, key, display, expression])
+const KEYS = [['C', '±', '%', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['0', '.', '=']];
+function drawCalc(e, t) {
+  const p = ease(prog(t, e.at, 0.4)); if (p <= 0) return; const s = e.sc || 1;
+  const W0 = 400 * s, H0 = 800 * s, x = e.x - W0 / 2, y = e.y - H0 / 2 + (1 - p) * 40;
+  g.globalAlpha = p * fadeOut(e, t);
+  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 40; g.shadowOffsetY = 14;
+  rr(x, y, W0, H0, 56 * s); g.fillStyle = '#050505'; g.fill(); shadowOff();
+  g.lineWidth = 5 * s; g.strokeStyle = '#3a3a3e'; g.stroke();
+  let st = null; for (const q of e.seq) if (t >= q[0]) st = q;
+  const disp = st ? st[2] : '0', expr = st ? st[3] : '', done = st && st[1] === '=';
+  g.textAlign = 'right'; font(30 * s, 600); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText(expr, x + W0 - 34 * s, y + 150 * s);
+  let fs = 92 * s; font(fs, 700, 'pop'); while (g.measureText(disp).width > W0 - 60 * s) { fs *= 0.92; font(fs, 700, 'pop'); }
+  g.fillStyle = done && e.rescolor ? e.rescolor : C.white; g.fillText(disp, x + W0 - 34 * s, y + 250 * s); g.textAlign = 'left';
+  const kw = 74 * s, gp = 18 * s, kx0 = x + (W0 - 4 * kw - 3 * gp) / 2, ky0 = y + 300 * s;
+  KEYS.forEach((row, r) => { let cx = kx0; row.forEach((k, c) => {
+    const wide = k === '0', w = wide ? kw * 2 + gp : kw, cy = ky0 + r * (kw + gp);
+    const hit = e.seq.some(q => q[1] === k && t >= q[0] && t < q[0] + 0.2);
+    const op = '÷×−+='.includes(k), fn = 'C±%'.includes(k);
+    rr(cx, cy, w, kw, kw / 2); g.fillStyle = hit ? (op ? '#FFFFFF' : '#8a8a8f') : (k === '=' ? C.green : op ? '#2e2e32' : fn ? '#a5a5aa' : '#26262a'); g.fill();
+    font(34 * s, 600); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = hit && op ? C.black : fn && !hit ? C.black : C.white;
+    g.fillText(k, cx + w / 2, cy + kw / 2 + 2); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    cx += w + gp; }); });
+  g.globalAlpha = 1;
+}
+// Recap stack: a small principle card (same design: black, white text, one yellow word) per framework
+function drawMini(e, t) {
+  const p = ease(prog(t, e.at, 0.35)); if (p <= 0) return; const x = e.x - e.w / 2, y = e.y - e.h / 2 + (1 - p) * 30;
+  g.globalAlpha = p; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 30; g.shadowOffsetY = 8;
+  rr(x, y, e.w, e.h, 24); g.fillStyle = 'rgba(10,10,10,0.92)'; g.fill(); shadowOff(); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.16)'; g.stroke();
+  g.fillStyle = C.yellow; rr(x + 34, y + e.h / 2 - 22, 8, 44, 4); g.fill();
+  font(30, 700); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText(String(e.n), x + 66, y + e.h / 2 + 11);
+  drawPara({ str: e.str, at: e.at, x: x + 110, y: e.y + (1 - p) * 30, size: 48, maxw: 2000, fam: 'pop', weight: 700, left: true, alpha: p }, t);
+  g.globalAlpha = 1;
+}
+// Comment bubble (close): still, white, above his shoulder
+function drawBubble(e, t) {
+  const p = ease(prog(t, e.at, 0.35)); if (p <= 0) return; g.globalAlpha = p * fadeOut(e, t);
+  font(34, 700); const words = e.str.split(' '); const lines = [[]]; let lw = 0; const sp = g.measureText(' ').width, mw = e.w - 150;
+  for (const w of words) { const ww = g.measureText(w).width; if (lw + ww > mw && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(w); lw += ww + sp; }
+  const h = 70 + lines.length * 44, x = e.x, y = e.y + (1 - p) * 16;
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 28; g.shadowOffsetY = 8;
+  rr(x, y, e.w, h, 26); g.fillStyle = '#FFFFFF'; g.fill();
+  g.beginPath(); g.moveTo(x + 70, y + h - 2); g.lineTo(x + 40, y + h + 34); g.lineTo(x + 120, y + h - 2); g.closePath(); g.fill(); shadowOff();
+  g.beginPath(); g.arc(x + 62, y + 58, 28, 0, 7); g.fillStyle = C.red; g.fill();
+  font(24, 800); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AS', x + 62, y + 59); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  font(34, 700); g.fillStyle = '#111111'; lines.forEach((ln, k) => g.fillText(ln.join(' '), x + 110, y + 70 + k * 44));
+  g.globalAlpha = 1;
+}
+// Receipt: the real page scrolls to the highlighted line, then eases onto the close crop
+function receipt(e, t) {
+  const im = IMG[e.src], iz = IMG[e.zsrc]; if (t < e.at) return; const d = e.dur || 3;
+  const u = prog(t, e.at, d), q = ease(prog(t, e.at + d * 0.45, 0.6));
+  if (im) { const sc = e.w / im.width, dh = im.height * sc, travel = Math.max(0, Math.min(dh - e.h, dh * 0.55 - e.h / 2));
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, e.w, e.h); g.drawImage(im, 0, -travel * easeIO(clamp(u / 0.45)), e.w, dh); }
+  if (iz && q > 0) { g.globalAlpha = q; const z = 1 + 0.04 * u, sc = Math.max(e.w / iz.width, e.h / iz.height) * z;
+    g.drawImage(iz, (e.w - iz.width * sc) / 2, (e.h - iz.height * sc) / 2, iz.width * sc, iz.height * sc); g.globalAlpha = 1; }
+  const gb = g.createLinearGradient(0, e.h - 160, 0, e.h); gb.addColorStop(0, 'rgba(10,10,10,0)'); gb.addColorStop(1, 'rgba(10,10,10,0.75)'); g.fillStyle = gb; g.fillRect(0, e.h - 160, e.w, 160);
+}
+// Side view text motion: each letter leaves his lips small, shoots forward, grows and lands in the line
+const SP = { size: 64, maxw: 1840, lh: 78, fly: 0.2 };
+function drawThought(th, t) {
+  if (t < th.t0 || t >= th.t1) return;
+  const out = 1 - ease(prog(t, th.t1 - 0.14, 0.14)); font(SP.size, 800); const sp = g.measureText(' ').width;
+  const maxw = SP.maxw - th.x0; let x = th.x0, line = 0; const pos = [];
+  for (const w of th.words) { const ww = g.measureText(w.w).width; if (x > th.x0 && x + ww > th.x0 + maxw) { line++; x = th.x0; } pos.push({ x, line, ww }); x += ww + sp; }
+  const nl = line + 1, ybase = th.y0 + SP.size * 0.36 - (nl - 1) * SP.lh / 2;
+  th.words.forEach((w, i) => {
+    if (t < w.t) return; const L = [...w.w], n = L.length, dur = Math.max(0.12, w.e - w.t), fl = Math.min(SP.fly, dur * 0.7);
+    let lx; const ly = ybase + pos[i].line * SP.lh;
+    L.forEach((ch, j) => {
+      lx = pos[i].x + (j ? g.measureText(w.w.slice(0, j)).width : 0); const s0 = w.t + (dur - fl) * (n > 1 ? j / (n - 1) : 0);
+      if (t >= s0) { const q = ease(prog(t, s0, fl)); const X = w.mx + (lx - w.mx) * q, Y = (w.my + SP.size * 0.3) + (ly - (w.my + SP.size * 0.3)) * q, sc = 0.12 + 0.88 * q;
+        g.globalAlpha = Math.min(1, 0.35 + q) * out; g.fillStyle = w.key ? C.yellow : C.white;
+        g.save(); g.translate(X, Y); g.scale(sc, sc); shadowOn(); g.fillText(ch, 0, 0); shadowOff(); g.restore(); }
+      });
+  });
+  g.globalAlpha = 1;
+}
 // Growth chart: series = [{ys:[...per year], color, label, labelAt}] ; draws as the year sweeps
 function drawChart(e, t) {
   if (t < e.at) return;
@@ -321,46 +436,46 @@ async function loadImages(list) { await Promise.all(list.map(src => new Promise(
 window.loadImages = loadImages;
 function setup(scenes) { S = scenes; return { cards: scenes.cards.length, overlays: scenes.overlays.length, captions: scenes.captions.length }; }
 function cardAt(t) { return S.cards.find(c => t >= c.t0 && t < c.t1); }
+// card entrance (never the same twice in a row; chosen in scenes.py): slide | zoom | wipe | flip | rise | fade
+function composite(card, t) {
+  const p = ease(prog(t, card.t0, 0.38)), q = 1 - ease(prog(t, card.t1 - 0.2, 0.2)); const cx = card.side === 'r' ? 1430 : W / 2;
+  g.save(); g.globalAlpha = q;
+  switch (card.enter) {
+    case 'slide': g.globalAlpha *= Math.min(1, p * 1.6); g.translate((1 - p) * 420, 0); break;
+    case 'zoom': { g.globalAlpha *= Math.min(1, p * 1.6); const z = 0.82 + 0.18 * p; g.translate(cx, H / 2); g.scale(z, z); g.translate(-cx, -H / 2); break; }
+    case 'wipe': { const x0 = card.side === 'r' ? 900 : 0; g.beginPath(); g.rect(x0, 0, (W - x0) * p, H); g.clip(); break; }
+    case 'flip': { const k = Math.max(0.001, p); g.globalAlpha *= Math.min(1, p * 2); g.translate(cx, H / 2); g.scale(k, 1); g.translate(-cx, -H / 2); break; }
+    case 'rise': g.globalAlpha *= Math.min(1, p * 1.6); g.translate(0, (1 - p) * 140); break;
+    default: g.globalAlpha *= p;
+  }
+  g.drawImage(oc, 0, 0, W, H); g.restore();
+}
 function drawAt(t) {
   G0.setTransform(SC, 0, 0, SC, 0, 0); OG.setTransform(SC, 0, 0, SC, 0, 0);
   g.clearRect(0, 0, W, H);
   const card = cardAt(t);
   if (card) {
-    const p = ease(prog(t, card.t0, 0.28)), q = 1 - ease(prog(t, card.t1 - 0.22, 0.22));
-    g = OG; SHADOW = !!card.dim; CLEAR = !!card.clear; g.clearRect(0, 0, W, H);
-    if (card.clear) { const gl = g.createLinearGradient(0, 0, 1150, 0); gl.addColorStop(0, 'rgba(10,10,10,0.62)'); gl.addColorStop(1, 'rgba(10,10,10,0)');
-      g.fillStyle = gl; g.fillRect(0, 0, 1200, H); SHADOW = true; }   // split screen: stock clip shows through on the left
-    else if (card.dim) { g.fillStyle = 'rgba(10,10,10,0.62)'; g.fillRect(0, 0, W, H); }   // list over stock footage
-    else { g.fillStyle = C.black; g.fillRect(0, 0, W, H);
-      const rg = g.createRadialGradient(W * 0.78, H * 0.2, 50, W * 0.78, H * 0.2, 1100);
-      rg.addColorStop(0, hexA(C.red, 0.13)); rg.addColorStop(1, 'rgba(225,6,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
-    g.save(); const s = 1 + 0.03 * (1 - p); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-W / 2, -H / 2);
+    g = OG; SHADOW = card.side === 'r'; CLEAR = false; g.clearRect(0, 0, W, H);
+    if (card.side === 'r') {   // beside the presenter: soft dark field on the right, he stays clear on the left
+      const gr = g.createLinearGradient(W, 0, 900, 0); gr.addColorStop(0, 'rgba(10,10,10,0.78)'); gr.addColorStop(0.75, 'rgba(10,10,10,0.55)'); gr.addColorStop(1, 'rgba(10,10,10,0)');
+      g.fillStyle = gr; g.fillRect(900, 0, W - 900, H);
+    } else if (card.kind !== 'receipt') { g.fillStyle = C.black; g.fillRect(0, 0, W, H);
+      const rg = g.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1250); rg.addColorStop(0, 'rgba(40,40,44,0.55)'); rg.addColorStop(1, 'rgba(10,10,10,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, W, H); }
     for (const e of card.els) { g.save(); EL[e.type](e, t); g.restore(); }
-    g.restore(); g = G0;
-    g.globalAlpha = (card.cutIn ? 1 : p) * (card.cutOut ? 1 : q); g.drawImage(oc, 0, 0, W, H); g.globalAlpha = 1;
+    g = G0; composite(card, t);
   } else {
     SHADOW = true;
     for (const o of S.overlays) if (t >= o.t0 - 0.3 && t < o.t1 + 0.4) {
       if (o.panel) { const [x, y, w, h] = o.panel; const a = ease(prog(t, o.t0 - 0.25, 0.3)) * (1 - ease(prog(t, o.t1 + 0.05, 0.3)));
-        if (o.style === 'tag') {   // disclaimer tag (reference): light grey frosted glass, rounded corners, thin light outline
-          g.globalAlpha = a; rr(x, y, w, h, 22); const gr = g.createLinearGradient(0, y, 0, y + h);
-          gr.addColorStop(0, 'rgba(200,200,205,0.42)'); gr.addColorStop(1, 'rgba(150,150,155,0.38)'); g.fillStyle = gr; g.fill();
-          g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.stroke(); g.globalAlpha = 1; }
-        else { g.globalAlpha = a; rr(x, y, w, h, 28); g.fillStyle = C.glass; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.18)'; g.stroke();
-        g.fillStyle = C.red; rr(x, y + 28, 8, h - 56, 4); g.fill(); g.globalAlpha = 1; } }
+        g.globalAlpha = a; rr(x, y, w, h, h / 2); const gr = g.createLinearGradient(0, y, 0, y + h);
+        gr.addColorStop(0, 'rgba(200,200,205,0.42)'); gr.addColorStop(1, 'rgba(150,150,155,0.38)'); g.fillStyle = gr; g.fill();
+        g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.stroke(); g.globalAlpha = 1; }
       for (const e of o.els) { g.save(); EL[e.type]({ ...e, until: e.until ?? o.t1 }, t); g.restore(); } }
-    for (const c of S.captions) drawCaption(c, t);
-    for (const sd of S.sides) drawSide(sd, t);
+    for (const th of S.thoughts || []) drawThought(th, t);
   }
   SHADOW = false;
-  const ch = S.chapters.filter(c => c.t <= t).pop();
-  const inSide = S.sides.some(sd => t >= sd.t0 - 0.05 && t <= sd.t1 + 0.05);
-  if (ch && !(card && card.nopill)) drawPill(ch.label, t, ch.t, inSide);
-  if (S.end && t >= S.end.t0) drawEnd(t);
   drawBrand(1);
-}
-function drawEnd(t) {
-  const p = ease(prog(t, S.end.t0, 0.6)); g.globalAlpha = p; g.fillStyle = C.black; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-  const els = S.end.els; for (const e of els) { g.save(); EL[e.type](e, t); g.restore(); }
+  if (S.fadeout && t > S.fadeout) { g.globalAlpha = ease(prog(t, S.fadeout, 0.8)); g.fillStyle = C.black; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
 }
 window.setup = setup; window.drawAt = drawAt;

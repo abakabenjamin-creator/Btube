@@ -15,12 +15,14 @@ for p in E['pieces']:
     if runs and runs[-1]['src'] == p['src'] and abs(runs[-1]['t1'] - a) < 1e-3 and abs(runs[-1]['off'] - off) < 1e-3: runs[-1]['t1'] = b
     else: runs.append(dict(t0=a, t1=b, src=p['src'], off=off))
 shots = []; n_long = 0
+PU = B['pushp']; PUNCH = B['punch']
 for r in runs:
-    a, b = r['t0'], r['t1']; z = 0
-    if b - a >= 8: n_long += 1; z = 3 if n_long % 2 == 1 else 0
-    sl = [s for s in B['slide'] if a - 0.05 <= s[0] < b]
-    held = [s for s in B['slide'] if s[1] <= a + 0.05 and a < s[2] - 0.05]       # later line of a rule moment: stays pushed aside
-    shots.append(dict(r, zoom=0 if (sl or held) else z, slide=sl[0] if sl else None, held=bool(held)))
+    a, b = r['t0'], r['t1']
+    sl = [x for x in B['slide'] if a - 0.05 <= x[0] < b]
+    mv = None
+    if r['src'] == 'P' and not sl and b - a >= 8: n_long += 1; mv = 'in' if n_long % 2 == 1 else 'out'   # slow push-in as an idea builds, pull-out as it lands
+    shots.append(dict(r, slides=sl, move=mv, punch=[p for p in PUNCH if a - 0.05 <= p[0] < b] if r['src'] == 'P' else [],
+                      close=r['src'] == 'P' and b > B['close'][0]))
 SW = {'P': json.load(open(f'{ROOT}/build/../src/front_words.json')), 'S': json.load(open(f'{ROOT}/src/side_words.json'))}
 for sh in shots:   # timeline limits for using his real frames outside the line: silence only (no other line's mouth movement)
     a, b = sh['t0'] + sh['off'], sh['t1'] + sh['off']
@@ -67,7 +69,7 @@ for i, (o, f0, f1) in enumerate(segs):
         Z = f"(1+0.06*(t+{off:.3f})/{D + 0.5:.3f})"
         vf = (f"scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=25,"
               f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',"
-              f"eq=contrast=1.04:saturation=0.92:brightness=-0.02")
+              f"eq=contrast=1.07:saturation=0.95:brightness=-0.03,colorbalance=rs=-0.02:bs=0.03:rh=0.05:gh=0.015:bh=-0.04")   # one look: warm highlights, deep blacks
         cmd = ['-stream_loop', '-1', '-ss', f'{off:.3f}', '-i', f"{ROOT}/clips/{br['id']}.mp4"]
     else:
         sh = shots[o[1]]
@@ -75,16 +77,28 @@ for i, (o, f0, f1) in enumerate(segs):
         if o[0] == 'freeze': st = min(sh['t1'], sh['safe1']) - 1 / FPS + sh['off']
         if o[0] == 'freeze0': st = max(sh['t0'], sh['safe0']) + sh['off']   # breaths between speakers: the presenter's real frames just before/after his line (no freeze frames)
         pre = ''
-        if sh['slide'] and o[0] == 'shot':
-            s0, s1, se = sh['slide']; a = s0 - T0; dd = s1 - s0
-            u = f"clip((t-{a:.3f})/{dd:.3f}\\,0\\,1)"; Ez = f"(3*pow({u}\\,2)-2*pow({u}\\,3))"
-            pre = f"[1:v]setsar=1[r];[0:v][r]hstack=shortest=1,crop=1920:1080:'{SH}*{Ez}':0,"
-        elif (sh['slide'] and o[0] in ('hold', 'freeze') and T0 >= sh['slide'][1]) or (sh.get('held') and o[0] in ('shot', 'hold', 'freeze')):
-            pre = f"[1:v]setsar=1[r];[0:v][r]hstack=shortest=1,crop=1920:1080:{SH}:0,"
-        elif sh['zoom'] == 3:
-            D = sh['t1'] - sh['t0']; tin = min(D, T0 - sh['t0'])
-            Z = f"(1+0.03*max(0\\,t+{tin:.3f})/{D:.3f})"
-            pre = f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,crop=1920:1080:'920*({Z}-1)':'1080*({Z}-1)',"
+        live = o[0] in ('shot', 'hold', 'freeze')
+        if sh['slides'] and live:   # beside-card layout: slide left 0.45 s, back out when the card leaves
+            parts = []
+            for s0, s1, se in sh['slides']:
+                dd = s1 - s0; ui = f"clip((t-{s0 - T0:.3f})/{dd:.3f}\\,0\\,1)"; uo = f"clip((t-{se - T0:.3f})/{dd:.3f}\\,0\\,1)"
+                parts.append(f"((3*pow({ui}\\,2)-2*pow({ui}\\,3))-(3*pow({uo}\\,2)-2*pow({uo}\\,3)))")
+            pre = f"[1:v]setsar=1[r];[0:v][r]hstack=shortest=1,crop=1920:1080:'{SH}*({'+'.join(parts)})':0,"
+        if sh['src'] == 'S' and live:   # side view: pushed left so his words have room in front of him
+            u = f"clip((t+{T0 - sh['t0']:.3f})/{PU['dur']}\\,0\\,1)"; Ez = f"(3*pow({u}\\,2)-2*pow({u}\\,3))"
+            Z = f"(1+{PU['s'] - 1:.3f}*{Ez})"
+            pre = (f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,"
+                   f"crop=1920:1080:'{PU['ox']}*{Ez}':'{PU['oy']}*{Ez}',")
+        elif sh['src'] == 'P' and live and (sh['move'] or sh['punch'] or sh['close']):
+            D = sh['t1'] - sh['t0']; tin = T0 - sh['t0']
+            u = f"clip((t+{tin:.3f})/{D:.3f}\\,0\\,1)"
+            fac = [{'in': f"(1+0.06*{u})", 'out': f"(1.06-0.06*{u})", None: "1"}[sh['move']]]
+            if sh['close']:
+                c0, c1 = B['close']; fac.append(f"(1+0.08*clip((t-{c0 - T0:.3f})/{c1 - c0:.3f}\\,0\\,1))")
+            if sh['punch']: fac.append("(1+0.15*(" + '+'.join(f"between(t\\,{p0 - T0:.3f}\\,{p1 - T0:.3f})" for p0, p1 in sh['punch']) + "))")
+            Z = '(' + '*'.join(fac) + ')'
+            pre += (f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,"
+                    f"crop=1920:1080:'990*({Z}-1)':'320*({Z}-1)',")
         vf = pre + ('trim=end_frame=1,' if o[0] in ('freeze', 'freeze0') else '') + 'tpad=stop_mode=clone:stop_duration=30,fps=25'
         cmd = ['-ss', f'{max(0, st):.3f}', '-i', FILE[sh['src']]]
     if vf and '[1:v]' in vf: cmd += ['-loop', '1', '-framerate', '25', '-i', f'{ROOT}/work/plate_main.png']   # clean room plate: one lamp only
@@ -93,4 +107,4 @@ for i, (o, f0, f1) in enumerate(segs):
 open(f'{d}/list.txt', 'w').write(''.join(f"file '{x}'\n" for x in lst))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{d}/list.txt', '-c', 'copy', f'{ROOT}/work/base.mp4'], check=True)
 json.dump(shots, open(f'{ROOT}/build/shots.json', 'w'), indent=0)
-print(f"{len(segs)} segments, {sum(1 for s in shots if s['zoom'] == 3)} push-ins, {sum(1 for s in shots if s['slide'])} slides, {NF} frames")
+print(f"{len(segs)} segments, {sum(1 for s in shots if s['move'])} moves, {sum(len(s['punch']) for s in shots)} punches, {sum(len(s['slides']) for s in shots)} slides, {NF} frames")
