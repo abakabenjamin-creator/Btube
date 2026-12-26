@@ -1,0 +1,56 @@
+{
+ "hook": {
+  "FRONT": 28,
+  "SIDE": 26,
+  "VOICEOVER": 46,
+  "words": 140
+ },
+ "ending": {
+  "FRONT": 71,
+  "SIDE": 14,
+  "VOICEOVER": 15,
+  "words": 168
+ },
+ "main point (framework / list item)": {
+  "FRONT": 16,
+  "SIDE": 6,
+  "VOICEOVER": 79,
+  "words": 289
+ },
+ "principle / takeaway line": {
+  "FRONT": 66,
+  "SIDE": 10,
+  "VOICEOVER": 23,
+  "words": 188
+ },
+ "story / example": {
+  "FRONT": 41,
+  "SIDE": 17,
+  "VOICEOVER": 41,
+  "words": 888
+ },
+ "joke / light aside": {
+  "FRONT": 40,
+  "SIDE": 25,
+  "VOICEOVER": 36,
+  "words": 121
+ },
+ "transition": {
+  "FRONT": 15,
+  "SIDE": 28,
+  "VOICEOVER": 57,
+  "words": 158
+ },
+ "number word": {
+  "FRONT": 26,
+  "SIDE": 14,
+  "VOICEOVER": 60,
+  "words": 43
+ },
+ "all speech": {
+  "FRONT": 43,
+  "SIDE": 17,
+  "VOICEOVER": 40,
+  "words": 2858
+ }
+}
