@@ -89,10 +89,13 @@ while True:
     ff = f.astype(np.float32); ylum = ff.mean(2, keepdims=True)
     ff = ff + 0.35 * (ylum - cv2.GaussianBlur(ylum, (0, 0), 1.0)[..., None])
     small = cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float32)
-    bgb = cv2.resize(cv2.GaussianBlur(small, (0, 0), 2.4), (W, H), interpolation=cv2.INTER_LINEAR)   # ~f/2 lens blur
+    bgb = cv2.resize(cv2.GaussianBlur(small, (0, 0), 1.3), (W, H), interpolation=cv2.INTER_LINEAR)   # ~f/2 lens blur
     # room colours matched to the owner's reference photo (rich amber wood, golden wall, glowing lamps) - bright, not moody
     lab = cv2.cvtColor(np.clip(bgb, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB)
-    bgb = 0.2 * bgb + 0.8 * cv2.cvtColor(cv2.merge([cv2.LUT(lab[..., c], BGC[c]) for c in range(3)]), cv2.COLOR_LAB2BGR).astype(np.float32)
+    lab = cv2.merge([cv2.LUT(lab[..., c], BGC[c]) for c in range(3)]).astype(np.float32)
+    cool = np.clip((142 - lab[..., 2]) / 14, 0, 1) * np.clip((lab[..., 0] - 60) / 40, 0, 1)    # sky seen through the blinds
+    lab[..., 2] -= cool * 30; lab[..., 1] += cool * 4
+    bgb = 0.15 * bgb + 0.85 * cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
     A = cv2.GaussianBlur(cv2.erode(al, np.ones((3, 3), np.uint8)), (0, 0), 2.0)[..., None]
     comp = ff * A + bgb * (1 - A)
     face = cv2.resize(np.exp(-(((xx4 - cx / 4) / (fw / 4 * 1.8)) ** 2 + ((yy4 - cy / 4) / (fw / 4 * 2.4)) ** 2)), (W, H))

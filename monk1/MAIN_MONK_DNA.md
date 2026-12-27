@@ -57,7 +57,7 @@ The job column is a suggestion: change any job you don't like.
 > - **Camera:**
 >   - Monk 1's shallow depth of field: the room is soft, the face crisp with a gentle lift.
 >   - The room is bright and rich, matched to the owner's reference photo `suit/assets/ref/bg_colour_ref.jpg`:
->     - Deep amber wood, a golden cream wall, glowing lamp shades, clear blue through the blinds.
+>     - The full-room photo: deep amber wood, a golden cream wall, glowing lamp shades, clear blue sky through the blinds, crisp detail with only a light lens softness.
 >     - Applied as LAB quantile curves (`suit/build/bgcurves.py`) to the background only. Skin is untouched.
 >   - **No moody or darkened background and no teal accent.** The owner rejected that.
 >   - The person mask comes from a guided filter and is feathered, so there is never an outline, halo or rim glow.
