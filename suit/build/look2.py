@@ -16,7 +16,7 @@ DM = np.array(R['lab_mean'], np.float32) - np.array(O['lab_mean'], np.float32)  
 PA = 1.5; STAB = [33, 133, 263, 362, 1, 168, 6, 61, 291, 152, 10, 234, 454]; P0 = None; PORE = None
 RNG = np.random.default_rng(1)
 TX = json.load(open(B + 'build/tex_targets.json')); TREF = TX['ref']; GS = [None] * 6
-RCURVE = np.load(B + 'build/room_curve.npy')
+RLUT = np.load(B + 'build/room_lut.npy')   # room colours + brightness matched to the owner's room photo
 SC = np.load(B + f'build/skin_curves_{cam}.npy')
 print('band gains', np.round(K, 2), 'skin lab shift', np.round(DM, 1), flush=True)
 c = cv2.VideoCapture(src); fps = c.get(5); W, H = int(c.get(3)), int(c.get(4)); c.release()
@@ -87,7 +87,16 @@ while n < F1:
     # skin colour toward the reference (brighter, warmer brown) on every visible bit of skin, so face/neck/arms match
     l8 = cv2.cvtColor(f, cv2.COLOR_BGR2LAB); lab = l8.astype(np.float32)
     for ch in range(3): lab[..., ch] += (SC[ch][l8[..., ch]] - lab[..., ch]) * S * 0.95
-    lab[..., 0] += (RCURVE[l8[..., 0]] - lab[..., 0]) * BGm               # room brightness matched to the owner's room photo   # full tone-range match to the reference skin
+    RL = np.empty_like(lab); cq = np.clip(lab / 4, 0, 62.999); c0 = cq.astype(np.int32); fq = cq - c0   # trilinear LUT lookup
+    for ch in range(3):
+        acc = 0
+        for dl in (0, 1):
+            for da in (0, 1):
+                for db in (0, 1):
+                    w = (fq[..., 0] if dl else 1 - fq[..., 0]) * (fq[..., 1] if da else 1 - fq[..., 1]) * (fq[..., 2] if db else 1 - fq[..., 2])
+                    acc = acc + w * RLUT[c0[..., 0] + dl, c0[..., 1] + da, c0[..., 2] + db, ch]
+        RL[..., ch] = acc
+    lab += (RL - lab) * BGm[..., None]               # room brightness matched to the owner's room photo   # full tone-range match to the reference skin
     f = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
     # soft camera grain over the whole frame (real-footage feel, hides AI smearing); no sharpening anywhere
     ff = f.astype(np.float32) + np.roll(GR[n % len(GR)], (int(RNG.integers(0, 64)), int(RNG.integers(0, 64))), (0, 1))[..., None]
