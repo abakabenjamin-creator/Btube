@@ -55,6 +55,18 @@ def align(view,src):
         mid=(res[a]['e']+res[b]['s'])/2
         res[a]['out']=min(res[a]['e']+0.14,mid); res[b]['in']=max(res[b]['s']-0.08,mid)
     res[ns[0]]['in']=max(0,res[ns[0]]['s']-0.08); res[ns[-1]]['out']=res[ns[-1]]['e']+0.2
+    # Whisper often marks a line's first word late (or last word early): follow the real speech energy so no word is clipped
+    import numpy as np, soundfile as sf
+    y,sr=sf.read(B+f'src/{src}_clean.wav'); y=y if y.ndim==1 else y.mean(1); hop=sr//100
+    db=20*np.log10(np.sqrt(np.convolve(y**2,np.ones(hop*2)/(hop*2),'same')[::hop])+1e-7); thr=np.percentile(db,20)+18
+    sp=lambda t: db[min(len(db)-1,max(0,int(t*100)))]>thr
+    for k,n in enumerate(ns):
+        r=res[n]; lo=res[ns[k-1]]['e']+0.06 if k else 0.0; t=r['s']
+        while t-0.01>lo and t>r['s']-0.6 and (sp(t-0.01) or sp(t-0.04)): t-=0.01
+        if t<r['s']-0.03: r['in']=min(r['in'],max(lo,t-0.12)); r['fixin']=round(r['s']-t,2)
+        hi=res[ns[k+1]]['s']-0.06 if k+1<len(ns) else len(db)/100; t=r['e']
+        while t+0.01<hi and t<r['e']+0.5 and (sp(t+0.01) or sp(t+0.04)): t+=0.01
+        if t>r['e']+0.03: r['out']=max(r['out'],min(hi,t+0.1)); r['fixout']=round(t-r['e'],2)
     return res
 R={}
 R.update(align('F','front')); R.update(align('S','side'))
@@ -70,6 +82,8 @@ for o in order:
     T+=d+g
 json.dump(dict(pieces=pieces,duration=round(T+0.6,3)),open(B+'build/edl.json','w'),indent=0)
 bad=[p for p in pieces if p['cov']<0.9]
+fx=[(n,R[n].get('fixin'),R[n].get('fixout')) for n in R if R[n].get('fixin') or R[n].get('fixout')]
+print('energy-extended cuts:',fx)
 print('pieces',len(pieces),'duration',round(T,1),'s; low coverage:',len(bad))
 for p in bad: print(p['n'],p['view'],p['cov'],'| script:',p['text'],'| heard:',p['heard'])
 # ---- word timings on the timeline, spelled as the script (graphics + side-view text use these)

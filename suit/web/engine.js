@@ -595,3 +595,102 @@ EL.figure = function (e, t) {
   if (e.tag) { font(40, 800, 'pop'); g.fillStyle = e.tcolor || C.white; g.textAlign = 'center'; g.fillText(e.tag, e.x, e.y + 64); g.textAlign = 'left'; }
   g.globalAlpha = 1;
 };
+
+// ================= MONK 1 graphic systems (re-skinned black / red / gold) =================
+// Bubble map: three glowing spheres on a dashed orbit; the active one lights red and the camera eases toward it.
+function sphere(x, y, r, on, a) {
+  g.save(); g.globalAlpha = a;
+  if (on) { g.shadowColor = 'rgba(211,22,28,0.75)'; g.shadowBlur = 90; }
+  const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+  if (on) { gr.addColorStop(0, '#FF6A6E'); gr.addColorStop(0.45, '#D3161C'); gr.addColorStop(1, '#5A0508'); }
+  else { gr.addColorStop(0, 'rgba(255,255,255,0.30)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.10)'); gr.addColorStop(1, 'rgba(255,255,255,0.05)'); }
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill(); shadowOff();
+  g.lineWidth = 2; g.strokeStyle = on ? 'rgba(255,200,200,0.7)' : 'rgba(255,255,255,0.45)'; g.stroke();
+  const sh = g.createRadialGradient(x - r * 0.4, y - r * 0.55, 2, x - r * 0.4, y - r * 0.55, r * 0.55);   // specular sheen
+  sh.addColorStop(0, 'rgba(255,255,255,0.45)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.restore();
+}
+EL.orbit = function (e, t) {
+  const p0 = ease(prog(t, e.at, 0.5)); if (p0 <= 0) return;
+  let act = -1; e.cues.forEach((c, k) => { if (t >= c) act = k; });
+  const cx = e.x ?? 960, cy = e.y ?? 560, R = e.R ?? 330, angs = [-90, 150, 30];
+  const P = angs.map(a => [cx + R * Math.cos(a * Math.PI / 180), cy + R * 0.82 * Math.sin(a * Math.PI / 180)]);
+  // camera push toward the active bubble
+  const ca = act >= 0 ? easeIO(prog(t, e.cues[act], 0.6)) : 0; const tgt = act >= 0 ? P[act] : [cx, cy];
+  const z = 1 + 0.10 * ca; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-(W / 2 + (tgt[0] - W / 2) * 0.25 * ca), -(H / 2 + (tgt[1] - H / 2) * 0.25 * ca));
+  g.globalAlpha = p0 * fadeOut(e, t); g.setLineDash([10, 14]); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.28)';
+  g.beginPath(); g.ellipse(cx, cy, R, R * 0.82, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  e.labels.forEach((lab, k) => {
+    const pk = ease(prog(t, e.at + 0.12 * k, 0.45)); if (pk <= 0) return; const on = k === act, done = act > k;
+    const r = (e.r ?? 175) * (0.6 + 0.4 * pk) * (on ? 1 + 0.12 * ease(prog(t, e.cues[k], 0.35)) : 1);
+    sphere(P[k][0], P[k][1], r, on, pk * fadeOut(e, t));
+    g.globalAlpha = pk * fadeOut(e, t); font(on ? 50 : 44, 800); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = on ? C.white : done ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.7)'; g.fillText(lab, P[k][0], P[k][1] + 2);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  });
+  g.restore(); g.globalAlpha = 1;
+};
+// Round 3D icon with a white glyph (scissors / count / moon / ...)
+function glyph(kind, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = C.white; g.fillStyle = C.white; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (kind === 'scissors') { g.beginPath(); g.arc(-26, 30, 16, 0, 7); g.stroke(); g.beginPath(); g.arc(26, 30, 16, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(-16, 18); g.lineTo(22, -40); g.moveTo(16, 18); g.lineTo(-22, -40); g.stroke(); }
+  else if (kind === 'count') { rr(-34, -44, 68, 88, 12); g.stroke(); g.fillRect(-22, -32, 44, 18);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { g.beginPath(); g.arc(-18 + c * 18, 4 + r * 20, 5, 0, 7); g.fill(); } }
+  else if (kind === 'moon') { g.beginPath(); g.arc(0, 0, 40, 0.35 * Math.PI, 1.65 * Math.PI, false); g.arc(18, -6, 32, 1.5 * Math.PI, 0.45 * Math.PI, true); g.closePath(); g.fill();
+    g.beginPath(); g.arc(34, -34, 4, 0, 7); g.fill(); }
+  else if (kind === 'in') { g.beginPath(); g.moveTo(0, -40); g.lineTo(0, 30); g.moveTo(-26, 6); g.lineTo(0, 32); g.lineTo(26, 6); g.stroke(); g.fillRect(-36, 38, 72, 7); }
+  else if (kind === 'out') { g.beginPath(); g.moveTo(0, 34); g.lineTo(0, -34); g.moveTo(-26, -10); g.lineTo(0, -36); g.lineTo(26, -10); g.stroke(); g.fillRect(-36, 38, 72, 7); }
+  else if (kind === 'heart') { g.beginPath(); g.moveTo(0, 36); g.bezierCurveTo(-60, -6, -30, -50, 0, -20); g.bezierCurveTo(30, -50, 60, -6, 0, 36); g.fill(); }
+  g.restore();
+}
+function icon3d(kind, x, y, r, tint, a) {
+  g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 50; g.shadowOffsetY = 18;
+  const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.1, x, y, r);
+  if (tint === 'gold') { gr.addColorStop(0, '#FFF0A0'); gr.addColorStop(0.5, '#FFD21F'); gr.addColorStop(1, '#8A6A00'); }
+  else { gr.addColorStop(0, '#FF7478'); gr.addColorStop(0.5, '#D3161C'); gr.addColorStop(1, '#5A0508'); }
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill(); shadowOff();
+  g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.stroke();
+  const sh = g.createRadialGradient(x - r * 0.35, y - r * 0.5, 2, x - r * 0.35, y - r * 0.5, r * 0.6); sh.addColorStop(0, 'rgba(255,255,255,0.55)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = sh; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  glyph(kind, x, y, r / 85); g.restore();
+}
+// Icon carousel: the active icon big in the centre with its label; the others smaller and dim at the sides (slides in).
+EL.icons = function (e, t) {
+  if (t < e.at || (e.until != null && t >= e.until)) return; const k = e.active, n = e.items.length; const sl = easeIO(prog(t, e.at, 0.55));
+  const off = (1 - sl) * 520;   // slide from the right as the new item takes focus
+  for (let j = 0; j < n; j++) {
+    const d = j - k; if (Math.abs(d) > 1 && !(e.showAll)) continue;
+    const x = 960 + d * 560 + off, big = d === 0, r = big ? 170 : 105;
+    icon3d(e.items[j].icon, x, 470, r, big ? e.items[j].tint : 'red', (big ? 1 : 0.35) * fadeOut(e, t));
+    g.globalAlpha = (big ? 1 : 0.4) * fadeOut(e, t); font(big ? 64 : 40, 800); g.textAlign = 'center';
+    g.fillStyle = big ? (e.items[j].tint === 'gold' ? C.yellow : C.white) : 'rgba(255,255,255,0.7)'; g.fillText(e.items[j].label, x, 470 + r + (big ? 100 : 70));
+    g.textAlign = 'left'; g.globalAlpha = 1;
+  }
+};
+// Clipboard: black board, metal clip, white sheet; lines type on as they are spoken.
+EL.clipboard = function (e, t) {
+  const p = ease(prog(t, e.at, 0.45)); if (p <= 0) return; const x = e.x ?? 560, y = (e.y ?? 120) + (1 - p) * 60, w = e.w ?? 800, h = e.h ?? 880;
+  g.save(); g.globalAlpha = p * fadeOut(e, t); g.translate(x + w / 2, y + h / 2); g.rotate(-0.025); g.translate(-(x + w / 2), -(y + h / 2));
+  g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 60; g.shadowOffsetY = 24; rr(x, y, w, h, 34); g.fillStyle = '#1B1B1E'; g.fill(); shadowOff();
+  g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.12)'; g.stroke();
+  rr(x + 40, y + 70, w - 80, h - 110, 10); g.fillStyle = '#F7F5F0'; g.fill();
+  const cg = g.createLinearGradient(0, y - 30, 0, y + 70); cg.addColorStop(0, '#E8E8EC'); cg.addColorStop(1, '#8D8D94');   // clip
+  rr(x + w / 2 - 130, y - 26, 260, 96, 22); g.fillStyle = cg; g.fill(); rr(x + w / 2 - 50, y - 6, 100, 30, 14); g.fillStyle = '#1B1B1E'; g.fill();
+  font(46, 800); g.fillStyle = '#111111'; g.fillText(e.title, x + 90, y + 190);
+  g.fillStyle = C.red; g.fillRect(x + 90, y + 214, 120, 7);
+  e.lines.forEach((l, k) => { if (t < l.at) return; const ly = y + 330 + k * 170, n = Math.floor(clamp((t - l.at) / 0.6) * l.s.length);
+    font(44, 700); g.fillStyle = l.color || '#111111'; g.fillText(l.s.slice(0, n), x + 90, ly);
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 90, ly + 56, w - 180, 3);
+    if (n >= l.s.length && l.blank) { const q = ease(prog(t, l.at + 0.6, 0.3)); g.globalAlpha = q * p * fadeOut(e, t); font(44, 600); g.fillStyle = C.red; g.fillText('$ ______', x + 90, ly + 48 + 0); g.globalAlpha = p * fadeOut(e, t); } });
+  g.restore(); g.globalAlpha = 1;
+};
+// Glass prompt bars: frosted rounded bars stack up, text types on, a round send button on the right.
+EL.prompts = function (e, t) {
+  e.rows.forEach((r, k) => { const p = ease(prog(t, r.at, 0.4)); if (p <= 0) return; const w = e.w ?? 1200, h = 118, x = 960 - w / 2, y = (e.y ?? 330) + k * 170 + (1 - p) * 40;
+    g.globalAlpha = p * fadeOut(e, t); glass(x, y, w, h, h / 2, r.gold ? C.yellow : null);
+    const n = Math.floor(clamp((t - r.at) / 0.55) * r.s.length); font(46, 700); g.fillStyle = r.gold ? '#111111' : C.white; g.fillText(r.s.slice(0, n), x + 60, y + h / 2 + 16);
+    g.beginPath(); g.arc(x + w - h / 2, y + h / 2, 38, 0, 7); g.fillStyle = r.gold ? '#111111' : C.red; g.fill();
+    g.strokeStyle = r.gold ? C.yellow : C.white; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); const bx = x + w - h / 2, by = y + h / 2;
+    g.moveTo(bx, by + 16); g.lineTo(bx, by - 16); g.moveTo(bx - 13, by - 4); g.lineTo(bx, by - 17); g.lineTo(bx + 13, by - 4); g.stroke(); g.globalAlpha = 1; });
+};

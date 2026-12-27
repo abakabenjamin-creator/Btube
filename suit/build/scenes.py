@@ -142,22 +142,14 @@ n = V[23]; vcard(23, [T("Solomon's money, left alone", a0(n), 960, 150, 50, weig
                      SRC("In today's money. Illustration: about 4.5% a year after inflation. Not a promise.", a0(n) + 0.5)])
 rolls(24, [39841, 39854], ['twenty'])
 rolls(25, [11699])
-n = V[26]; vcard(26, [T('Your cloth', a0(n), 300, 280, 60, align='left', weight=800, color=DIM),
-                     dict(type='rows', x=300, y=440, w=1320, gap=150, size=62, rule=True, rows=[
+n = V[26]; vcard(26, [dict(type='clipboard', at=round(a0(n), 2), title='Your cloth', lines=[
                          dict(s="What you've saved", at=wt(n, 'saved')), dict(s='What you add every month', at=wt(n, 'add')),
-                         dict(s='What you owe', at=wt(n, 'owe'), tcolor=RED)])])
+                         dict(s='What you owe', at=wt(n, 'owe'), color=RED)])])
 # ================= FRAMEWORK =================
 WORDS3 = ['MEASURE', 'STITCH', 'WEAR']
-def three(i, cues, lit_last=True):
-    n = V[i]; els = []
-    for k, w in enumerate(WORDS3):
-        x = 560 + 400 * k
-        els.append(dict(type='pill', at=round(a0(n), 2), str=w, x=x, y=540, size=50, weight=800, w=340, tint=None, font=None))
-        if k < len(cues):
-            t = cues[k]; un = cues[k + 1] if k + 1 < len(cues) else None
-            els.append(dict(type='pill', at=round(t, 2), str=w, x=x, y=540, size=50, weight=800, w=340, tint=RED, **({'until': round(un, 2)} if un else {})))
-            sfx.append(('tick', t))
-    vcard(i, els)
+def three(i, cues, lit_last=True):   # Monk 1 bubble map: 3 spheres on a dashed orbit, the active one glows red
+    n = V[i]; sfx.extend(('tick', t) for t in cues)
+    vcard(i, [dict(type='orbit', at=round(a0(n), 2), labels=WORDS3, cues=[round(c, 2) for c in cues], y=560)])
 three(27, [wt(V[27], 'measure'), wt(V[27], 'stitch'), wt(V[27], 'wear')])
 SUB = ['How much you *really* need', 'The hard work', 'The life you live the *whole* time']
 OBJ = f'file://{ROOT}/assets/objects/'
@@ -200,6 +192,8 @@ def person(src, fy, credit, at, dur=8): return [dict(type='photo', fit='full', c
                                               dict(type='shade', at=round(at, 2))]
 def fact(s, at, y, size=50, color=None, weight=800): return T(s, at, 110, y, size, align='left', weight=weight, shadow=True, **({'color': color} if color else {}))
 RRC = 'Photo: estate of Ronald Read / AP'
+def cover(src, fx, fy, credit, at, dur=8): return [dict(type='photo', src=PH + src, at=round(at, 2), x=0, y=0, w=1920, h=1080, fx=fx, fy=fy, dur=dur, credit=credit),
+                                                 dict(type='shade', at=round(at, 2))]
 n = V[37]; ta, tb = a0(n) - 0.1, wt(n, 'pumped') - 0.08      # the real man, full screen, as his name is said
 card(person('ronald_read_4x.jpg', 0.40, RRC, ta) +
      [dict(type='namepill', at=round(wt(n, 'Ronald') - 0.1, 2), x=90, y=900, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], ta, tb)
@@ -208,7 +202,7 @@ n = V[38]; card(person('ronald_read_4x.jpg', 0.40, RRC, a0(n) - 0.1) +
      [fact('Gas station attendant', a0(n), 650, 48, 'rgba(255,255,255,0.75)', 700),
       fact('Part-time janitor, JCPenney', wt(n, 'janitor') - 0.1, 740, 56, GOLD),
       dict(type='namepill', at=round(a0(n), 2), x=90, y=900, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], a0(n) - 0.1, nxt(n))
-n = V[39]; vcard(39, person('buffett_2015.jpg', 0.2, 'Photo: U.S. International Trade Administration (public domain)', a0(n)) +
+n = V[39]; vcard(39, cover('buffett_wide.jpg', 0.5, 0.25, 'Photo: U.S. International Trade Administration (public domain)', a0(n)) +
                     [fact('First stock at 11', wt(n, 'eleven'), 650, 60),
                      fact('Most famous investor in the world', wt(V[40], 'famous'), 740, 46, 'rgba(255,255,255,0.8)', 700),
                      dict(type='namepill', at=round(a0(n) + 0.3, 2), x=90, y=900, name='Warren Buffett', role='Investor', color=GOLD)], j=40)
@@ -260,19 +254,16 @@ three(64, [wt(V[64], 'measuring'), wt(V[64], 'stitching')])
 rolls(65, [46977, 31410], ['goes']); rolls(66, [13270, 24970, 23075], ['field', 'light'])
 # ================= WHEN YOU JUST HAVE BILLS: three things =================
 ITEMS = ['Cut one', 'Count once', 'Put it down for the night']
-def listcard(i, k):
-    n = V[i]; rows = []
-    for j in range(k + 1):
-        cur = j == k
-        rows.append(dict(s=ITEMS[j], at=round(a0(n) + (0.1 if cur else -0.2), 2), tcolor=GOLD if cur else 'rgba(255,255,255,0.5)', color=RED if cur else 'rgba(255,255,255,0.2)',
-                         ncolor=WHITE))
-    vcard(i, [T('When you just have bills', a0(n), 300, 300, 52, align='left', weight=700, color=DIM),
-              dict(type='rows', x=300, y=470, w=1300, gap=150, size=66, num=True, rows=rows)])
+ICONS = [dict(icon='scissors', label='Cut one', tint='red'), dict(icon='count', label='Count once', tint='red'), dict(icon='moon', label='Put it down for the night', tint='gold')]
+def listcard(i, k):   # Monk 1 round 3D icons: the current one big in the centre, the others small at the sides
+    n = V[i]; vcard(i, [T('When you just have bills', a0(n), 960, 150, 50, weight=700, color=DIM),
+                        dict(type='icons', at=round(a0(n) - 0.05, 2), active=k, items=ICONS)])
     sfx.append(('tick', a0(n) + 0.1))
 listcard(67, 0); rolls(68, [52079]); listcard(69, 1)
-n = V[70]; vcard(70, [dict(type='pill', at=round(wt(n, 'came'), 2), str='Came in', x=520, y=540, size=52, weight=800, w=420, tint=None),
-                     dict(type='pill', at=round(wt(n, 'went'), 2), str='Went out', x=960, y=540, size=52, weight=800, w=420, tint=None),
-                     dict(type='goldtag', at=wt(n, 'enjoy'), str='Enjoyed', x=1400, y=540, size=56)])
+n = V[70]; FLOW = [dict(icon='in', label='Came in', tint='red'), dict(icon='out', label='Went out', tint='red'), dict(icon='heart', label='Enjoyed', tint='gold')]
+vcard(70, [dict(type='icons', at=round(wt(n, 'came') - 0.1, 2), active=0, items=FLOW, until=round(wt(n, 'went') - 0.1, 2)),
+           dict(type='icons', at=round(wt(n, 'went') - 0.1, 2), active=1, items=FLOW, until=round(wt(n, 'enjoy') - 0.1, 2)),
+           dict(type='icons', at=round(wt(n, 'enjoy') - 0.1, 2), active=2, items=FLOW)])
 listcard(71, 2); rolls(72, [48151])
 # ================= CLOSE =================
 n = V[73]; vcard(73, [T('25 years × 52 Saturdays', a0(n), 960, 260, 56, weight=700, color=DIM),
