@@ -1,3 +1,9 @@
 src/
 work/
 out/
+assets/people/
+assets/receipts/dl/
+assets/stock/
+build/transcribe.log
+clips/
+node_modules

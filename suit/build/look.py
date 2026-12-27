@@ -89,16 +89,12 @@ while True:
     ff = ff + 0.35 * (ylum - cv2.GaussianBlur(ylum, (0, 0), 1.0)[..., None])
     small = cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float32)
     bgb = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (W, H), interpolation=cv2.INTER_LINEAR)   # ~f/2 lens blur
-    lumb = bgb.mean(2, keepdims=True) / 255; prot = np.clip((lumb - 0.6) / 0.3, 0, 1)
-    bgb = bgb * (0.56 + 0.44 * prot)                                   # room ~ -0.7 stop, lamps keep glowing
-    bl = bgb.mean(2, keepdims=True); bgb = bl + (bgb - bl) * 1.35        # richer room colour
-    bgb = bgb + cv2.resize(cv2.GaussianBlur(np.clip(small - 170, 0, 255), (0, 0), 14), (W, H)) * np.array([0.25, 0.6, 1.0], np.float32) * 0.9   # warm lamp glow
-    bgb = bgb + TEAL * GLOW[..., None] * (1 - prot)                     # cool accent light on the far wall (Monk 1)
+    # room keeps its own brightness and colour (owner: no moody background) - only the lens blur
     A = cv2.GaussianBlur(cv2.erode(al, np.ones((3, 3), np.uint8)), (0, 0), 2.0)[..., None]
     comp = ff * A + bgb * (1 - A)
     face = cv2.resize(np.exp(-(((xx4 - cx / 4) / (fw / 4 * 1.8)) ** 2 + ((yy4 - cy / 4) / (fw / 4 * 2.4)) ** 2)), (W, H))
-    comp = comp * (VIG * (1 + 0.07 * face))[..., None]
-    cl = comp.mean(2, keepdims=True); comp = cl + (comp - cl) * 1.08
+    comp = comp * (1 + 0.05 * face)[..., None]
+    cl = comp.mean(2, keepdims=True); comp = cl + (comp - cl) * 1.02
     o8 = cv2.LUT(np.clip(comp, 0, 255).astype(np.uint8), LUT)
     if STILLS: cv2.imwrite(f'{dst}/full{n:05d}.png', o8); cv2.imwrite(f'{dst}/orig{n:05d}.png', cv2.imread('/dev/null') if False else f0); cv2.imwrite(f'{dst}/f{n:05d}.jpg', np.hstack([cv2.resize(f, (960, 540)), cv2.resize(o8, (960, 540))]), [cv2.IMWRITE_JPEG_QUALITY, 92]); 
     else: p.stdin.write(o8.tobytes())

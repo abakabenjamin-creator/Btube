@@ -54,12 +54,10 @@ The job column is a suggestion: change any job you don't like.
 >   - The mid band is cleaned: creases, wrinkles, dark marks and blotches. Dark detail is lifted about 90%; bright detail is softened.
 >   - The tone layer is evened: shine down, dark patches lifted.
 > - Glasses, eyes, brows, lips and beard are never touched. Neutral, grey pixels are kept out of the skin mask.
-> - **Camera = the Monk 1 video:**
->   - Shallow depth of field: the room is soft, as at about f/2.
->   - The room is about 0.7 stop darker than the face, with richer colour.
->   - Warm practical lamps glow, and a cool teal accent sits on the far wall.
->   - The face is crisp with a gentle lift.
->   - Deep, clean blacks.
+> - **Camera:**
+>   - Monk 1's shallow depth of field: the room is soft, the face crisp with a gentle lift.
+>   - The room keeps its own brightness and warm colour.
+>   - **No moody or darkened background and no teal accent.** The owner rejected that.
 >   - The person mask comes from a guided filter and is feathered, so there is never an outline, halo or rim glow.
 > - Tool: `suit/build/look.py`, the same settings for front and side.
 > This rule overrides the smoothing, rim and background lines below.
