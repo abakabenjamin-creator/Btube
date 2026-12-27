@@ -1,5 +1,7 @@
 # MONK1 Visual DNA
 
+> **Superseded in part (2026-12-27):** `MAIN_MONK_DNA.md` is now the master visual DNA. Its colours (red #D3161C, gold #FFD21F, green #0B7A3B; white text on red and green, black text on gold) replace the brand colours below, and it wins on any conflict.
+
 **Source studied:** `monk1_clean.mp4` (18:01, ads/UI removed), the cleaned version of "Learn These 7 Skills, Never Worry About Money Again" (Sandeep Swadia, "I started as a monk in training…").
 **Method:** 541 frames (one every 2 s) + 337 scene-change frames (one per detected shot), Whisper transcript with word timings, shot-length stats, k-means colour sampling, loudness and spectrogram analysis.
 **Timestamps** below are `mm:ss` in `monk1_clean.mp4`. `clip ###` = `clips/monk1_###_*.mp4` (see `clips/index.csv`).

@@ -1,5 +1,7 @@
 # MONK 1 — EDITING STYLE (VIDEO AGENT PROMPT)
 
+> **Superseded in part (2026-12-27):** `MAIN_MONK_DNA.md` is now the master visual DNA. Its colours (red #D3161C, gold #FFD21F, green #0B7A3B; white text on red and green, black text on gold) replace the brand colours below, and it wins on any conflict.
+
 Standing editing rules for Monk 1 videos (supplied by the channel owner, 2026-12-25). Where this conflicts with
 `monk1_visual_dna.md`, this document wins.
 

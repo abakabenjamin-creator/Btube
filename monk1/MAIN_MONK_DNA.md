@@ -1,0 +1,183 @@
+# MAIN MONK: master visual DNA
+
+**This is the main visual DNA for every video I edit for the channel** (set by the channel owner, 2026-12-27).
+
+**How it fits with the older files:**
+- It combines the new DNA colours with the editing rules in `editing_style_prompt.md`. Those rules still apply unless something here changes them.
+- It adds a measured scale from the Monk 1 video (`angles/angle_pattern.md`): how often he changes angle, what fills the voiceover, and how graphics and data are used.
+- Where this file conflicts with `editing_style_prompt.md` or `monk1_visual_dna.md`, **this file wins**.
+
+---
+
+## 1. Colours
+
+These are the only brand colours. They replace every earlier set, including the November red #E10600, white, yellow #FFD400 and green #00A651.
+
+| Colour | Code | Text on it | Contrast |
+|---|---|---|---|
+| **Red** | `#D3161C` | **White** | 5.4 : 1 |
+| **Gold** | `#FFD21F` | **Black** (never white: only 1.5 : 1) | 13.7 : 1 |
+| **Green** | `#0B7A3B` | **White** | 5.4 : 1 |
+
+**Base colours**, used for backgrounds and plain text, not as brand colours:
+- **Black `#0A0A0A`:** card and graphic backgrounds.
+- **White `#FFFFFF`:** all ordinary text.
+- On black, gold text is very readable (13.7 : 1).
+- Red or green *text* on black is only 3.7 : 1. Use it for big bold numbers only (24 px or larger), never for body text.
+
+**Each colour has one job,** so viewers learn what it means:
+
+| Colour | Job | Examples |
+|---|---|---|
+| **Gold** | The **one** key word or number on a card, or in a thought on the side view | "they sell **feelings**", "**$1,700**" |
+| **Green** | Money growing, gains, the right move, the winner | Compounding curves, the winning saver's total, Solomon |
+| **Red** | Money shrinking, losses, fees, debt, warnings, the wrong move | Fee numbers, a crashing line, Simon's overtime |
+
+The job column is a suggestion: change any job you don't like.
+
+**Colour rules:**
+- **One gold item per card or thought.** Never two.
+- **Never colour a word green or red just for decoration.** Use them only when the line is about gain or loss.
+- **Red is for warnings, not for branding the frame.** There are no red borders or red bars on every shot. The ABAKA SIKA mark and the Subscribe button keep their own design.
+
+**Fonts (unchanged):**
+- **Poppins Bold or ExtraBold:** titles, numbers and framework cards.
+- **Inter:** everything else.
+
+---
+
+## 2. The Main Monk scale: targets for every long-form video
+
+These numbers come from measuring the Monk 1 video (331 shots, 18 min). The target band is what to aim for in a 10–20 minute video.
+
+### 2a. Shares of the edit
+
+| What | Monk 1 measured | **Target band** |
+|---|---|---|
+| FRONT view (presenter facing camera) | 44 % of runtime | **40–50 %** |
+| SIDE view (presenter at an angle) | 16 % | **12–20 %** |
+| VOICEOVER (presenter off screen) | 40 % | **35–45 %** |
+| Inside the voiceover: moving footage (luxury b-roll plus archive) | 54 % | **50–60 %** |
+| Inside the voiceover: designed visuals (graphic cards plus real screens) | 46 % | **40–50 %** |
+| Real screen captures (source pages, documents) | 6 % of voiceover | **5–10 %** (every quoted source gets one) |
+| Number and data visuals | about 50 s in 18 min | **at least one per proof number** (the style prompt calls for this, and Monk 1 is too light on charts) |
+
+### 2b. Shot length
+
+| Shot type | Monk 1 average | **Target** |
+|---|---|---|
+| FRONT | 4.5 s (median 3.7) | **3–6 s**. Takeaway lines may run 6–14 s. |
+| SIDE | 2.9 s (never more than 6.6) | **1.5–4 s**. Never more than 7 s. |
+| Graphic card | 4.6 s | **3–6 s**, long enough to read. Up to 20 s for a quiz or a list that builds. |
+| B-roll clip | 1.9 s | **3–6 s** (the style prompt's rule, kept for now; see §6 Q1) |
+| Whole video | 3.3 s per shot | **3–4 s per shot** |
+| Angle changes | 14 per minute, steady | **10–15 per minute**, with no slow middle |
+
+### 2c. Rhythm
+
+- **The main rhythm is FRONT and VOICEOVER taking turns.** Together they make up more than half of all angle changes.
+- **SIDE is a short break inside FRONT stretches:** FRONT → SIDE → FRONT.
+- **After b-roll, come back on FRONT.** Voiceover hands back to FRONT 3 times out of 4.
+- **Change angle about once per sentence.** About 4 in 5 cuts land in the middle of a sentence, at a phrase break, on "and", "so", "but" or "because". The voice carries straight across the cut.
+- **Pace through the video:**
+  - **Hook:** fastest. About 2 s per shot, mostly b-roll. All three angles within the first 15 s.
+  - **Middle:** steady.
+  - **Close:** slowest. The last 30–40 s is one long FRONT shot with no b-roll.
+
+### 2d. Which angle carries which kind of line
+
+| Kind of line | Goes on | Monk 1 measured |
+|---|---|---|
+| **Hook** | Mostly VOICEOVER, with quick FRONT and SIDE shots between | VO 46 % |
+| **New point** (framework name, list item, "First…") | **A VOICEOVER graphic card names it**, then cut to FRONT to explain | VO 79 % |
+| **Principle or takeaway** | **FRONT**, held longer. Can be followed by the principle card. | FRONT 66 % |
+| **Personal story** | Switch FRONT, SIDE and VO every phrase. The key moments get the longest FRONT shots. | about 3.5 s a shot |
+| **Famous-person story** | Archive footage, cut on each detail | VO 78 % |
+| **Number** | VOICEOVER graphic (counter, bar, curve, calculator) | VO 60 % |
+| **Joke or aside** | Setup on b-roll is fine. **The punchline lands on FRONT or SIDE** so we see his face. | FR 40 %, SI 25 % |
+| **Transition** ("Now let's go to…") | **SIDE or a chapter-map card.** FRONT is saved for content. | SI 28 %, VO 57 % |
+| **Ending** | **FRONT**, one long take | FRONT 71 % |
+
+---
+
+## 3. The graphics system, learned from Monk 1 and recoloured
+
+Monk 1 uses a small set of graphics that come back again and again. Each one is used here in the Main Monk colours.
+
+| Graphic | When it's used | How it looks in Main Monk |
+|---|---|---|
+| **Chapter map** (three bubbles on a dashed orbit, such as Self / Others / Reality) | Every section change. The camera pushes into the active bubble. | Black field. Active bubble red with a white label. The others white at 10 %. |
+| **Framework card** ("2 / 5", with progress marks) | Each framework | Black. Number in Poppins. The active mark gold. Different entrance each time. |
+| **List card** (pyramid levels, Personal / Permanent / Pervasive, cheat codes 1–3, C-A-R-E) | Each list item, as he says it | Black. Items appear one by one. The current item gold, the earlier ones white at 50 %. |
+| **Icon trio** (attention, credit, ownership) | Lists of three actions | White line icons in red circles on black. The active icon's label gold. |
+| **Principle card** | The takeaway line | Black. White text. One gold word. A subtle hit sound. Same design every time. |
+| **Quiz or clipboard card** | Questions he reads out | A clean card on black. Questions in white. Answers appear in green (right) or red (wrong). |
+| **Data callout beside the presenter** (donut, counter, "$3B → $160B") | A number said on camera | Beside him, never on his face. Growth green, loss red, the key number gold. |
+| **Counter, bar or curve** (full screen) | Proof numbers, compounding | Black. Growth green, loss red. Source in small white text at the bottom. |
+| **Phone calculator** | Any sum in the script | He moves to the side, and a calculator types out the sum. Result in gold. |
+| **Real source scroll** | Every quoted study or source | A real screen capture of the source page, with the quoted line highlighted in gold at about 35 %. |
+
+**These rules from the style prompt still apply:**
+- Text on a card appears with the card, already set (no typing).
+- Letters that fly from his mouth are only for the side view.
+- B-roll stays clean.
+- Archive clips of real people may carry no name tag.
+
+---
+
+## 4. Section-by-section map (use with §2)
+
+1. **Cold open:**
+   - About 2 s per shot.
+   - The dream number on a counter.
+   - One cinematic metaphor shot.
+   - N small markers for the N frameworks.
+   - Suspense music underneath.
+2. **Chapter map:** at every new section.
+3. **Each framework:**
+   - Framework card (voiceover).
+   - FRONT explains.
+   - Proof number on a graphic, with a source scroll if one is quoted.
+   - Examples on luxury b-roll, switching FR / SI / VO every phrase.
+   - Takeaway line on FRONT, held.
+   - Principle card.
+4. **Lists inside a framework:** each item named on a card (voiceover), then explained on FRONT, with SIDE for the short bridging lines.
+5. **Peak framework:**
+   - Split-screen comparison, with the winner going green and the loser red.
+   - About 1 s of silence before the reveal.
+   - The story on archive footage, cutting back to FRONT for his reactions.
+6. **Recap:** the principle cards come back and stack.
+7. **Close:**
+   - FRONT, with a slow push-in and one long take.
+   - The comment question as a still bubble above his shoulder.
+
+---
+
+## 5. Paste-ready prompt (for the Monk 1 project and video agents)
+
+> **MAIN MONK DNA (master visual style).** Brand colours: red `#D3161C`, gold `#FFD21F`, green `#0B7A3B`, on a black `#0A0A0A` base, with white for plain text. White text on red and green; black text on gold (never white on gold). These replace all earlier brand colours. Gold = the one key word or number per card or thought. Green = money growing, gains, the winner. Red = money shrinking, losses, warnings, the loser. Fonts: Poppins Bold for titles and numbers, Inter for the rest.
+> **Edit scale:** FRONT 40–50 % of runtime, SIDE 12–20 %, VOICEOVER 35–45 %. Voiceover is about 55 % luxury or archive footage and 45 % graphics or real screens. Change angle about once per sentence, cutting mid-sentence on "and / so / but / because". Average 3–4 s per shot, 10–15 angle changes a minute. FRONT shots 3–6 s, with takeaways up to 14 s. SIDE 1.5–4 s, never more than 7 s. Cards 3–6 s.
+> **Who carries what:** each new point is named on a voiceover graphic card, then explained on FRONT. Takeaways go on FRONT, held, then the principle card. Transitions go on SIDE or a chapter-map card. Numbers go on graphics (counter, bar, curve, calculator), with real source scrolls for quoted studies. Punchlines land on his face. After b-roll, return to FRONT. Hook: fastest, about 2 s per shot. Close: one long FRONT take with no b-roll.
+> **Recurring graphics:** chapter map (three bubbles, active one red), framework card "N / 5" with a gold mark, list cards that build item by item with the current item gold, icon trios in red circles, principle card (black, white text, one gold word), quiz card with green and red answers, data callouts beside the presenter, phone calculator, real source scroll. Card text appears with the card, already set. Side-view text flies from his mouth. B-roll stays clean, with no name tags.
+
+---
+
+## 6. Open questions for the channel owner
+
+Monk 1 does a few things that differ from your written style prompt. Until you decide, I follow your prompt:
+
+1. **B-roll pace.** Monk 1 cuts stock every ~2 s; your prompt says every 3–6 s. *Current: 3–6 s, but up to ~2 s in the hook.*
+2. **Words on b-roll.** Monk 1 puts hook words and quotes over footage (about 32 s in all); your prompt says b-roll stays 100 % clean. *Current: clean, with words only on cards and on the side view.*
+3. **Name tags.** Monk 1 puts a name tag on archive clips (e.g. "Ed Sheeran, Singer Songwriter"); your prompt bans tags on footage. *Current: no tags. The name is said in the voice, or shown on a card.*
+4. **Charts.** Monk 1 has almost no charts; your prompt wants an animated graphic for every number. *Current: a graphic for every proof number.*
+
+---
+
+## 7. Final check (added to the style prompt's checklist)
+
+1. Are only `#D3161C`, `#FFD21F` and `#0B7A3B` used as brand colours, with no leftover November colours?
+2. Is all text on gold black, and all text on red and green white?
+3. Is there exactly one gold item per card or thought, and is green or red used only for gain or loss?
+4. Are FRONT, SIDE and VO shares and shot lengths inside the §2 bands?
+5. Is each new point named on a card, each takeaway on FRONT, and each transition on SIDE or the map?
+6. Is the hook fast and the close one long FRONT take?
