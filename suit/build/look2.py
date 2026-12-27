@@ -16,7 +16,7 @@ DM = np.array(R['lab_mean'], np.float32) - np.array(O['lab_mean'], np.float32)  
 PA = 1.5; STAB = [33, 133, 263, 362, 1, 168, 6, 61, 291, 152, 10, 234, 454]; P0 = None; PORE = None
 RNG = np.random.default_rng(1)
 TX = json.load(open(B + 'build/tex_targets.json')); TREF = TX['ref']; GS = [None] * 6
-RLUT = np.load(B + 'build/room_lut.npy')   # room colours + brightness matched to the owner's room photo
+RLUT = np.load(B + f'build/room_lut_{cam}.npy')   # room colours + brightness matched to the owner's room photo
 SC = np.load(B + f'build/skin_curves_{cam}.npy')
 print('band gains', np.round(K, 2), 'skin lab shift', np.round(DM, 1), flush=True)
 c = cv2.VideoCapture(src); fps = c.get(5); W, H = int(c.get(3)), int(c.get(4)); c.release()
