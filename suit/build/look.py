@@ -29,11 +29,14 @@ def poly(m, pts, val, grow=0):
     cv2.fillPoly(m, [pts.astype(np.int32)], val)
 # grade curve (on 0..1): soft S, lifted blacks a touch, highlights rolled off
 x = np.linspace(0, 1, 256)
-curve = np.clip(0.008 + 0.985 * (x + 0.10 * x * (1 - x) * (x - 0.45) * 2.2), 0, 1)
+curve = np.clip(0.004 + 0.99 * (x + 0.16 * x * (1 - x) * (x - 0.42) * 2.2), 0, 1)
 LUT = (curve * 255).astype(np.uint8)
 W4, H4 = W // 4, H // 4
 yy4, xx4 = np.mgrid[0:H4, 0:W4].astype(np.float32)
 vig4 = np.clip(1 - 0.16 * (((xx4 - W4 / 2) / (W4 * 0.62)) ** 2 + ((yy4 - H4 * 0.45) / (H4 * 0.75)) ** 2), 0.78, 1).astype(np.float32)
+VIG = cv2.resize(vig4, (W, H)); yyF, xxF = np.mgrid[0:H, 0:W].astype(np.float32)
+GLOW = np.exp(-(((xxF - W * 0.95) / (W * 0.30)) ** 2 + ((yyF - H * 0.42) / (H * 0.55)) ** 2)).astype(np.float32)
+TEAL = np.array([62, 34, -14], np.float32)   # BGR add: teal
 WARM = np.array([0.55, 0.8, 1.0], np.float32); RIMC = np.array([0.80, 0.92, 1.0], np.float32)
 last = None; n = 0; alpha_prev = None
 while True:
@@ -43,6 +46,13 @@ while True:
     f0 = f.copy(); ts = int(n * 1000 / fps); rgb = cv2.cvtColor(f, cv2.COLOR_BGR2RGB); mi = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
     r = fl.detect_for_video(mi, ts)
     if r.face_landmarks: last = np.array([(l.x * W, l.y * H) for l in r.face_landmarks[0]])
+    cm = sg.segment_for_video(mi, ts).confidence_masks
+    al = 1 - cm[0].numpy_view().astype(np.float32)
+    al = cv2.resize(al, (W, H), interpolation=cv2.INTER_LINEAR) if al.shape != (H, W) else al
+    al = cv2.ximgproc.guidedFilter(cv2.resize(f, (W // 2, H // 2)), cv2.resize(al, (W // 2, H // 2)), 8, 1e-3)
+    al = np.clip(cv2.resize(al, (W, H)), 0, 1)
+    if alpha_prev is not None: al = 0.65 * al + 0.35 * alpha_prev
+    alpha_prev = al
     # ---- 1. skin
     if last is not None:
         P = last; x0, y0 = np.maximum(P.min(0) - 40, 0).astype(int); x1, y1 = np.minimum(P.max(0) + 40, [W, H]).astype(int)
@@ -52,28 +62,44 @@ while True:
         gray = cv2.cvtColor(roi.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
         sk = np.median(gray[m > 0.5]) if (m > 0.5).any() else 120
         m *= np.clip((gray - sk * 0.55) / (sk * 0.2), 0, 1)
+        labr = cv2.cvtColor(roi.astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32)
+        chroma = np.hypot(labr[..., 1] - 128, labr[..., 2] - 128)
+        m *= cv2.GaussianBlur(np.clip((chroma - 7) / 5, 0, 1), (0, 0), 1.5)   # glasses frames, lenses, grey hairs stay untouched
         ed = cv2.GaussianBlur(np.abs(cv2.Laplacian(cv2.GaussianBlur(gray, (0, 0), 2.0), cv2.CV_32F)), (0, 0), 3)
         m *= np.clip(1 - (ed - 16) / 14, 0, 1); m = cv2.GaussianBlur(m, (0, 0), 6)
-        # real skin: frequency separation. Pores and fine texture (high band) are kept at full strength;
-        # only the tone layer is evened out (blotches, dark patches, uneven colour), and shine is tamed.
-        base = cv2.GaussianBlur(roi, (0, 0), 5)
-        tex = roi - base                                             # pores, fine lines, hair: untouched
-        even = cv2.bilateralFilter(base, 0, 18, 9)                    # tone layer only
-        even = 0.75 * even + 0.25 * cv2.GaussianBlur(base, (0, 0), 10)
-        lum = even.mean(2, keepdims=True); hi = np.clip((lum - sk * 1.25) / 40, 0, 1)
-        even = even - hi * (lum - sk * 1.25) * 0.5                   # hot spots / shine pulled down
-        sm = even + 1.0 * tex
-        a = (0.55 * m)[..., None]; f[y0:y1, x0:x1] = np.clip(roi * (1 - a) + sm * a, 0, 255).astype(np.uint8)
-    # ---- 2. natural light: no cut-out, no fake rim. A soft lens-like falloff and a gentle lift where the face is,
-    #      the way a key light on a real set reads. Everything is smooth and global, so it stays photographic.
-    if last is not None: cx, cy = last[:, 0].mean() / 4, last[:, 1].mean() / 4; fw = (last[:, 0].max() - last[:, 0].min()) / 4
-    else: cx, cy, fw = W4 / 2, H4 * 0.35, 50
-    face = np.exp(-(((xx4 - cx) / (fw * 1.8)) ** 2 + ((yy4 - cy) / (fw * 2.4)) ** 2))
-    G = (vig4 * (1 + 0.06 * face)).astype(np.float32)
-    G = cv2.resize(G, (W, H), interpolation=cv2.INTER_LINEAR)
+        # three-band skin (pro retouch): fine pores kept, wrinkles + dark marks removed, tone evened.
+        fine_lo = cv2.GaussianBlur(roi, (0, 0), 1.1)
+        fine = roi - fine_lo                                          # pores / micro texture  -> kept (real skin)
+        tone = cv2.GaussianBlur(roi, (0, 0), 15)
+        mid = fine_lo - tone                                          # wrinkles, creases, dark marks, blotches
+        # dark marks + creases: lift dark mid-band detail to the local skin level (closing on luminance)
+        ml = mid.mean(2, keepdims=True)
+        mid_clean = mid - np.minimum(ml, 0) * 0.92 - np.maximum(ml, 0) * 0.55   # dark detail almost gone, bright detail softened
+        tone_even = cv2.bilateralFilter(tone, 0, 14, 11)
+        lum = tone_even.mean(2, keepdims=True); hi = np.clip((lum - sk * 1.25) / 40, 0, 1)
+        tone_even = tone_even - hi * (lum - sk * 1.25) * 0.5          # shine down
+        lo_d = np.clip((sk * 0.95 - lum) / 25, 0, 1); tone_even = tone_even + lo_d * (sk * 0.95 - lum) * 0.6   # dark patches lifted
+        sm = tone_even + mid_clean + 0.85 * fine
+        a = (0.95 * m)[..., None]; f[y0:y1, x0:x1] = np.clip(roi * (1 - a) + sm * a, 0, 255).astype(np.uint8)
+    # ---- 2. Monk 1 camera: shallow depth of field (room soft, a stop darker, warm lamps + teal accent), face crisp.
+    #      Mask edges come from a guided filter and are feathered wide, so there is no outline or halo.
+    if last is not None: cx, cy = last[:, 0].mean(), last[:, 1].mean(); fw = last[:, 0].max() - last[:, 0].min()
+    else: cx, cy, fw = W / 2, H * 0.35, 200
     ff = f.astype(np.float32); ylum = ff.mean(2, keepdims=True)
-    ff = ff + 0.35 * (ylum - cv2.GaussianBlur(ylum, (0, 0), 1.0)[..., None])   # restore crispness lost in the avatar encode
-    o8 = cv2.LUT(np.clip(ff * G[..., None], 0, 255).astype(np.uint8), LUT)
+    ff = ff + 0.35 * (ylum - cv2.GaussianBlur(ylum, (0, 0), 1.0)[..., None])
+    small = cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float32)
+    bgb = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (W, H), interpolation=cv2.INTER_LINEAR)   # ~f/2 lens blur
+    lumb = bgb.mean(2, keepdims=True) / 255; prot = np.clip((lumb - 0.6) / 0.3, 0, 1)
+    bgb = bgb * (0.56 + 0.44 * prot)                                   # room ~ -0.7 stop, lamps keep glowing
+    bl = bgb.mean(2, keepdims=True); bgb = bl + (bgb - bl) * 1.35        # richer room colour
+    bgb = bgb + cv2.resize(cv2.GaussianBlur(np.clip(small - 170, 0, 255), (0, 0), 14), (W, H)) * np.array([0.25, 0.6, 1.0], np.float32) * 0.9   # warm lamp glow
+    bgb = bgb + TEAL * GLOW[..., None] * (1 - prot)                     # cool accent light on the far wall (Monk 1)
+    A = cv2.GaussianBlur(cv2.erode(al, np.ones((3, 3), np.uint8)), (0, 0), 2.0)[..., None]
+    comp = ff * A + bgb * (1 - A)
+    face = cv2.resize(np.exp(-(((xx4 - cx / 4) / (fw / 4 * 1.8)) ** 2 + ((yy4 - cy / 4) / (fw / 4 * 2.4)) ** 2)), (W, H))
+    comp = comp * (VIG * (1 + 0.07 * face))[..., None]
+    cl = comp.mean(2, keepdims=True); comp = cl + (comp - cl) * 1.08
+    o8 = cv2.LUT(np.clip(comp, 0, 255).astype(np.uint8), LUT)
     if STILLS: cv2.imwrite(f'{dst}/full{n:05d}.png', o8); cv2.imwrite(f'{dst}/orig{n:05d}.png', cv2.imread('/dev/null') if False else f0); cv2.imwrite(f'{dst}/f{n:05d}.jpg', np.hstack([cv2.resize(f, (960, 540)), cv2.resize(o8, (960, 540))]), [cv2.IMWRITE_JPEG_QUALITY, 92]); 
     else: p.stdin.write(o8.tobytes())
     n += 1

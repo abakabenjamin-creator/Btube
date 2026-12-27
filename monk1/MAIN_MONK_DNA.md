@@ -48,14 +48,20 @@ The job column is a suggestion: change any job you don't like.
 
 ## 1b. Presenter look: one studio, best crew (always)
 
-> **Rule 0, from the owner: a real person, real skin texture.** It must never look like an artwork, a painting, a filter or a cut-out.
-> - Keep pores and fine texture at 100%. Only the tone layer (blotches, dark patches, shine) is evened, gently, using frequency separation.
-> - No bilateral or "beauty" blur on the skin.
-> - No person cut-out relight and no fake rim glow.
-> - Light changes must be smooth and global: a soft lens falloff and a small lift where the face is.
-> - Allowed: a slight detail restore on luminance to undo the avatar encode softness, and a soft contrast curve.
-> - If a choice ever looks "treated", take it out.
->
+> **Rule 0, from the owner:** smooth skin with wrinkles and dark marks reduced, but still a real person. Never an artwork, painting or cut-out.
+> - Skin is done in three bands:
+>   - Fine pores are kept, at about 85%.
+>   - The mid band is cleaned: creases, wrinkles, dark marks and blotches. Dark detail is lifted about 90%; bright detail is softened.
+>   - The tone layer is evened: shine down, dark patches lifted.
+> - Glasses, eyes, brows, lips and beard are never touched. Neutral, grey pixels are kept out of the skin mask.
+> - **Camera = the Monk 1 video:**
+>   - Shallow depth of field: the room is soft, as at about f/2.
+>   - The room is about 0.7 stop darker than the face, with richer colour.
+>   - Warm practical lamps glow, and a cool teal accent sits on the far wall.
+>   - The face is crisp with a gentle lift.
+>   - Deep, clean blacks.
+>   - The person mask comes from a guided filter and is feathered, so there is never an outline, halo or rim glow.
+> - Tool: `suit/build/look.py`, the same settings for front and side.
 > This rule overrides the smoothing, rim and background lines below.
 
 Every avatar video, on both front and side view, gets this finish before any graphics go on. The goal: it looks like one shoot in one room, lit by a professional crew on a cinema camera, not like two separate AI renders.
