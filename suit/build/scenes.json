@@ -1,0 +1,5710 @@
+{
+"duration": 652.15,
+"images": [
+"file:///home/user/Btube/suit/assets/people/buffett_2015.jpg",
+"file:///home/user/Btube/suit/assets/people/sagmeister_2025.jpg",
+"file:///home/user/Btube/suit/assets/receipts/bo.png",
+"file:///home/user/Btube/suit/assets/receipts/bo_z.png",
+"file:///home/user/Btube/suit/assets/receipts/scf.png",
+"file:///home/user/Btube/suit/assets/receipts/scf_z.png"
+],
+"cards": [
+{
+"t0": 16.08,
+"t1": 19.19,
+"els": [
+{
+"type": "figure",
+"at": 16.184,
+"x": 760,
+"y": 780,
+"h": 600,
+"color": "rgba(255,255,255,0.22)"
+},
+{
+"type": "text",
+"str": "6\u20324\u2033",
+"at": 17.998,
+"x": 760,
+"y": 860,
+"size": 52,
+"weight": 800,
+"color": "#D3161C",
+"fam": "pop"
+},
+{
+"type": "figure",
+"at": 16.484,
+"x": 1180,
+"y": 780,
+"h": 430,
+"color": "#FFD21F",
+"outline": true
+},
+{
+"type": "text",
+"str": "Your size",
+"at": 16.68,
+"x": 1180,
+"y": 860,
+"size": 52,
+"align": "center",
+"weight": 800,
+"color": "#FFD21F"
+}
+],
+"kind": "full",
+"enter": "zoom"
+},
+{
+"t0": 48.77,
+"t1": 53.06,
+"els": [
+{
+"type": "text",
+"str": "The most important number in your goal",
+"at": 48.87,
+"x": 960,
+"y": 330,
+"size": 48,
+"align": "center",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "text",
+"str": "$1,000,000",
+"at": 49.07,
+"x": 960,
+"y": 600,
+"size": 190,
+"align": "center",
+"weight": 800,
+"fam": "pop",
+"strike": 51.678
+}
+],
+"kind": "full",
+"enter": "slide"
+},
+{
+"t0": 52.96,
+"t1": 55.78,
+"els": [
+{
+"type": "text",
+"str": "What $1,000,000 buys in 25 years",
+"at": 53.06,
+"x": 960,
+"y": 330,
+"size": 50,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "num",
+"at": 53.45,
+"to": 478000,
+"x": 960,
+"y": 610,
+"size": 200,
+"fam": "pop",
+"from": 1000000,
+"fmt": "money",
+"color": "#FFD21F",
+"dur": 1.5
+},
+{
+"type": "text",
+"str": "if prices rise about 3% a year",
+"at": 53.66,
+"x": 960,
+"y": 760,
+"size": 44,
+"align": "center",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "full",
+"enter": "rise"
+},
+{
+"t0": 86.27,
+"t1": 92.0,
+"els": [
+{
+"type": "photo",
+"scroll": true,
+"src": "file:///home/user/Btube/suit/assets/receipts/scf.png",
+"zsrc": "file:///home/user/Btube/suit/assets/receipts/scf_z.png",
+"at": 86.36,
+"dur": 5.5120000000000005,
+"w": 1920,
+"h": 1080
+},
+{
+"type": "text",
+"str": "Federal Reserve \u00b7 Survey of Consumer Finances 2022",
+"at": 86.56,
+"x": 960,
+"y": 1032,
+"size": 30,
+"align": "center",
+"weight": 700
+}
+],
+"kind": "receipt",
+"enter": "fade"
+},
+{
+"t0": 91.9,
+"t1": 96.97,
+"els": [
+{
+"type": "squares",
+"at": 91.997,
+"n": 100,
+"cols": 10,
+"size": 44,
+"gap": 14,
+"x": 230,
+"y": 250,
+"upto": 50,
+"color": "#D3161C",
+"dur": 1.2
+},
+{
+"type": "text",
+"str": "Half of families aged 55\u201364",
+"at": 92.2,
+"x": 960,
+"y": 380,
+"size": 50,
+"align": "left",
+"weight": 700
+},
+{
+"type": "text",
+"str": "have less than",
+"at": 93.05,
+"x": 960,
+"y": 480,
+"size": 50,
+"align": "left",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "num",
+"at": 93.76,
+"to": 45000,
+"x": 960,
+"y": 640,
+"size": 150,
+"fam": "pop",
+"fmt": "money",
+"color": "#FFD21F",
+"align": "left",
+"dur": 1.0
+},
+{
+"type": "text",
+"str": "in retirement accounts",
+"at": 95.38,
+"x": 960,
+"y": 730,
+"size": 50,
+"align": "left",
+"weight": 700
+},
+{
+"type": "text",
+"str": "Source: Federal Reserve, Survey of Consumer Finances 2022 (families 55\u201364)",
+"at": 92.4,
+"x": 960,
+"y": 1030,
+"size": 26,
+"align": "center",
+"weight": 500,
+"color": "rgba(255,255,255,0.6)"
+}
+],
+"kind": "full",
+"enter": "wipe"
+},
+{
+"t0": 126.56,
+"t1": 129.74,
+"els": [
+{
+"type": "charcard",
+"at": 127.77,
+"name": "Simon",
+"color": "#D3161C",
+"x": 600,
+"y": 520,
+"w": 620,
+"h": 500,
+"lines": []
+},
+{
+"type": "charcard",
+"at": 128.67,
+"name": "Solomon",
+"color": "#0B7A3B",
+"x": 1320,
+"y": 520,
+"w": 620,
+"h": 500,
+"lines": []
+}
+],
+"kind": "full",
+"enter": "flip"
+},
+{
+"t0": 135.54,
+"t1": 140.29,
+"els": [
+{
+"type": "charcard",
+"at": 135.54,
+"name": "Simon",
+"color": "#D3161C",
+"x": 600,
+"y": 520,
+"w": 620,
+"h": 500,
+"lines": [
+{
+"s": "Age 33",
+"at": 135.641,
+"dy": 230,
+"size": 46
+},
+{
+"s": "Starts from $0",
+"at": 135.941,
+"dy": 310,
+"size": 46,
+"color": "rgba(255,255,255,0.62)"
+}
+]
+},
+{
+"type": "charcard",
+"at": 135.54,
+"name": "Solomon",
+"color": "#0B7A3B",
+"x": 1320,
+"y": 520,
+"w": 620,
+"h": 500,
+"lines": [
+{
+"s": "Age 33",
+"at": 135.641,
+"dy": 230,
+"size": 46
+},
+{
+"s": "Starts from $0",
+"at": 135.941,
+"dy": 310,
+"size": 46,
+"color": "rgba(255,255,255,0.62)"
+}
+]
+},
+{
+"type": "goldtag",
+"at": 138.166,
+"str": "$1,200 a month",
+"x": 960,
+"y": 880,
+"size": 56
+}
+],
+"kind": "full",
+"enter": "fade"
+},
+{
+"t0": 160.18,
+"t1": 166.0,
+"els": [
+{
+"type": "calc",
+"at": 160.23,
+"x": 1240,
+"y": 540,
+"sc": 0.95,
+"seq": [
+[
+160.34,
+"3",
+"3",
+""
+],
+[
+160.72,
+"\u00d7",
+"3",
+"3 \u00d7"
+],
+[
+162.28,
+"1",
+"1",
+"3 \u00d7"
+],
+[
+162.47,
+"0",
+"10",
+"3 \u00d7"
+],
+[
+162.66,
+"0",
+"100",
+"3 \u00d7"
+],
+[
+163.13,
+"\u00d7",
+"300",
+"300 \u00d7"
+],
+[
+163.75,
+"4",
+"4",
+"300 \u00d7"
+],
+[
+164.46,
+"=",
+"1,200",
+"300 \u00d7 4 ="
+]
+],
+"rescolor": "#FFD21F"
+},
+{
+"type": "text",
+"str": "3 cars",
+"at": 160.34,
+"x": 300,
+"y": 380,
+"size": 64,
+"align": "left",
+"weight": 800
+},
+{
+"type": "text",
+"str": "\u00d7 $100 a car",
+"at": 162.28,
+"x": 300,
+"y": 480,
+"size": 64,
+"align": "left",
+"weight": 800
+},
+{
+"type": "text",
+"str": "\u00d7 4 Saturdays",
+"at": 163.75,
+"x": 300,
+"y": 580,
+"size": 64,
+"align": "left",
+"weight": 800
+},
+{
+"type": "text",
+"str": "a month",
+"at": 164.46,
+"x": 300,
+"y": 700,
+"size": 48,
+"align": "left",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "full",
+"enter": "zoom"
+},
+{
+"t0": 169.04,
+"t1": 171.58,
+"els": [
+{
+"type": "text",
+"str": "Solomon",
+"at": 169.14,
+"x": 960,
+"y": 300,
+"size": 56,
+"align": "center",
+"weight": 800,
+"color": "#19A55A"
+},
+{
+"type": "bars",
+"x": 360,
+"y": 500,
+"w": 1200,
+"h": 70,
+"gap": 200,
+"max": 1200,
+"rows": [
+{
+"label": "Car money each month",
+"at": 169.142,
+"valueStr": "",
+"segs": [
+{
+"v": 900,
+"color": "#0B7A3B"
+},
+{
+"v": 300,
+"color": "#D3161C"
+}
+]
+}
+]
+},
+{
+"type": "text",
+"str": "soap \u00b7 gas \u00b7 taxes",
+"at": 169.54,
+"x": 1460,
+"y": 640,
+"size": 38,
+"align": "center",
+"weight": 700,
+"color": "#D3161C"
+},
+{
+"type": "goldtag",
+"at": 170.387,
+"str": "$900 kept",
+"x": 960,
+"y": 760,
+"size": 56
+}
+],
+"kind": "full",
+"enter": "slide"
+},
+{
+"t0": 179.41,
+"t1": 183.64,
+"els": [
+{
+"type": "text",
+"str": "Simon",
+"at": 179.51,
+"x": 960,
+"y": 260,
+"size": 56,
+"align": "center",
+"weight": 800,
+"color": "#D3161C"
+},
+{
+"type": "span",
+"at": 179.513,
+"x": 260,
+"y": 420,
+"w": 1400,
+"h": 90,
+"a0": 33,
+"a1": 67,
+"ticks": [
+33,
+40,
+58,
+67
+],
+"bars": [
+{
+"from": 33,
+"to": 58,
+"color": "#D3161C",
+"at": 180.616,
+"dur": 1.6,
+"label": "25 years of overtime",
+"lalign": "in"
+}
+]
+},
+{
+"type": "num",
+"at": 182.32,
+"to": 1000000,
+"x": 960,
+"y": 780,
+"size": 120,
+"fam": "pop",
+"fmt": "money",
+"color": "#FFD21F",
+"dur": 0.6
+}
+],
+"kind": "full",
+"enter": "rise"
+},
+{
+"t0": 184.78,
+"t1": 187.82,
+"els": [
+{
+"type": "text",
+"str": "Solomon",
+"at": 184.88,
+"x": 960,
+"y": 260,
+"size": 56,
+"align": "center",
+"weight": 800,
+"color": "#19A55A"
+},
+{
+"type": "span",
+"at": 184.883,
+"x": 260,
+"y": 420,
+"w": 1400,
+"h": 90,
+"a0": 33,
+"a1": 67,
+"ticks": [
+33,
+40,
+58,
+67
+],
+"bars": [
+{
+"from": 33,
+"to": 40,
+"color": "#0B7A3B",
+"at": 185.654,
+"dur": 0.9,
+"label": "7 years"
+},
+{
+"from": 40,
+"to": 67,
+"color": "rgba(255,255,255,0.45)",
+"at": 187.218,
+"dur": 1.0,
+"dash": true
+}
+]
+},
+{
+"type": "text",
+"str": "then he stops",
+"at": 187.22,
+"x": 960,
+"y": 760,
+"size": 64,
+"align": "center",
+"weight": 800
+}
+],
+"kind": "full",
+"enter": "wipe"
+},
+{
+"t0": 191.2,
+"t1": 198.04,
+"els": [
+{
+"type": "text",
+"str": "Solomon's money, left alone",
+"at": 191.3,
+"x": 960,
+"y": 150,
+"size": 50,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "chart",
+"at": 191.398,
+"dur": 3.5209999999999866,
+"x": 300,
+"y": 230,
+"w": 1320,
+"h": 620,
+"years": 34,
+"max": 420000,
+"grid": [
+100000,
+200000,
+300000,
+400000
+],
+"xticks": [
+[
+0,
+"Age 33"
+],
+[
+7,
+"40"
+],
+[
+34,
+"67"
+]
+],
+"series": [
+{
+"ys": [
+0.0,
+14248.29806449595,
+29137.76954189422,
+44697.267235775405,
+60956.942325881246,
+77948.30279504186,
+95704.27448531469,
+114259.26490164977,
+119400.93182222403,
+124773.97375422409,
+130388.80257316417,
+136256.29868895654,
+142387.83212995957,
+148795.28457580772,
+155491.07238171904,
+162488.17063889638,
+169800.13831764672,
+177441.14454194083,
+185425.99604632813,
+193770.16586841288,
+202489.82333249142,
+211601.86538245357,
+221123.94932466396,
+231074.5270442738,
+241472.88076126613,
+252339.16039552313,
+263694.4226133216,
+275560.6716309211,
+287960.90185431245,
+300919.1424377565,
+314460.50384745555,
+328611.226520591,
+343398.7317140176,
+358851.67464114836,
+375000.00000000006
+],
+"color": "#0B7A3B",
+"lcolor": "#FFD21F",
+"lsize": 60,
+"label": true,
+"lalign": "right",
+"ldy": -30
+}
+]
+},
+{
+"type": "text",
+"str": "In today's money. Illustration: about 4.5% a year after inflation. Not a promise.",
+"at": 191.8,
+"x": 960,
+"y": 1030,
+"size": 26,
+"align": "center",
+"weight": 500,
+"color": "rgba(255,255,255,0.6)"
+}
+],
+"kind": "full",
+"enter": "flip"
+},
+{
+"t0": 223.49,
+"t1": 228.19,
+"els": [
+{
+"type": "text",
+"str": "Your cloth",
+"at": 223.59,
+"x": 300,
+"y": 280,
+"size": 60,
+"align": "left",
+"weight": 800,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "rows",
+"x": 300,
+"y": 440,
+"w": 1320,
+"gap": 150,
+"size": 62,
+"rule": true,
+"rows": [
+{
+"s": "What you've saved",
+"at": 224.551
+},
+{
+"s": "What you add every month",
+"at": 225.736
+},
+{
+"s": "What you owe",
+"at": 227.348,
+"tcolor": "#D3161C"
+}
+]
+}
+],
+"kind": "full",
+"enter": "fade"
+},
+{
+"t0": 238.0,
+"t1": 241.18,
+"els": [
+{
+"type": "pill",
+"at": 238.09,
+"str": "MEASURE",
+"x": 560,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": null,
+"font": null
+},
+{
+"type": "pill",
+"at": 238.34,
+"str": "MEASURE",
+"x": 560,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": "#D3161C",
+"until": 239.29
+},
+{
+"type": "pill",
+"at": 238.09,
+"str": "STITCH",
+"x": 960,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": null,
+"font": null
+},
+{
+"type": "pill",
+"at": 239.29,
+"str": "STITCH",
+"x": 960,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": "#D3161C",
+"until": 240.34
+},
+{
+"type": "pill",
+"at": 238.09,
+"str": "WEAR",
+"x": 1360,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": null,
+"font": null
+},
+{
+"type": "pill",
+"at": 240.34,
+"str": "WEAR",
+"x": 1360,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": "#D3161C"
+}
+],
+"kind": "full",
+"enter": "zoom"
+},
+{
+"t0": 251.56,
+"t1": 253.51,
+"els": [
+{
+"type": "text",
+"str": "1 / 3",
+"at": 251.66,
+"x": 960,
+"y": 320,
+"size": 40,
+"align": "center",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "marks",
+"at": 251.66,
+"x": 960,
+"y": 400,
+"n": 3,
+"active": 1
+},
+{
+"type": "text",
+"str": "MEASURE",
+"at": 251.71,
+"x": 960,
+"y": 640,
+"size": 170,
+"align": "center",
+"weight": 800,
+"fam": "pop"
+},
+{
+"type": "para",
+"str": "How much you *really* need",
+"at": 251.71,
+"x": 960,
+"y": 790,
+"size": 52,
+"maxw": 1400,
+"fam": "pop",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "framework",
+"enter": "slide"
+},
+{
+"t0": 265.49,
+"t1": 268.24,
+"els": [
+{
+"type": "text",
+"str": "One year, when you\u2019re older",
+"at": 265.59,
+"x": 360,
+"y": 400,
+"size": 50,
+"align": "left",
+"weight": 700
+},
+{
+"type": "bars",
+"x": 360,
+"y": 500,
+"w": 1200,
+"h": 90,
+"gap": 200,
+"max": 100,
+"rows": [
+{
+"label": "",
+"at": 265.59,
+"valueStr": "",
+"dur": 0.6,
+"segs": [
+{
+"v": 62,
+"color": "#0B7A3B"
+},
+{
+"v": 38,
+"color": "#D3161C"
+}
+]
+}
+]
+},
+{
+"type": "text",
+"str": "Social Security",
+"at": 266.36,
+"x": 732,
+"y": 660,
+"size": 44,
+"align": "center",
+"weight": 800,
+"color": "#19A55A"
+},
+{
+"type": "text",
+"str": "the gap",
+"at": 267.36,
+"x": 1332,
+"y": 660,
+"size": 48,
+"align": "center",
+"weight": 800,
+"color": "#D3161C"
+}
+],
+"kind": "full",
+"enter": "rise"
+},
+{
+"t0": 268.13,
+"t1": 271.69,
+"els": [
+{
+"type": "text",
+"str": "the gap",
+"at": 268.24,
+"x": 760,
+"y": 600,
+"size": 110,
+"align": "center",
+"weight": 800,
+"color": "#D3161C",
+"fam": "pop"
+},
+{
+"type": "text",
+"str": "\u00d7 25",
+"at": 269.62,
+"x": 1180,
+"y": 600,
+"size": 130,
+"align": "center",
+"weight": 800,
+"color": "#FFD21F",
+"fam": "pop"
+}
+],
+"kind": "full",
+"enter": "wipe"
+},
+{
+"t0": 271.74,
+"t1": 274.21,
+"els": [
+{
+"type": "text",
+"str": "Short every year",
+"at": 271.69,
+"x": 1430,
+"y": 440,
+"size": 46,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "num",
+"at": 272.65,
+"to": 15000,
+"x": 1430,
+"y": 580,
+"size": 130,
+"fam": "pop",
+"fmt": "money",
+"color": "#D3161C",
+"dur": 0.6
+}
+],
+"kind": "full",
+"side": "r",
+"enter": "flip"
+},
+{
+"t0": 274.13,
+"t1": 277.19,
+"els": [
+{
+"type": "calc",
+"at": 274.08,
+"x": 1260,
+"y": 540,
+"sc": 0.95,
+"seq": [
+[
+274.18,
+"1",
+"1",
+""
+],
+[
+274.33,
+"5",
+"15",
+""
+],
+[
+274.48,
+"0",
+"150",
+""
+],
+[
+274.63,
+"0",
+"1,500",
+""
+],
+[
+274.78,
+"0",
+"15,000",
+""
+],
+[
+274.93,
+"\u00d7",
+"15,000",
+"15,000 \u00d7"
+],
+[
+275.08,
+"2",
+"2",
+"15,000 \u00d7"
+],
+[
+275.28,
+"5",
+"25",
+"15,000 \u00d7"
+],
+[
+274.86,
+"=",
+"375,000",
+"15,000 \u00d7 25 ="
+]
+],
+"rescolor": "#FFD21F"
+},
+{
+"type": "text",
+"str": "Short $15,000 a year",
+"at": 274.23,
+"x": 300,
+"y": 470,
+"size": 60,
+"align": "left",
+"weight": 800
+},
+{
+"type": "text",
+"str": "\u00d7 25",
+"at": 274.93,
+"x": 300,
+"y": 570,
+"size": 60,
+"align": "left",
+"weight": 800
+},
+{
+"type": "text",
+"str": "= your number",
+"at": 274.86,
+"x": 300,
+"y": 680,
+"size": 60,
+"align": "left",
+"weight": 800,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "full",
+"enter": "fade"
+},
+{
+"t0": 280.58,
+"t1": 289.97,
+"els": [
+{
+"type": "text",
+"str": "Of your number, you need today",
+"at": 280.68,
+"x": 960,
+"y": 290,
+"size": 52,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "rows",
+"x": 360,
+"y": 450,
+"w": 1200,
+"gap": 150,
+"size": 62,
+"rows": [
+{
+"s": "Age 30",
+"at": 281.163,
+"v": "\u00bc",
+"vcolor": "#FFFFFF"
+},
+{
+"s": "Age 40",
+"at": 284.124,
+"v": "\u2153+",
+"vcolor": "#FFFFFF"
+},
+{
+"s": "Age 50",
+"at": 287.938,
+"v": "\u00bd",
+"vcolor": "#FFD21F"
+}
+]
+},
+{
+"type": "rect",
+"at": 281.26,
+"x": 760,
+"y": 404,
+"w": 155.0,
+"h": 56,
+"color": "#0B7A3B",
+"grow": "x",
+"dur": 0.6,
+"r": 10
+},
+{
+"type": "rect",
+"at": 281.16,
+"x": 760,
+"y": 404,
+"w": 620,
+"h": 56,
+"color": "rgba(255,255,255,0.12)",
+"r": 10,
+"dur": 0.2
+},
+{
+"type": "rect",
+"at": 284.22,
+"x": 760,
+"y": 554,
+"w": 206.66666666666666,
+"h": 56,
+"color": "#0B7A3B",
+"grow": "x",
+"dur": 0.6,
+"r": 10
+},
+{
+"type": "rect",
+"at": 284.12,
+"x": 760,
+"y": 554,
+"w": 620,
+"h": 56,
+"color": "rgba(255,255,255,0.12)",
+"r": 10,
+"dur": 0.2
+},
+{
+"type": "rect",
+"at": 288.04,
+"x": 760,
+"y": 704,
+"w": 310.0,
+"h": 56,
+"color": "#0B7A3B",
+"grow": "x",
+"dur": 0.6,
+"r": 10
+},
+{
+"type": "rect",
+"at": 287.94,
+"x": 760,
+"y": 704,
+"w": 620,
+"h": 56,
+"color": "rgba(255,255,255,0.12)",
+"r": 10,
+"dur": 0.2
+}
+],
+"kind": "full",
+"enter": "zoom"
+},
+{
+"t0": 298.91,
+"t1": 301.65,
+"els": [
+{
+"type": "text",
+"str": "2 / 3",
+"at": 299.01,
+"x": 960,
+"y": 320,
+"size": 40,
+"align": "center",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "marks",
+"at": 299.01,
+"x": 960,
+"y": 400,
+"n": 3,
+"active": 2
+},
+{
+"type": "text",
+"str": "STITCH",
+"at": 299.06,
+"x": 960,
+"y": 640,
+"size": 170,
+"align": "center",
+"weight": 800,
+"fam": "pop"
+},
+{
+"type": "para",
+"str": "The hard work",
+"at": 299.06,
+"x": 960,
+"y": 790,
+"size": 52,
+"maxw": 1400,
+"fam": "pop",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "framework",
+"enter": "slide"
+},
+{
+"t0": 314.02,
+"t1": 316.79,
+"els": [
+{
+"type": "text",
+"str": "Ronald Read, when he died",
+"at": 313.97,
+"x": 1430,
+"y": 420,
+"size": 44,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "num",
+"at": 315.63,
+"to": 8000000,
+"x": 1430,
+"y": 560,
+"size": 120,
+"fam": "pop",
+"fmt": "money",
+"color": "#FFD21F",
+"dur": 0.55
+},
+{
+"type": "text",
+"str": "pumped gas \u00b7 janitor",
+"at": 316.45,
+"x": 1430,
+"y": 650,
+"size": 40,
+"align": "center",
+"weight": 700
+}
+],
+"kind": "full",
+"side": "r",
+"enter": "rise"
+},
+{
+"t0": 319.13,
+"t1": 327.85,
+"els": [
+{
+"type": "photo",
+"src": "file:///home/user/Btube/suit/assets/people/buffett_2015.jpg",
+"at": 319.23,
+"x": 860,
+"y": 0,
+"w": 1060,
+"h": 1080,
+"fx": 0.5,
+"fy": 0.2,
+"fade": "left",
+"dur": 8,
+"credit": "Photo: U.S. International Trade Administration (public domain)"
+},
+{
+"type": "namepill",
+"at": 319.53,
+"x": 120,
+"y": 560,
+"name": "Warren Buffett",
+"role": "Investor",
+"color": "#FFD21F"
+},
+{
+"type": "text",
+"str": "First stock at 11",
+"at": 323.23,
+"x": 140,
+"y": 700,
+"size": 60,
+"align": "left",
+"weight": 800
+},
+{
+"type": "text",
+"str": "Most famous investor in the world",
+"at": 325.69,
+"x": 140,
+"y": 790,
+"size": 44,
+"align": "left",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "full",
+"enter": "wipe"
+},
+{
+"t0": 344.83,
+"t1": 349.41,
+"els": [
+{
+"type": "bars",
+"x": 360,
+"y": 430,
+"w": 1200,
+"h": 80,
+"gap": 230,
+"max": 12,
+"rows": [
+{
+"label": "$1,200 a month",
+"at": 344.827,
+"valueStr": "7 years",
+"segs": [
+{
+"v": 7,
+"color": "#0B7A3B"
+}
+]
+},
+{
+"label": "$600 a month",
+"at": 345.224,
+"valueStr": "12 years",
+"vcolor": "#FFD21F",
+"segs": [
+{
+"v": 12,
+"color": "#FFD21F"
+}
+],
+"dur": 1.4
+}
+]
+},
+{
+"type": "text",
+"str": "Slower, but it still ends.",
+"at": 347.22,
+"x": 960,
+"y": 900,
+"size": 48,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "full",
+"enter": "flip"
+},
+{
+"t0": 368.74,
+"t1": 372.57,
+"els": [
+{
+"type": "text",
+"str": "Index fund",
+"at": 368.84,
+"x": 960,
+"y": 250,
+"size": 110,
+"align": "center",
+"weight": 800,
+"fam": "pop"
+},
+{
+"type": "chart",
+"at": 368.93800000000005,
+"dur": 2.5,
+"x": 360,
+"y": 340,
+"w": 1200,
+"h": 420,
+"years": 20,
+"max": 0.45,
+"grid": [],
+"xticks": [],
+"series": [
+{
+"ys": [
+0,
+0.03,
+0.02,
+0.06,
+0.05,
+0.09,
+0.08,
+0.12,
+0.14,
+0.13,
+0.17,
+0.2,
+0.19,
+0.23,
+0.26,
+0.25,
+0.3,
+0.33,
+0.32,
+0.36,
+0.4
+],
+"color": "#0B7A3B",
+"label": false
+}
+]
+},
+{
+"type": "text",
+"str": "Something *boring*",
+"at": 370.27,
+"x": 960,
+"y": 880,
+"size": 64,
+"align": "center",
+"weight": 800
+}
+],
+"kind": "full",
+"enter": "fade"
+},
+{
+"t0": 379.21,
+"t1": 391.6,
+"els": [
+{
+"type": "text",
+"str": "His first stock \u00b7 age 11",
+"at": 379.31,
+"x": 960,
+"y": 140,
+"size": 48,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "tline",
+"at": 379.31,
+"x": 300,
+"y": 230,
+"w": 1320,
+"h": 640,
+"min": 0,
+"max": 215,
+"grid": [
+100,
+150,
+200
+],
+"pts": [
+{
+"t": 381.978,
+"v": 38,
+"label": "$38"
+},
+{
+"t": 383.854,
+"v": 27,
+"color": "#D3161C",
+"label": "$27",
+"lcolor": "#D3161C",
+"below": true
+},
+{
+"t": 386.936,
+"v": 40,
+"label": "SOLD $40",
+"lsize": 40
+},
+{
+"t": 390.498,
+"v": 200,
+"color": "#19A55A",
+"fill": "#D3161C",
+"label": "$200",
+"lcolor": "#FFD21F"
+}
+]
+},
+{
+"type": "text",
+"str": "+$2",
+"at": 388.74,
+"x": 900,
+"y": 520,
+"size": 44,
+"align": "center",
+"weight": 800,
+"color": "#19A55A"
+}
+],
+"kind": "full",
+"enter": "zoom"
+},
+{
+"t0": 400.98,
+"t1": 407.08,
+"els": [
+{
+"type": "photo",
+"scroll": true,
+"src": "file:///home/user/Btube/suit/assets/receipts/bo.png",
+"zsrc": "file:///home/user/Btube/suit/assets/receipts/bo_z.png",
+"at": 401.08,
+"dur": 5.881000000000029,
+"w": 1920,
+"h": 1080
+},
+{
+"type": "text",
+"str": "Barber & Odean, \u201cTrading Is Hazardous to Your Wealth,\u201d Journal of Finance (2000)",
+"at": 401.28,
+"x": 960,
+"y": 1032,
+"size": 30,
+"align": "center",
+"weight": 700
+}
+],
+"kind": "receipt",
+"enter": "fade"
+},
+{
+"t0": 406.98,
+"t1": 413.57,
+"els": [
+{
+"type": "bars",
+"x": 360,
+"y": 430,
+"w": 1200,
+"h": 90,
+"gap": 240,
+"max": 20,
+"rows": [
+{
+"label": "Traded the most",
+"at": 407.944,
+"valueStr": "11.4% a year",
+"vcolor": "#D3161C",
+"segs": [
+{
+"v": 11.4,
+"color": "#D3161C"
+}
+]
+},
+{
+"label": "The market",
+"at": 411.54,
+"valueStr": "17.9% a year",
+"vcolor": "#FFD21F",
+"segs": [
+{
+"v": 17.9,
+"color": "#0B7A3B"
+}
+]
+}
+]
+},
+{
+"type": "text",
+"str": "Source: Barber & Odean (2000), 66,465 households, 1991\u20131996, net returns",
+"at": 407.38,
+"x": 960,
+"y": 1030,
+"size": 26,
+"align": "center",
+"weight": 500,
+"color": "rgba(255,255,255,0.6)"
+}
+],
+"kind": "full",
+"enter": "slide"
+},
+{
+"t0": 444.24,
+"t1": 447.46,
+"els": [
+{
+"type": "text",
+"str": "3 / 3",
+"at": 444.34,
+"x": 960,
+"y": 320,
+"size": 40,
+"align": "center",
+"weight": 600,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "marks",
+"at": 444.34,
+"x": 960,
+"y": 400,
+"n": 3,
+"active": 3
+},
+{
+"type": "text",
+"str": "WEAR",
+"at": 444.39,
+"x": 960,
+"y": 640,
+"size": 170,
+"align": "center",
+"weight": 800,
+"fam": "pop"
+},
+{
+"type": "para",
+"str": "The life you live the *whole* time",
+"at": 444.39,
+"x": 960,
+"y": 790,
+"size": 52,
+"maxw": 1400,
+"fam": "pop",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+}
+],
+"kind": "framework",
+"enter": "rise"
+},
+{
+"t0": 451.96,
+"t1": 455.35,
+"els": [
+{
+"type": "photo",
+"src": "file:///home/user/Btube/suit/assets/people/sagmeister_2025.jpg",
+"at": 452.06,
+"x": 860,
+"y": 0,
+"w": 1060,
+"h": 1080,
+"fx": 0.5,
+"fy": 0.22,
+"fade": "left",
+"dur": 8,
+"credit": "Photo: Cmichel67 / Wikimedia Commons, CC BY-SA 4.0"
+},
+{
+"type": "namepill",
+"at": 452.36,
+"x": 120,
+"y": 600,
+"name": "Stefan Sagmeister",
+"role": "Designer, New York",
+"color": "#FFD21F"
+}
+],
+"kind": "full",
+"enter": "wipe"
+},
+{
+"t0": 455.25,
+"t1": 460.11,
+"els": [
+{
+"type": "text",
+"str": "Every 7 years, a year off",
+"at": 455.35,
+"x": 960,
+"y": 300,
+"size": 60,
+"align": "center",
+"weight": 800
+},
+{
+"type": "span",
+"at": 455.35,
+"x": 260,
+"y": 480,
+"w": 1400,
+"h": 90,
+"a0": 0,
+"a1": 28,
+"ticks": [
+0,
+7,
+14,
+21,
+28
+],
+"bars": [
+{
+"from": 0,
+"to": 6,
+"color": "rgba(255,255,255,0.22)",
+"at": 456.03,
+"dur": 0.5
+},
+{
+"from": 7,
+"to": 13,
+"color": "rgba(255,255,255,0.22)",
+"at": 456.23,
+"dur": 0.5
+},
+{
+"from": 14,
+"to": 20,
+"color": "rgba(255,255,255,0.22)",
+"at": 456.43,
+"dur": 0.5
+},
+{
+"from": 21,
+"to": 27,
+"color": "rgba(255,255,255,0.22)",
+"at": 456.63,
+"dur": 0.5
+},
+{
+"from": 6,
+"to": 7,
+"color": "#FFD21F",
+"at": 457.31,
+"dur": 0.4
+},
+{
+"from": 13,
+"to": 14,
+"color": "#FFD21F",
+"at": 457.56,
+"dur": 0.4
+},
+{
+"from": 20,
+"to": 21,
+"color": "#FFD21F",
+"at": 457.81,
+"dur": 0.4
+},
+{
+"from": 27,
+"to": 28,
+"color": "#FFD21F",
+"at": 458.06,
+"dur": 0.4
+}
+]
+},
+{
+"type": "text",
+"str": "studio closed for a year",
+"at": 458.83,
+"x": 960,
+"y": 740,
+"size": 48,
+"align": "center",
+"weight": 700,
+"color": "#FFD21F"
+}
+],
+"kind": "full",
+"enter": "flip"
+},
+{
+"t0": 462.43,
+"t1": 467.82,
+"els": [
+{
+"type": "text",
+"str": "How most of us live",
+"at": 462.53,
+"x": 960,
+"y": 330,
+"size": 52,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "lifebar",
+"at": 462.53,
+"x": 210,
+"y": 470,
+"w": 1500,
+"h": 120,
+"segs": [
+{
+"v": 25,
+"label": "Learning",
+"color": "rgba(255,255,255,0.25)",
+"at": 463.426
+},
+{
+"v": 40,
+"label": "Working",
+"color": "#D3161C",
+"at": 464.895
+},
+{
+"v": 15,
+"label": "Retired",
+"color": "#0B7A3B",
+"at": 466.74399999999997
+}
+]
+}
+],
+"kind": "full",
+"enter": "fade"
+},
+{
+"t0": 497.41,
+"t1": 501.85,
+"els": [
+{
+"type": "charcard",
+"at": 497.41,
+"name": "Solomon",
+"color": "#0B7A3B",
+"x": 960,
+"y": 520,
+"w": 620,
+"h": 500,
+"lines": [
+{
+"s": "Stopped saving at 40",
+"at": 498.327,
+"dy": 230,
+"size": 48
+},
+{
+"s": "$1,200 a month",
+"at": 499.702,
+"dy": 320,
+"size": 60,
+"color": "#FFD21F",
+"fam": "pop"
+},
+{
+"s": "back in his pocket",
+"at": 500.793,
+"dy": 400,
+"size": 46,
+"color": "rgba(255,255,255,0.62)"
+}
+]
+}
+],
+"kind": "full",
+"enter": "zoom"
+},
+{
+"t0": 527.34,
+"t1": 530.03,
+"els": [
+{
+"type": "pill",
+"at": 527.44,
+"str": "MEASURE",
+"x": 560,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": null,
+"font": null
+},
+{
+"type": "pill",
+"at": 527.93,
+"str": "MEASURE",
+"x": 560,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": "#D3161C",
+"until": 529.21
+},
+{
+"type": "pill",
+"at": 527.44,
+"str": "STITCH",
+"x": 960,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": null,
+"font": null
+},
+{
+"type": "pill",
+"at": 529.21,
+"str": "STITCH",
+"x": 960,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": "#D3161C"
+},
+{
+"type": "pill",
+"at": 527.44,
+"str": "WEAR",
+"x": 1360,
+"y": 540,
+"size": 50,
+"weight": 800,
+"w": 340,
+"tint": null,
+"font": null
+}
+],
+"kind": "full",
+"enter": "slide"
+},
+{
+"t0": 564.86,
+"t1": 566.71,
+"els": [
+{
+"type": "text",
+"str": "When you just have bills",
+"at": 564.96,
+"x": 300,
+"y": 300,
+"size": 52,
+"align": "left",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "rows",
+"x": 300,
+"y": 470,
+"w": 1300,
+"gap": 150,
+"size": 66,
+"num": true,
+"rows": [
+{
+"s": "Cut one",
+"at": 565.06,
+"tcolor": "#FFD21F",
+"color": "#D3161C",
+"ncolor": "#FFFFFF"
+}
+]
+}
+],
+"kind": "full",
+"enter": "rise"
+},
+{
+"t0": 572.19,
+"t1": 574.34,
+"els": [
+{
+"type": "text",
+"str": "When you just have bills",
+"at": 572.29,
+"x": 300,
+"y": 300,
+"size": 52,
+"align": "left",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "rows",
+"x": 300,
+"y": 470,
+"w": 1300,
+"gap": 150,
+"size": 66,
+"num": true,
+"rows": [
+{
+"s": "Cut one",
+"at": 572.09,
+"tcolor": "rgba(255,255,255,0.5)",
+"color": "rgba(255,255,255,0.2)",
+"ncolor": "#FFFFFF"
+},
+{
+"s": "Count once",
+"at": 572.39,
+"tcolor": "#FFD21F",
+"color": "#D3161C",
+"ncolor": "#FFFFFF"
+}
+]
+}
+],
+"kind": "full",
+"enter": "wipe"
+},
+{
+"t0": 578.02,
+"t1": 582.53,
+"els": [
+{
+"type": "pill",
+"at": 578.51,
+"str": "Came in",
+"x": 520,
+"y": 540,
+"size": 52,
+"weight": 800,
+"w": 420,
+"tint": null
+},
+{
+"type": "pill",
+"at": 579.65,
+"str": "Went out",
+"x": 960,
+"y": 540,
+"size": 52,
+"weight": 800,
+"w": 420,
+"tint": null
+},
+{
+"type": "goldtag",
+"at": 581.637,
+"str": "Enjoyed",
+"x": 1400,
+"y": 540,
+"size": 56
+}
+],
+"kind": "full",
+"enter": "flip"
+},
+{
+"t0": 589.59,
+"t1": 592.37,
+"els": [
+{
+"type": "text",
+"str": "When you just have bills",
+"at": 589.69,
+"x": 300,
+"y": 300,
+"size": 52,
+"align": "left",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "rows",
+"x": 300,
+"y": 470,
+"w": 1300,
+"gap": 150,
+"size": 66,
+"num": true,
+"rows": [
+{
+"s": "Cut one",
+"at": 589.49,
+"tcolor": "rgba(255,255,255,0.5)",
+"color": "rgba(255,255,255,0.2)",
+"ncolor": "#FFFFFF"
+},
+{
+"s": "Count once",
+"at": 589.49,
+"tcolor": "rgba(255,255,255,0.5)",
+"color": "rgba(255,255,255,0.2)",
+"ncolor": "#FFFFFF"
+},
+{
+"s": "Put it down for the night",
+"at": 589.79,
+"tcolor": "#FFD21F",
+"color": "#D3161C",
+"ncolor": "#FFFFFF"
+}
+]
+}
+],
+"kind": "full",
+"enter": "fade"
+},
+{
+"t0": 620.23,
+"t1": 624.23,
+"els": [
+{
+"type": "text",
+"str": "25 years \u00d7 52 Saturdays",
+"at": 620.33,
+"x": 960,
+"y": 260,
+"size": 56,
+"align": "center",
+"weight": 700,
+"color": "rgba(255,255,255,0.62)"
+},
+{
+"type": "squares",
+"at": 620.53,
+"n": 1300,
+"cols": 65,
+"size": 11,
+"gap": 3,
+"x": 505,
+"y": 330,
+"color": "#FFFFFF",
+"dur": 1.6720000000000255
+},
+{
+"type": "num",
+"at": 622.0,
+"to": 1300,
+"x": 960,
+"y": 800,
+"size": 140,
+"fam": "pop",
+"color": "#FFD21F",
+"dur": 0.8
+},
+{
+"type": "text",
+"str": "Saturdays",
+"at": 622.86,
+"x": 960,
+"y": 890,
+"size": 56,
+"align": "center",
+"weight": 800
+}
+],
+"kind": "full",
+"enter": "zoom"
+}
+],
+"overlays": [
+{
+"t0": 0.25,
+"t1": 4.04,
+"els": [
+{
+"type": "rect",
+"at": 0.24999999999999997,
+"x": 0,
+"y": 0,
+"w": 1920,
+"h": 1080,
+"color": "rgba(8,8,8,0.42)",
+"r": 0,
+"dur": 0.3
+},
+{
+"type": "text",
+"str": "Stop chasing the *$1,000,000* goal",
+"at": 1.17,
+"x": 960,
+"y": 560,
+"size": 70,
+"align": "center",
+"weight": 800,
+"words": true,
+"span": 1.6
+}
+]
+},
+{
+"t0": 152.52,
+"t1": 154.54,
+"els": [
+{
+"type": "namepill",
+"at": 152.77,
+"x": 90,
+"y": 980,
+"name": "Simon",
+"role": "takes overtime",
+"color": "#D3161C"
+}
+]
+},
+{
+"t0": 158.22,
+"t1": 160.28,
+"els": [
+{
+"type": "namepill",
+"at": 158.47,
+"x": 90,
+"y": 980,
+"name": "Solomon",
+"role": "cleans cars",
+"color": "#0B7A3B"
+}
+]
+},
+{
+"t0": 304.61,
+"t1": 310.24,
+"els": [
+{
+"type": "namepill",
+"at": 304.86,
+"x": 90,
+"y": 980,
+"name": "Ronald Read",
+"role": "Brattleboro, Vermont",
+"color": "#FFD21F"
+}
+]
+},
+{
+"t0": 601.67,
+"t1": 607.55,
+"panel": [
+90,
+120,
+640,
+74
+],
+"els": [
+{
+"type": "text",
+"str": "Education only, not financial advice",
+"at": 601.77,
+"x": 120,
+"y": 168,
+"size": 32,
+"align": "left",
+"weight": 700
+}
+]
+},
+{
+"t0": 639.47,
+"t1": 649.55,
+"els": [
+{
+"type": "bubble",
+"at": 639.47,
+"x": 1240,
+"y": 280,
+"w": 580,
+"str": "What would you do with six months?"
+}
+]
+}
+],
+"captions": [],
+"thoughts": [
+{
+"t0": 9.12,
+"t1": 10.58,
+"x0": 110,
+"maxw": 690,
+"y0": 342,
+"words": [
+{
+"w": "And",
+"t": 9.12,
+"e": 9.59,
+"key": false,
+"mx": 1057,
+"my": 373
+},
+{
+"w": "if",
+"t": 9.59,
+"e": 9.71,
+"key": false,
+"mx": 1057,
+"my": 373
+},
+{
+"w": "a",
+"t": 9.71,
+"e": 9.85,
+"key": false,
+"mx": 1057,
+"my": 373
+},
+{
+"w": "guy",
+"t": 9.85,
+"e": 10.01,
+"key": false,
+"mx": 1064,
+"my": 382
+},
+{
+"w": "walks",
+"t": 10.01,
+"e": 10.3,
+"key": true,
+"mx": 1064,
+"my": 382
+},
+{
+"w": "in",
+"t": 10.3,
+"e": 10.64,
+"key": false,
+"mx": 1058,
+"my": 382
+}
+]
+},
+{
+"t0": 10.64,
+"t1": 12.62,
+"x0": 110,
+"maxw": 690,
+"y0": 342,
+"words": [
+{
+"w": "and",
+"t": 10.64,
+"e": 11.09,
+"key": false,
+"mx": 1051,
+"my": 388
+},
+{
+"w": "says",
+"t": 11.09,
+"e": 11.29,
+"key": false,
+"mx": 1045,
+"my": 380
+},
+{
+"w": "he",
+"t": 11.29,
+"e": 11.48,
+"key": false,
+"mx": 1052,
+"my": 371
+},
+{
+"w": "wants",
+"t": 11.48,
+"e": 11.69,
+"key": true,
+"mx": 1056,
+"my": 375
+},
+{
+"w": "a",
+"t": 11.69,
+"e": 11.88,
+"key": false,
+"mx": 1060,
+"my": 382
+},
+{
+"w": "suit,",
+"t": 11.88,
+"e": 12.19,
+"key": false,
+"mx": 1070,
+"my": 397
+}
+]
+},
+{
+"t0": 19.27,
+"t1": 20.49,
+"x0": 110,
+"maxw": 627,
+"y0": 345,
+"words": [
+{
+"w": "Because",
+"t": 19.27,
+"e": 19.61,
+"key": false,
+"mx": 1052,
+"my": 387
+},
+{
+"w": "if",
+"t": 19.61,
+"e": 19.79,
+"key": false,
+"mx": 1061,
+"my": 370
+},
+{
+"w": "he",
+"t": 19.79,
+"e": 19.93,
+"key": false,
+"mx": 1074,
+"my": 383
+},
+{
+"w": "puts",
+"t": 19.93,
+"e": 20.09,
+"key": true,
+"mx": 1074,
+"my": 383
+},
+{
+"w": "that",
+"t": 20.09,
+"e": 20.35,
+"key": false,
+"mx": 1081,
+"my": 386
+},
+{
+"w": "one",
+"t": 20.35,
+"e": 20.55,
+"key": false,
+"mx": 1083,
+"my": 385
+}
+]
+},
+{
+"t0": 20.55,
+"t1": 22.31,
+"x0": 110,
+"maxw": 627,
+"y0": 345,
+"words": [
+{
+"w": "on,",
+"t": 20.55,
+"e": 20.79,
+"key": false,
+"mx": 1075,
+"my": 390
+},
+{
+"w": "it",
+"t": 21.03,
+"e": 21.23,
+"key": false,
+"mx": 975,
+"my": 370
+},
+{
+"w": "doesn't",
+"t": 21.23,
+"e": 21.53,
+"key": false,
+"mx": 1015,
+"my": 366
+},
+{
+"w": "matter",
+"t": 21.53,
+"e": 21.77,
+"key": false,
+"mx": 1015,
+"my": 380
+},
+{
+"w": "how",
+"t": 21.77,
+"e": 22.03,
+"key": false,
+"mx": 977,
+"my": 385
+},
+{
+"w": "beautiful",
+"t": 22.03,
+"e": 22.37,
+"key": true,
+"mx": 998,
+"my": 394
+}
+]
+},
+{
+"t0": 22.37,
+"t1": 23.43,
+"x0": 110,
+"maxw": 627,
+"y0": 345,
+"words": [
+{
+"w": "it",
+"t": 22.37,
+"e": 22.67,
+"key": false,
+"mx": 995,
+"my": 399
+},
+{
+"w": "is,",
+"t": 22.67,
+"e": 22.99,
+"key": false,
+"mx": 995,
+"my": 398
+}
+]
+},
+{
+"t0": 26.09,
+"t1": 27.15,
+"x0": 110,
+"maxw": 646,
+"y0": 348,
+"words": [
+{
+"w": "And",
+"t": 26.09,
+"e": 26.21,
+"key": false,
+"mx": 1020,
+"my": 388
+},
+{
+"w": "that's",
+"t": 26.19,
+"e": 26.45,
+"key": true,
+"mx": 1036,
+"my": 391
+},
+{
+"w": "what",
+"t": 26.45,
+"e": 26.57,
+"key": false,
+"mx": 1033,
+"my": 377
+},
+{
+"w": "we're",
+"t": 26.57,
+"e": 26.77,
+"key": false,
+"mx": 1033,
+"my": 388
+},
+{
+"w": "doing",
+"t": 26.77,
+"e": 26.95,
+"key": false,
+"mx": 1033,
+"my": 388
+},
+{
+"w": "with",
+"t": 26.95,
+"e": 27.21,
+"key": false,
+"mx": 1034,
+"my": 377
+}
+]
+},
+{
+"t0": 27.21,
+"t1": 28.63,
+"x0": 110,
+"maxw": 646,
+"y0": 348,
+"words": [
+{
+"w": "this",
+"t": 27.21,
+"e": 27.43,
+"key": false,
+"mx": 1031,
+"my": 375
+},
+{
+"w": "million",
+"t": 27.43,
+"e": 27.71,
+"key": true,
+"mx": 1028,
+"my": 399
+},
+{
+"w": "dollars.",
+"t": 27.71,
+"e": 28.19,
+"key": false,
+"mx": 1016,
+"my": 381
+}
+]
+},
+{
+"t0": 43.54,
+"t1": 44.44,
+"x0": 110,
+"maxw": 662,
+"y0": 348,
+"words": [
+{
+"w": "By",
+"t": 43.54,
+"e": 43.76,
+"key": false,
+"mx": 1027,
+"my": 378
+},
+{
+"w": "the",
+"t": 43.76,
+"e": 43.94,
+"key": false,
+"mx": 1032,
+"my": 401
+},
+{
+"w": "end,",
+"t": 43.94,
+"e": 44.22,
+"key": true,
+"mx": 1032,
+"my": 393
+}
+]
+},
+{
+"t0": 44.5,
+"t1": 46.21,
+"x0": 110,
+"maxw": 662,
+"y0": 348,
+"words": [
+{
+"w": "you'll",
+"t": 44.5,
+"e": 44.82,
+"key": false,
+"mx": 1028,
+"my": 364
+},
+{
+"w": "know",
+"t": 44.82,
+"e": 44.96,
+"key": false,
+"mx": 1031,
+"my": 362
+},
+{
+"w": "your",
+"t": 44.96,
+"e": 45.16,
+"key": false,
+"mx": 1044,
+"my": 381
+},
+{
+"w": "own",
+"t": 45.16,
+"e": 45.42,
+"key": false,
+"mx": 1045,
+"my": 388
+},
+{
+"w": "number,",
+"t": 45.42,
+"e": 45.8,
+"key": true,
+"mx": 1036,
+"my": 393
+}
+]
+},
+{
+"t0": 63.78,
+"t1": 64.7,
+"x0": 110,
+"maxw": 645,
+"y0": 344,
+"words": [
+{
+"w": "So",
+"t": 63.78,
+"e": 64.02,
+"key": false,
+"mx": 1031,
+"my": 386
+},
+{
+"w": "you",
+"t": 64.02,
+"e": 64.16,
+"key": false,
+"mx": 1020,
+"my": 382
+},
+{
+"w": "can",
+"t": 64.16,
+"e": 64.36,
+"key": false,
+"mx": 1018,
+"my": 385
+},
+{
+"w": "save,",
+"t": 64.36,
+"e": 64.76,
+"key": true,
+"mx": 1023,
+"my": 407
+}
+]
+},
+{
+"t0": 64.76,
+"t1": 67.06,
+"x0": 110,
+"maxw": 645,
+"y0": 344,
+"words": [
+{
+"w": "and",
+"t": 64.76,
+"e": 65.22,
+"key": false,
+"mx": 1031,
+"my": 398
+},
+{
+"w": "sacrifice,",
+"t": 65.22,
+"e": 65.86,
+"key": true,
+"mx": 1017,
+"my": 403
+},
+{
+"w": "and",
+"t": 65.86,
+"e": 66.38,
+"key": false,
+"mx": 1030,
+"my": 395
+},
+{
+"w": "say",
+"t": 66.38,
+"e": 66.6,
+"key": false,
+"mx": 1010,
+"my": 366
+},
+{
+"w": "no",
+"t": 66.6,
+"e": 66.88,
+"key": false,
+"mx": 1031,
+"my": 374
+},
+{
+"w": "to",
+"t": 66.88,
+"e": 67.12,
+"key": false,
+"mx": 1023,
+"my": 371
+}
+]
+},
+{
+"t0": 67.12,
+"t1": 69.3,
+"x0": 110,
+"maxw": 645,
+"y0": 344,
+"words": [
+{
+"w": "everything",
+"t": 67.12,
+"e": 67.64,
+"key": true,
+"mx": 1043,
+"my": 381
+},
+{
+"w": "for",
+"t": 67.64,
+"e": 67.96,
+"key": false,
+"mx": 1026,
+"my": 383
+},
+{
+"w": "twenty-five",
+"t": 67.96,
+"e": 68.44,
+"key": false,
+"mx": 1004,
+"my": 384
+},
+{
+"w": "years,",
+"t": 68.44,
+"e": 68.86,
+"key": false,
+"mx": 996,
+"my": 383
+}
+]
+},
+{
+"t0": 73.34,
+"t1": 74.78,
+"x0": 110,
+"maxw": 639,
+"y0": 341,
+"words": [
+{
+"w": "But",
+"t": 73.34,
+"e": 73.56,
+"key": false,
+"mx": 1027,
+"my": 355
+},
+{
+"w": "knowing",
+"t": 73.56,
+"e": 73.8,
+"key": true,
+"mx": 1039,
+"my": 376
+},
+{
+"w": "that",
+"t": 73.8,
+"e": 74.16,
+"key": false,
+"mx": 1042,
+"my": 381
+},
+{
+"w": "doesn't",
+"t": 74.16,
+"e": 74.5,
+"key": false,
+"mx": 1009,
+"my": 367
+},
+{
+"w": "make",
+"t": 74.5,
+"e": 74.64,
+"key": false,
+"mx": 1016,
+"my": 379
+},
+{
+"w": "the",
+"t": 74.64,
+"e": 74.84,
+"key": false,
+"mx": 990,
+"my": 367
+}
+]
+},
+{
+"t0": 74.84,
+"t1": 75.74,
+"x0": 110,
+"maxw": 639,
+"y0": 341,
+"words": [
+{
+"w": "feeling",
+"t": 74.84,
+"e": 75.08,
+"key": true,
+"mx": 993,
+"my": 387
+},
+{
+"w": "go",
+"t": 75.08,
+"e": 75.34,
+"key": false,
+"mx": 993,
+"my": 394
+},
+{
+"w": "away,",
+"t": 75.34,
+"e": 75.64,
+"key": false,
+"mx": 1005,
+"my": 408
+}
+]
+},
+{
+"t0": 75.8,
+"t1": 76.56,
+"x0": 110,
+"maxw": 639,
+"y0": 341,
+"words": [
+{
+"w": "right?",
+"t": 75.8,
+"e": 76.12,
+"key": true,
+"mx": 1016,
+"my": 408
+}
+]
+},
+{
+"t0": 84.64,
+"t1": 86.34,
+"x0": 110,
+"maxw": 635,
+"y0": 338,
+"words": [
+{
+"w": "But",
+"t": 84.64,
+"e": 84.89,
+"key": false,
+"mx": 1008,
+"my": 378
+},
+{
+"w": "it's",
+"t": 84.89,
+"e": 85.05,
+"key": false,
+"mx": 1003,
+"my": 356
+},
+{
+"w": "almost",
+"t": 85.05,
+"e": 85.33,
+"key": false,
+"mx": 1013,
+"my": 361
+},
+{
+"w": "everybody.",
+"t": 85.33,
+"e": 85.91,
+"key": true,
+"mx": 980,
+"my": 378
+}
+]
+},
+{
+"t0": 117.3,
+"t1": 119.2,
+"x0": 110,
+"maxw": 609,
+"y0": 336,
+"words": [
+{
+"w": "So",
+"t": 117.3,
+"e": 117.5,
+"key": false,
+"mx": 1001,
+"my": 375
+},
+{
+"w": "some",
+"t": 117.5,
+"e": 117.78,
+"key": false,
+"mx": 994,
+"my": 369
+},
+{
+"w": "of",
+"t": 117.78,
+"e": 117.92,
+"key": false,
+"mx": 1023,
+"my": 369
+},
+{
+"w": "us",
+"t": 117.92,
+"e": 118.1,
+"key": false,
+"mx": 988,
+"my": 379
+},
+{
+"w": "never",
+"t": 118.1,
+"e": 118.34,
+"key": false,
+"mx": 988,
+"my": 379
+},
+{
+"w": "stop,",
+"t": 118.34,
+"e": 118.76,
+"key": true,
+"mx": 1008,
+"my": 399
+}
+]
+},
+{
+"t0": 119.26,
+"t1": 121.1,
+"x0": 110,
+"maxw": 609,
+"y0": 336,
+"words": [
+{
+"w": "and",
+"t": 119.26,
+"e": 119.52,
+"key": false,
+"mx": 1008,
+"my": 389
+},
+{
+"w": "some",
+"t": 119.52,
+"e": 119.72,
+"key": false,
+"mx": 984,
+"my": 367
+},
+{
+"w": "of",
+"t": 119.72,
+"e": 119.86,
+"key": false,
+"mx": 986,
+"my": 370
+},
+{
+"w": "us",
+"t": 119.86,
+"e": 120.02,
+"key": false,
+"mx": 986,
+"my": 370
+},
+{
+"w": "never",
+"t": 120.02,
+"e": 120.24,
+"key": false,
+"mx": 956,
+"my": 376
+},
+{
+"w": "start,",
+"t": 120.24,
+"e": 120.66,
+"key": true,
+"mx": 985,
+"my": 396
+}
+]
+},
+{
+"t0": 125.12,
+"t1": 125.92,
+"x0": 110,
+"maxw": 649,
+"y0": 342,
+"words": [
+{
+"w": "Let",
+"t": 125.12,
+"e": 125.28,
+"key": false,
+"mx": 1004,
+"my": 388
+},
+{
+"w": "me",
+"t": 125.28,
+"e": 125.42,
+"key": false,
+"mx": 1026,
+"my": 383
+},
+{
+"w": "show",
+"t": 125.42,
+"e": 125.6,
+"key": true,
+"mx": 1030,
+"my": 382
+},
+{
+"w": "you",
+"t": 125.6,
+"e": 125.72,
+"key": false,
+"mx": 1028,
+"my": 379
+},
+{
+"w": "what",
+"t": 125.72,
+"e": 125.84,
+"key": false,
+"mx": 1027,
+"my": 382
+},
+{
+"w": "I",
+"t": 125.84,
+"e": 125.98,
+"key": false,
+"mx": 1027,
+"my": 382
+}
+]
+},
+{
+"t0": 125.98,
+"t1": 126.64,
+"x0": 110,
+"maxw": 649,
+"y0": 342,
+"words": [
+{
+"w": "mean.",
+"t": 125.98,
+"e": 126.2,
+"key": true,
+"mx": 1019,
+"my": 387
+}
+]
+},
+{
+"t0": 143.79,
+"t1": 145.22,
+"x0": 110,
+"maxw": 667,
+"y0": 352,
+"words": [
+{
+"w": "You",
+"t": 143.79,
+"e": 144.06,
+"key": false,
+"mx": 1022,
+"my": 373
+},
+{
+"w": "can't",
+"t": 144.06,
+"e": 144.36,
+"key": true,
+"mx": 1015,
+"my": 370
+},
+{
+"w": "just",
+"t": 144.36,
+"e": 144.54,
+"key": false,
+"mx": 1041,
+"my": 372
+},
+{
+"w": "save",
+"t": 144.54,
+"e": 144.78,
+"key": false,
+"mx": 1038,
+"my": 383
+},
+{
+"w": "that",
+"t": 144.78,
+"e": 145.06,
+"key": false,
+"mx": 1047,
+"my": 393
+},
+{
+"w": "out",
+"t": 145.06,
+"e": 145.28,
+"key": false,
+"mx": 1044,
+"my": 392
+}
+]
+},
+{
+"t0": 145.28,
+"t1": 146.72,
+"x0": 110,
+"maxw": 667,
+"y0": 352,
+"words": [
+{
+"w": "of",
+"t": 145.28,
+"e": 145.4,
+"key": false,
+"mx": 1011,
+"my": 383
+},
+{
+"w": "a",
+"t": 145.4,
+"e": 145.54,
+"key": false,
+"mx": 1022,
+"my": 402
+},
+{
+"w": "regular",
+"t": 145.54,
+"e": 145.86,
+"key": false,
+"mx": 1022,
+"my": 402
+},
+{
+"w": "paycheck,",
+"t": 145.86,
+"e": 146.28,
+"key": true,
+"mx": 1014,
+"my": 398
+}
+]
+},
+{
+"t0": 151.02,
+"t1": 152.6,
+"x0": 110,
+"maxw": 658,
+"y0": 345,
+"words": [
+{
+"w": "So",
+"t": 151.02,
+"e": 151.14,
+"key": false,
+"mx": 1030,
+"my": 380
+},
+{
+"w": "where",
+"t": 151.1,
+"e": 151.38,
+"key": false,
+"mx": 1030,
+"my": 380
+},
+{
+"w": "does",
+"t": 151.38,
+"e": 151.54,
+"key": true,
+"mx": 1031,
+"my": 386
+},
+{
+"w": "it",
+"t": 151.54,
+"e": 151.68,
+"key": false,
+"mx": 1039,
+"my": 385
+},
+{
+"w": "come",
+"t": 151.68,
+"e": 151.84,
+"key": false,
+"mx": 1039,
+"my": 385
+},
+{
+"w": "from?",
+"t": 151.84,
+"e": 152.16,
+"key": false,
+"mx": 1031,
+"my": 394
+}
+]
+},
+{
+"t0": 166.08,
+"t1": 167.5,
+"x0": 110,
+"maxw": 650,
+"y0": 345,
+"words": [
+{
+"w": "But",
+"t": 166.08,
+"e": 166.28,
+"key": false,
+"mx": 1031,
+"my": 371
+},
+{
+"w": "then",
+"t": 166.28,
+"e": 166.48,
+"key": false,
+"mx": 1030,
+"my": 371
+},
+{
+"w": "there's",
+"t": 166.48,
+"e": 166.84,
+"key": true,
+"mx": 1024,
+"my": 367
+},
+{
+"w": "soap,",
+"t": 166.84,
+"e": 167.06,
+"key": false,
+"mx": 1049,
+"my": 398
+}
+]
+},
+{
+"t0": 167.56,
+"t1": 169.32,
+"x0": 110,
+"maxw": 650,
+"y0": 345,
+"words": [
+{
+"w": "and",
+"t": 167.56,
+"e": 167.68,
+"key": false,
+"mx": 1022,
+"my": 385
+},
+{
+"w": "gas,",
+"t": 167.66,
+"e": 167.96,
+"key": false,
+"mx": 1038,
+"my": 405
+},
+{
+"w": "and",
+"t": 168.32,
+"e": 168.44,
+"key": false,
+"mx": 993,
+"my": 381
+},
+{
+"w": "taxes,",
+"t": 168.44,
+"e": 168.88,
+"key": true,
+"mx": 1005,
+"my": 388
+}
+]
+},
+{
+"t0": 187.9,
+"t1": 189.14,
+"x0": 110,
+"maxw": 642,
+"y0": 336,
+"words": [
+{
+"w": "and",
+"t": 187.9,
+"e": 188.04,
+"key": false,
+"mx": 1003,
+"my": 371
+},
+{
+"w": "he",
+"t": 188.04,
+"e": 188.16,
+"key": false,
+"mx": 1020,
+"my": 374
+},
+{
+"w": "doesn't",
+"t": 188.16,
+"e": 188.54,
+"key": true,
+"mx": 1020,
+"my": 374
+},
+{
+"w": "touch",
+"t": 188.54,
+"e": 188.68,
+"key": false,
+"mx": 1016,
+"my": 376
+},
+{
+"w": "that",
+"t": 188.68,
+"e": 188.96,
+"key": false,
+"mx": 1024,
+"my": 378
+},
+{
+"w": "money",
+"t": 188.96,
+"e": 189.2,
+"key": false,
+"mx": 1022,
+"my": 379
+}
+]
+},
+{
+"t0": 189.2,
+"t1": 191.28,
+"x0": 110,
+"maxw": 642,
+"y0": 336,
+"words": [
+{
+"w": "again",
+"t": 189.2,
+"e": 189.58,
+"key": false,
+"mx": 1011,
+"my": 394
+},
+{
+"w": "until",
+"t": 189.58,
+"e": 190.04,
+"key": false,
+"mx": 1014,
+"my": 371
+},
+{
+"w": "he's",
+"t": 190.04,
+"e": 190.32,
+"key": false,
+"mx": 1008,
+"my": 361
+},
+{
+"w": "sixty-seven.",
+"t": 190.32,
+"e": 190.84,
+"key": true,
+"mx": 1009,
+"my": 382
+}
+]
+},
+{
+"t0": 200.38,
+"t1": 202.0,
+"x0": 110,
+"maxw": 659,
+"y0": 349,
+"words": [
+{
+"w": "So",
+"t": 200.38,
+"e": 200.54,
+"key": false,
+"mx": 1017,
+"my": 367
+},
+{
+"w": "Simon",
+"t": 200.54,
+"e": 200.88,
+"key": true,
+"mx": 1023,
+"my": 391
+},
+{
+"w": "has",
+"t": 200.88,
+"e": 201.16,
+"key": false,
+"mx": 1036,
+"my": 369
+},
+{
+"w": "more",
+"t": 201.16,
+"e": 201.44,
+"key": false,
+"mx": 1050,
+"my": 389
+},
+{
+"w": "money.",
+"t": 201.44,
+"e": 201.7,
+"key": false,
+"mx": 1042,
+"my": 394
+}
+]
+},
+{
+"t0": 202.06,
+"t1": 203.58,
+"x0": 110,
+"maxw": 659,
+"y0": 349,
+"words": [
+{
+"w": "I",
+"t": 202.06,
+"e": 202.18,
+"key": false,
+"mx": 1040,
+"my": 386
+},
+{
+"w": "mean,",
+"t": 202.16,
+"e": 202.34,
+"key": false,
+"mx": 1030,
+"my": 384
+},
+{
+"w": "on",
+"t": 202.68,
+"e": 202.88,
+"key": false,
+"mx": 1021,
+"my": 393
+},
+{
+"w": "paper,",
+"t": 202.88,
+"e": 203.18,
+"key": true,
+"mx": 1023,
+"my": 393
+}
+]
+},
+{
+"t0": 203.64,
+"t1": 204.66,
+"x0": 110,
+"maxw": 659,
+"y0": 349,
+"words": [
+{
+"w": "Simon",
+"t": 203.64,
+"e": 203.88,
+"key": true,
+"mx": 1029,
+"my": 386
+},
+{
+"w": "won.",
+"t": 203.88,
+"e": 204.22,
+"key": false,
+"mx": 1029,
+"my": 400
+}
+]
+},
+{
+"t0": 213.01,
+"t1": 214.83,
+"x0": 110,
+"maxw": 655,
+"y0": 349,
+"words": [
+{
+"w": "on",
+"t": 213.01,
+"e": 213.25,
+"key": false,
+"mx": 1031,
+"my": 392
+},
+{
+"w": "the",
+"t": 213.25,
+"e": 213.39,
+"key": false,
+"mx": 1029,
+"my": 388
+},
+{
+"w": "Saturdays",
+"t": 213.39,
+"e": 213.75,
+"key": true,
+"mx": 1029,
+"my": 388
+},
+{
+"w": "he",
+"t": 214.13,
+"e": 214.33,
+"key": false,
+"mx": 1030,
+"my": 355
+},
+{
+"w": "feels",
+"t": 214.33,
+"e": 214.57,
+"key": false,
+"mx": 1028,
+"my": 394
+},
+{
+"w": "like",
+"t": 214.57,
+"e": 214.89,
+"key": false,
+"mx": 1012,
+"my": 389
+}
+]
+},
+{
+"t0": 214.89,
+"t1": 215.61,
+"x0": 110,
+"maxw": 655,
+"y0": 349,
+"words": [
+{
+"w": "it.",
+"t": 214.89,
+"e": 215.17,
+"key": false,
+"mx": 1013,
+"my": 398
+}
+]
+},
+{
+"t0": 222.29,
+"t1": 223.57,
+"x0": 110,
+"maxw": 668,
+"y0": 347,
+"words": [
+{
+"w": "You",
+"t": 222.29,
+"e": 222.53,
+"key": false,
+"mx": 1026,
+"my": 378
+},
+{
+"w": "do",
+"t": 222.53,
+"e": 222.71,
+"key": false,
+"mx": 1050,
+"my": 385
+},
+{
+"w": "the",
+"t": 222.71,
+"e": 222.89,
+"key": false,
+"mx": 1034,
+"my": 387
+},
+{
+"w": "same.",
+"t": 222.89,
+"e": 223.13,
+"key": true,
+"mx": 1039,
+"my": 406
+}
+]
+},
+{
+"t0": 228.28,
+"t1": 229.94,
+"x0": 110,
+"maxw": 645,
+"y0": 349,
+"words": [
+{
+"w": "Because",
+"t": 228.28,
+"e": 228.62,
+"key": false,
+"mx": 1030,
+"my": 385
+},
+{
+"w": "if",
+"t": 228.62,
+"e": 228.88,
+"key": false,
+"mx": 1022,
+"my": 377
+},
+{
+"w": "you're",
+"t": 228.88,
+"e": 229.09,
+"key": false,
+"mx": 1027,
+"my": 397
+},
+{
+"w": "carrying",
+"t": 229.09,
+"e": 229.41,
+"key": true,
+"mx": 1057,
+"my": 399
+},
+{
+"w": "credit",
+"t": 229.41,
+"e": 229.72,
+"key": false,
+"mx": 1049,
+"my": 403
+},
+{
+"w": "card",
+"t": 229.72,
+"e": 230.0,
+"key": false,
+"mx": 1039,
+"my": 402
+}
+]
+},
+{
+"t0": 230.0,
+"t1": 231.35,
+"x0": 110,
+"maxw": 645,
+"y0": 349,
+"words": [
+{
+"w": "debt,",
+"t": 230.0,
+"e": 230.34,
+"key": false,
+"mx": 1039,
+"my": 398
+},
+{
+"w": "there's",
+"t": 230.56,
+"e": 230.84,
+"key": true,
+"mx": 1030,
+"my": 378
+},
+{
+"w": "a",
+"t": 230.84,
+"e": 230.96,
+"key": false,
+"mx": 1010,
+"my": 382
+},
+{
+"w": "hole",
+"t": 230.96,
+"e": 231.12,
+"key": false,
+"mx": 1010,
+"my": 382
+},
+{
+"w": "in",
+"t": 231.12,
+"e": 231.28,
+"key": false,
+"mx": 997,
+"my": 386
+},
+{
+"w": "the",
+"t": 231.28,
+"e": 231.41,
+"key": false,
+"mx": 1006,
+"my": 394
+}
+]
+},
+{
+"t0": 231.41,
+"t1": 232.12,
+"x0": 110,
+"maxw": 645,
+"y0": 349,
+"words": [
+{
+"w": "cloth,",
+"t": 231.41,
+"e": 231.68,
+"key": true,
+"mx": 1006,
+"my": 389
+}
+]
+},
+{
+"t0": 236.44,
+"t1": 238.08,
+"x0": 110,
+"maxw": 648,
+"y0": 339,
+"words": [
+{
+"w": "And",
+"t": 236.44,
+"e": 236.63,
+"key": false,
+"mx": 1021,
+"my": 370
+},
+{
+"w": "then",
+"t": 236.63,
+"e": 236.79,
+"key": false,
+"mx": 1023,
+"my": 368
+},
+{
+"w": "there",
+"t": 236.79,
+"e": 236.94,
+"key": false,
+"mx": 1012,
+"my": 379
+},
+{
+"w": "are",
+"t": 236.94,
+"e": 237.09,
+"key": false,
+"mx": 1012,
+"my": 379
+},
+{
+"w": "three",
+"t": 237.09,
+"e": 237.28,
+"key": true,
+"mx": 1020,
+"my": 390
+},
+{
+"w": "parts.",
+"t": 237.28,
+"e": 237.63,
+"key": false,
+"mx": 1011,
+"my": 401
+}
+]
+},
+{
+"t0": 246.78,
+"t1": 247.92,
+"x0": 110,
+"maxw": 656,
+"y0": 354,
+"words": [
+{
+"w": "And",
+"t": 246.78,
+"e": 246.94,
+"key": false,
+"mx": 1025,
+"my": 373
+},
+{
+"w": "wear",
+"t": 246.94,
+"e": 247.18,
+"key": true,
+"mx": 1026,
+"my": 394
+},
+{
+"w": "it...",
+"t": 247.18,
+"e": 247.48,
+"key": false,
+"mx": 1035,
+"my": 403
+}
+]
+},
+{
+"t0": 257.03,
+"t1": 257.95,
+"x0": 110,
+"maxw": 653,
+"y0": 361,
+"words": [
+{
+"w": "And",
+"t": 257.03,
+"e": 257.19,
+"key": false,
+"mx": 1010,
+"my": 368
+},
+{
+"w": "yes...",
+"t": 257.19,
+"e": 257.45,
+"key": true,
+"mx": 1005,
+"my": 404
+}
+]
+},
+{
+"t0": 258.01,
+"t1": 259.11,
+"x0": 110,
+"maxw": 653,
+"y0": 361,
+"words": [
+{
+"w": "I",
+"t": 258.01,
+"e": 258.13,
+"key": false,
+"mx": 1039,
+"my": 402
+},
+{
+"w": "heard",
+"t": 258.05,
+"e": 258.25,
+"key": false,
+"mx": 1033,
+"my": 393
+},
+{
+"w": "myself.",
+"t": 258.25,
+"e": 258.67,
+"key": true,
+"mx": 1024,
+"my": 401
+}
+]
+},
+{
+"t0": 278.71,
+"t1": 279.78,
+"x0": 110,
+"maxw": 657,
+"y0": 332,
+"words": [
+{
+"w": "And",
+"t": 278.71,
+"e": 279.0,
+"key": false,
+"mx": 1009,
+"my": 396
+},
+{
+"w": "you",
+"t": 279.0,
+"e": 279.12,
+"key": false,
+"mx": 1031,
+"my": 362
+},
+{
+"w": "don't",
+"t": 279.12,
+"e": 279.34,
+"key": true,
+"mx": 1018,
+"my": 361
+},
+{
+"w": "need",
+"t": 279.34,
+"e": 279.5,
+"key": false,
+"mx": 1034,
+"my": 367
+},
+{
+"w": "it",
+"t": 279.5,
+"e": 279.66,
+"key": false,
+"mx": 1033,
+"my": 372
+},
+{
+"w": "all",
+"t": 279.66,
+"e": 279.84,
+"key": false,
+"mx": 1034,
+"my": 382
+}
+]
+},
+{
+"t0": 279.84,
+"t1": 280.66,
+"x0": 110,
+"maxw": 657,
+"y0": 332,
+"words": [
+{
+"w": "today.",
+"t": 279.84,
+"e": 280.22,
+"key": true,
+"mx": 1024,
+"my": 387
+}
+]
+},
+{
+"t0": 294.17,
+"t1": 296.59,
+"x0": 110,
+"maxw": 657,
+"y0": 337,
+"words": [
+{
+"w": "Money",
+"t": 294.17,
+"e": 294.43,
+"key": false,
+"mx": 1028,
+"my": 377
+},
+{
+"w": "people",
+"t": 294.43,
+"e": 294.85,
+"key": true,
+"mx": 1031,
+"my": 377
+},
+{
+"w": "call",
+"t": 294.85,
+"e": 295.15,
+"key": false,
+"mx": 1034,
+"my": 368
+},
+{
+"w": "this",
+"t": 295.15,
+"e": 295.45,
+"key": false,
+"mx": 1027,
+"my": 371
+},
+{
+"w": "Coast",
+"t": 295.45,
+"e": 295.71,
+"key": false,
+"mx": 1024,
+"my": 388
+},
+{
+"w": "FIRE.",
+"t": 295.71,
+"e": 296.15,
+"key": false,
+"mx": 1014,
+"my": 377
+}
+]
+},
+{
+"t0": 316.79,
+"t1": 318.27,
+"x0": 110,
+"maxw": 662,
+"y0": 349,
+"words": [
+{
+"w": "and",
+"t": 316.79,
+"e": 316.93,
+"key": false,
+"mx": 1027,
+"my": 373
+},
+{
+"w": "his",
+"t": 316.93,
+"e": 317.09,
+"key": false,
+"mx": 1027,
+"my": 373
+},
+{
+"w": "own",
+"t": 317.09,
+"e": 317.37,
+"key": false,
+"mx": 1046,
+"my": 388
+},
+{
+"w": "town",
+"t": 317.37,
+"e": 317.67,
+"key": true,
+"mx": 1037,
+"my": 389
+},
+{
+"w": "had",
+"t": 317.67,
+"e": 317.99,
+"key": false,
+"mx": 1015,
+"my": 393
+},
+{
+"w": "no",
+"t": 317.99,
+"e": 318.33,
+"key": false,
+"mx": 1052,
+"my": 391
+}
+]
+},
+{
+"t0": 318.33,
+"t1": 319.21,
+"x0": 110,
+"maxw": 662,
+"y0": 349,
+"words": [
+{
+"w": "idea.",
+"t": 318.33,
+"e": 318.77,
+"key": true,
+"mx": 1014,
+"my": 398
+}
+]
+},
+{
+"t0": 327.93,
+"t1": 329.49,
+"x0": 110,
+"maxw": 670,
+"y0": 357,
+"words": [
+{
+"w": "Very",
+"t": 327.93,
+"e": 328.25,
+"key": false,
+"mx": 1063,
+"my": 400
+},
+{
+"w": "different",
+"t": 328.25,
+"e": 328.63,
+"key": true,
+"mx": 1019,
+"my": 397
+},
+{
+"w": "lives,",
+"t": 328.63,
+"e": 329.07,
+"key": false,
+"mx": 1023,
+"my": 412
+}
+]
+},
+{
+"t0": 329.55,
+"t1": 330.45,
+"x0": 110,
+"maxw": 670,
+"y0": 357,
+"words": [
+{
+"w": "same",
+"t": 329.55,
+"e": 329.67,
+"key": true,
+"mx": 1042,
+"my": 395
+},
+{
+"w": "move.",
+"t": 329.65,
+"e": 330.01,
+"key": false,
+"mx": 1042,
+"my": 395
+}
+]
+},
+{
+"t0": 337.31,
+"t1": 338.87,
+"x0": 110,
+"maxw": 672,
+"y0": 353,
+"words": [
+{
+"w": "The",
+"t": 337.31,
+"e": 337.49,
+"key": false,
+"mx": 1031,
+"my": 380
+},
+{
+"w": "man",
+"t": 337.49,
+"e": 337.69,
+"key": false,
+"mx": 1029,
+"my": 393
+},
+{
+"w": "was",
+"t": 337.69,
+"e": 337.91,
+"key": false,
+"mx": 1012,
+"my": 380
+},
+{
+"w": "ninety-two.",
+"t": 337.91,
+"e": 338.43,
+"key": true,
+"mx": 1030,
+"my": 401
+}
+]
+},
+{
+"t0": 341.87,
+"t1": 343.11,
+"x0": 110,
+"maxw": 642,
+"y0": 337,
+"words": [
+{
+"w": "And",
+"t": 341.87,
+"e": 342.09,
+"key": false,
+"mx": 1024,
+"my": 392
+},
+{
+"w": "if",
+"t": 342.09,
+"e": 342.25,
+"key": false,
+"mx": 1033,
+"my": 356
+},
+{
+"w": "twelve",
+"t": 342.25,
+"e": 342.45,
+"key": false,
+"mx": 1034,
+"my": 372
+},
+{
+"w": "hundred",
+"t": 342.45,
+"e": 342.79,
+"key": true,
+"mx": 1021,
+"my": 368
+},
+{
+"w": "a",
+"t": 342.79,
+"e": 343.01,
+"key": false,
+"mx": 1019,
+"my": 376
+},
+{
+"w": "month",
+"t": 343.01,
+"e": 343.17,
+"key": false,
+"mx": 1013,
+"my": 377
+}
+]
+},
+{
+"t0": 343.17,
+"t1": 345.11,
+"x0": 110,
+"maxw": 642,
+"y0": 337,
+"words": [
+{
+"w": "sounds",
+"t": 343.17,
+"e": 343.51,
+"key": true,
+"mx": 993,
+"my": 387
+},
+{
+"w": "crazy,",
+"t": 343.51,
+"e": 343.91,
+"key": false,
+"mx": 1019,
+"my": 411
+},
+{
+"w": "fine,",
+"t": 344.43,
+"e": 344.67,
+"key": false,
+"mx": 1023,
+"my": 399
+}
+]
+},
+{
+"t0": 372.65,
+"t1": 374.15,
+"x0": 110,
+"maxw": 650,
+"y0": 346,
+"words": [
+{
+"w": "And",
+"t": 372.65,
+"e": 372.77,
+"key": false,
+"mx": 1014,
+"my": 380
+},
+{
+"w": "give",
+"t": 372.75,
+"e": 372.95,
+"key": true,
+"mx": 1014,
+"my": 380
+},
+{
+"w": "it",
+"t": 372.95,
+"e": 373.09,
+"key": false,
+"mx": 1007,
+"my": 386
+},
+{
+"w": "an",
+"t": 373.09,
+"e": 373.27,
+"key": false,
+"mx": 1007,
+"my": 386
+},
+{
+"w": "end",
+"t": 373.27,
+"e": 373.47,
+"key": false,
+"mx": 1010,
+"my": 391
+},
+{
+"w": "date.",
+"t": 373.47,
+"e": 373.71,
+"key": false,
+"mx": 1006,
+"my": 394
+}
+]
+},
+{
+"t0": 391.68,
+"t1": 392.68,
+"x0": 110,
+"maxw": 651,
+"y0": 350,
+"words": [
+{
+"w": "He",
+"t": 391.68,
+"e": 391.9,
+"key": false,
+"mx": 1026,
+"my": 376
+},
+{
+"w": "was",
+"t": 391.9,
+"e": 392.06,
+"key": false,
+"mx": 1032,
+"my": 374
+},
+{
+"w": "eleven,",
+"t": 392.06,
+"e": 392.5,
+"key": true,
+"mx": 1033,
+"my": 407
+}
+]
+},
+{
+"t0": 392.74,
+"t1": 394.38,
+"x0": 110,
+"maxw": 651,
+"y0": 350,
+"words": [
+{
+"w": "so",
+"t": 392.74,
+"e": 392.96,
+"key": false,
+"mx": 1027,
+"my": 386
+},
+{
+"w": "we",
+"t": 392.96,
+"e": 393.12,
+"key": false,
+"mx": 1033,
+"my": 385
+},
+{
+"w": "can",
+"t": 393.12,
+"e": 393.3,
+"key": false,
+"mx": 1017,
+"my": 390
+},
+{
+"w": "forgive",
+"t": 393.3,
+"e": 393.62,
+"key": true,
+"mx": 1013,
+"my": 392
+},
+{
+"w": "him.",
+"t": 393.62,
+"e": 393.94,
+"key": false,
+"mx": 1013,
+"my": 391
+}
+]
+},
+{
+"t0": 399.24,
+"t1": 400.26,
+"x0": 110,
+"maxw": 587,
+"y0": 362,
+"words": [
+{
+"w": "There's",
+"t": 399.24,
+"e": 399.52,
+"key": false,
+"mx": 970,
+"my": 381
+},
+{
+"w": "research",
+"t": 399.52,
+"e": 399.86,
+"key": true,
+"mx": 951,
+"my": 389
+},
+{
+"w": "on",
+"t": 399.86,
+"e": 400.12,
+"key": false,
+"mx": 954,
+"my": 406
+},
+{
+"w": "this,",
+"t": 400.12,
+"e": 400.32,
+"key": false,
+"mx": 955,
+"my": 402
+}
+]
+},
+{
+"t0": 400.32,
+"t1": 401.06,
+"x0": 110,
+"maxw": 587,
+"y0": 362,
+"words": [
+{
+"w": "too.",
+"t": 400.32,
+"e": 400.62,
+"key": true,
+"mx": 964,
+"my": 405
+}
+]
+},
+{
+"t0": 418.01,
+"t1": 419.81,
+"x0": 110,
+"maxw": 619,
+"y0": 360,
+"words": [
+{
+"w": "and",
+"t": 418.01,
+"e": 418.19,
+"key": false,
+"mx": 993,
+"my": 377
+},
+{
+"w": "the",
+"t": 418.19,
+"e": 418.35,
+"key": false,
+"mx": 1002,
+"my": 384
+},
+{
+"w": "sleeve",
+"t": 418.35,
+"e": 418.69,
+"key": true,
+"mx": 985,
+"my": 400
+},
+{
+"w": "came",
+"t": 418.69,
+"e": 418.99,
+"key": false,
+"mx": 989,
+"my": 400
+},
+{
+"w": "off.",
+"t": 418.99,
+"e": 419.37,
+"key": false,
+"mx": 998,
+"my": 401
+}
+]
+},
+{
+"t0": 424.85,
+"t1": 426.69,
+"x0": 110,
+"maxw": 638,
+"y0": 349,
+"words": [
+{
+"w": "because",
+"t": 424.85,
+"e": 425.13,
+"key": false,
+"mx": 1003,
+"my": 390
+},
+{
+"w": "people",
+"t": 425.13,
+"e": 425.47,
+"key": false,
+"mx": 1034,
+"my": 388
+},
+{
+"w": "change",
+"t": 425.47,
+"e": 425.85,
+"key": false,
+"mx": 1023,
+"my": 389
+},
+{
+"w": "size.",
+"t": 425.85,
+"e": 426.25,
+"key": true,
+"mx": 1019,
+"my": 383
+}
+]
+},
+{
+"t0": 437.98,
+"t1": 439.26,
+"x0": 110,
+"maxw": 659,
+"y0": 357,
+"words": [
+{
+"w": "I",
+"t": 437.98,
+"e": 438.2,
+"key": false,
+"mx": 994,
+"my": 376
+},
+{
+"w": "don't",
+"t": 438.2,
+"e": 438.4,
+"key": true,
+"mx": 1043,
+"my": 399
+},
+{
+"w": "ask",
+"t": 438.4,
+"e": 438.68,
+"key": false,
+"mx": 1032,
+"my": 377
+},
+{
+"w": "a",
+"t": 438.68,
+"e": 438.88,
+"key": false,
+"mx": 1031,
+"my": 383
+},
+{
+"w": "man",
+"t": 438.88,
+"e": 439.06,
+"key": false,
+"mx": 1037,
+"my": 397
+},
+{
+"w": "his",
+"t": 439.06,
+"e": 439.32,
+"key": false,
+"mx": 1017,
+"my": 386
+}
+]
+},
+{
+"t0": 439.32,
+"t1": 440.26,
+"x0": 110,
+"maxw": 659,
+"y0": 357,
+"words": [
+{
+"w": "waist",
+"t": 439.32,
+"e": 439.58,
+"key": true,
+"mx": 1046,
+"my": 410
+},
+{
+"w": "size,",
+"t": 439.58,
+"e": 439.96,
+"key": false,
+"mx": 1029,
+"my": 406
+}
+]
+},
+{
+"t0": 450.4,
+"t1": 451.76,
+"x0": 110,
+"maxw": 674,
+"y0": 373,
+"words": [
+{
+"w": "in",
+"t": 450.4,
+"e": 450.86,
+"key": false,
+"mx": 1024,
+"my": 395
+},
+{
+"w": "the",
+"t": 450.86,
+"e": 451.0,
+"key": false,
+"mx": 1028,
+"my": 413
+},
+{
+"w": "plastic.",
+"t": 451.0,
+"e": 451.46,
+"key": true,
+"mx": 1028,
+"my": 413
+}
+]
+},
+{
+"t0": 460.11,
+"t1": 461.71,
+"x0": 110,
+"maxw": 661,
+"y0": 346,
+"words": [
+{
+"w": "He",
+"t": 460.11,
+"e": 460.79,
+"key": false,
+"mx": 1026,
+"my": 401
+},
+{
+"w": "looked",
+"t": 460.79,
+"e": 460.95,
+"key": true,
+"mx": 1027,
+"my": 378
+},
+{
+"w": "at",
+"t": 460.95,
+"e": 461.13,
+"key": false,
+"mx": 1032,
+"my": 389
+},
+{
+"w": "how",
+"t": 461.13,
+"e": 461.33,
+"key": false,
+"mx": 1044,
+"my": 372
+},
+{
+"w": "most",
+"t": 461.33,
+"e": 461.59,
+"key": false,
+"mx": 1046,
+"my": 376
+},
+{
+"w": "of",
+"t": 461.59,
+"e": 461.77,
+"key": false,
+"mx": 1013,
+"my": 374
+}
+]
+},
+{
+"t0": 461.77,
+"t1": 462.71,
+"x0": 110,
+"maxw": 661,
+"y0": 346,
+"words": [
+{
+"w": "us",
+"t": 461.77,
+"e": 461.97,
+"key": false,
+"mx": 1018,
+"my": 386
+},
+{
+"w": "live,",
+"t": 461.97,
+"e": 462.27,
+"key": true,
+"mx": 1023,
+"my": 401
+}
+]
+},
+{
+"t0": 478.31,
+"t1": 479.89,
+"x0": 110,
+"maxw": 653,
+"y0": 344,
+"words": [
+{
+"w": "He",
+"t": 478.31,
+"e": 478.47,
+"key": false,
+"mx": 1026,
+"my": 381
+},
+{
+"w": "didn't",
+"t": 478.47,
+"e": 478.77,
+"key": false,
+"mx": 1026,
+"my": 381
+},
+{
+"w": "quit",
+"t": 478.77,
+"e": 478.91,
+"key": true,
+"mx": 1017,
+"my": 384
+},
+{
+"w": "working.",
+"t": 478.91,
+"e": 479.45,
+"key": false,
+"mx": 1019,
+"my": 408
+}
+]
+},
+{
+"t0": 495.07,
+"t1": 496.57,
+"x0": 110,
+"maxw": 619,
+"y0": 344,
+"words": [
+{
+"w": "and",
+"t": 495.07,
+"e": 495.25,
+"key": false,
+"mx": 1014,
+"my": 386
+},
+{
+"w": "you're",
+"t": 495.25,
+"e": 495.41,
+"key": false,
+"mx": 1018,
+"my": 377
+},
+{
+"w": "not",
+"t": 495.41,
+"e": 495.55,
+"key": false,
+"mx": 1009,
+"my": 376
+},
+{
+"w": "eating",
+"t": 495.55,
+"e": 495.93,
+"key": false,
+"mx": 993,
+"my": 372
+},
+{
+"w": "dinner",
+"t": 495.93,
+"e": 496.25,
+"key": false,
+"mx": 980,
+"my": 392
+},
+{
+"w": "standing",
+"t": 496.25,
+"e": 496.63,
+"key": true,
+"mx": 982,
+"my": 384
+}
+]
+},
+{
+"t0": 496.63,
+"t1": 497.49,
+"x0": 110,
+"maxw": 619,
+"y0": 344,
+"words": [
+{
+"w": "up.",
+"t": 496.63,
+"e": 497.05,
+"key": true,
+"mx": 1001,
+"my": 401
+}
+]
+},
+{
+"t0": 510.34,
+"t1": 511.32,
+"x0": 110,
+"maxw": 649,
+"y0": 362,
+"words": [
+{
+"w": "and",
+"t": 510.34,
+"e": 510.58,
+"key": false,
+"mx": 1027,
+"my": 377
+},
+{
+"w": "please,",
+"t": 510.58,
+"e": 510.88,
+"key": true,
+"mx": 1040,
+"my": 402
+}
+]
+},
+{
+"t0": 517.42,
+"t1": 519.3,
+"x0": 110,
+"maxw": 666,
+"y0": 349,
+"words": [
+{
+"w": "And",
+"t": 517.42,
+"e": 517.54,
+"key": false,
+"mx": 1029,
+"my": 389
+},
+{
+"w": "what",
+"t": 517.52,
+"e": 517.76,
+"key": false,
+"mx": 1029,
+"my": 389
+},
+{
+"w": "fits",
+"t": 517.76,
+"e": 518.04,
+"key": false,
+"mx": 1034,
+"my": 368
+},
+{
+"w": "you",
+"t": 518.04,
+"e": 518.36,
+"key": false,
+"mx": 1037,
+"my": 381
+},
+{
+"w": "will",
+"t": 518.36,
+"e": 518.52,
+"key": false,
+"mx": 1029,
+"my": 377
+},
+{
+"w": "change.",
+"t": 518.52,
+"e": 518.86,
+"key": true,
+"mx": 1036,
+"my": 404
+}
+]
+},
+{
+"t0": 532.29,
+"t1": 533.39,
+"x0": 110,
+"maxw": 648,
+"y0": 327,
+"words": [
+{
+"w": "But",
+"t": 532.29,
+"e": 532.51,
+"key": false,
+"mx": 1033,
+"my": 390
+},
+{
+"w": "what",
+"t": 532.51,
+"e": 532.69,
+"key": true,
+"mx": 1055,
+"my": 373
+},
+{
+"w": "if",
+"t": 532.69,
+"e": 532.87,
+"key": false,
+"mx": 1053,
+"my": 365
+},
+{
+"w": "you",
+"t": 532.87,
+"e": 532.99,
+"key": false,
+"mx": 1029,
+"my": 363
+},
+{
+"w": "just",
+"t": 532.99,
+"e": 533.21,
+"key": false,
+"mx": 1031,
+"my": 367
+},
+{
+"w": "have",
+"t": 533.21,
+"e": 533.45,
+"key": false,
+"mx": 994,
+"my": 364
+}
+]
+},
+{
+"t0": 533.45,
+"t1": 534.27,
+"x0": 110,
+"maxw": 648,
+"y0": 327,
+"words": [
+{
+"w": "bills?",
+"t": 533.45,
+"e": 533.83,
+"key": true,
+"mx": 1004,
+"my": 382
+}
+]
+},
+{
+"t0": 548.88,
+"t1": 550.66,
+"x0": 110,
+"maxw": 637,
+"y0": 346,
+"words": [
+{
+"w": "and",
+"t": 548.88,
+"e": 549.1,
+"key": false,
+"mx": 1016,
+"my": 386
+},
+{
+"w": "a",
+"t": 549.1,
+"e": 549.22,
+"key": false,
+"mx": 1006,
+"my": 389
+},
+{
+"w": "cousin",
+"t": 549.22,
+"e": 549.48,
+"key": false,
+"mx": 1006,
+"my": 389
+},
+{
+"w": "getting",
+"t": 549.48,
+"e": 549.82,
+"key": true,
+"mx": 1033,
+"my": 389
+},
+{
+"w": "married,",
+"t": 549.82,
+"e": 550.28,
+"key": false,
+"mx": 1030,
+"my": 394
+}
+]
+},
+{
+"t0": 550.72,
+"t1": 552.7,
+"x0": 110,
+"maxw": 637,
+"y0": 346,
+"words": [
+{
+"w": "and",
+"t": 550.72,
+"e": 550.86,
+"key": false,
+"mx": 1033,
+"my": 373
+},
+{
+"w": "somebody",
+"t": 550.86,
+"e": 551.16,
+"key": false,
+"mx": 1011,
+"my": 378
+},
+{
+"w": "who",
+"t": 551.16,
+"e": 551.42,
+"key": false,
+"mx": 1009,
+"my": 367
+},
+{
+"w": "needs",
+"t": 551.42,
+"e": 551.6,
+"key": false,
+"mx": 1004,
+"my": 385
+},
+{
+"w": "shoes",
+"t": 551.6,
+"e": 551.92,
+"key": true,
+"mx": 999,
+"my": 378
+},
+{
+"w": "again.",
+"t": 551.92,
+"e": 552.26,
+"key": false,
+"mx": 1014,
+"my": 403
+}
+]
+},
+{
+"t0": 554.34,
+"t1": 555.7,
+"x0": 110,
+"maxw": 664,
+"y0": 345,
+"words": [
+{
+"w": "If",
+"t": 554.34,
+"e": 554.56,
+"key": false,
+"mx": 1008,
+"my": 380
+},
+{
+"w": "your",
+"t": 554.56,
+"e": 554.78,
+"key": false,
+"mx": 1033,
+"my": 382
+},
+{
+"w": "plan",
+"t": 554.78,
+"e": 555.04,
+"key": false,
+"mx": 1039,
+"my": 397
+},
+{
+"w": "needs",
+"t": 555.04,
+"e": 555.28,
+"key": false,
+"mx": 1038,
+"my": 385
+},
+{
+"w": "a",
+"t": 555.28,
+"e": 555.48,
+"key": false,
+"mx": 1033,
+"my": 376
+},
+{
+"w": "perfect",
+"t": 555.48,
+"e": 555.76,
+"key": true,
+"mx": 1027,
+"my": 393
+}
+]
+},
+{
+"t0": 555.76,
+"t1": 556.64,
+"x0": 110,
+"maxw": 664,
+"y0": 345,
+"words": [
+{
+"w": "month,",
+"t": 555.76,
+"e": 556.2,
+"key": true,
+"mx": 1030,
+"my": 393
+}
+]
+},
+{
+"t0": 563.58,
+"t1": 564.66,
+"x0": 110,
+"maxw": 680,
+"y0": 358,
+"words": [
+{
+"w": "Three",
+"t": 563.58,
+"e": 563.86,
+"key": true,
+"mx": 1025,
+"my": 398
+},
+{
+"w": "things.",
+"t": 563.86,
+"e": 564.22,
+"key": false,
+"mx": 1045,
+"my": 390
+}
+]
+},
+{
+"t0": 582.61,
+"t1": 584.43,
+"x0": 110,
+"maxw": 650,
+"y0": 332,
+"words": [
+{
+"w": "And",
+"t": 582.61,
+"e": 582.77,
+"key": false,
+"mx": 1026,
+"my": 372
+},
+{
+"w": "don't",
+"t": 582.77,
+"e": 582.97,
+"key": true,
+"mx": 1026,
+"my": 372
+},
+{
+"w": "skip",
+"t": 582.97,
+"e": 583.17,
+"key": false,
+"mx": 1035,
+"my": 364
+},
+{
+"w": "that",
+"t": 583.17,
+"e": 583.39,
+"key": false,
+"mx": 1002,
+"my": 365
+},
+{
+"w": "last",
+"t": 583.39,
+"e": 583.69,
+"key": false,
+"mx": 1011,
+"my": 390
+},
+{
+"w": "one,",
+"t": 583.69,
+"e": 583.99,
+"key": false,
+"mx": 1010,
+"my": 399
+}
+]
+},
+{
+"t0": 596.81,
+"t1": 598.35,
+"x0": 110,
+"maxw": 643,
+"y0": 360,
+"words": [
+{
+"w": "Money",
+"t": 596.81,
+"e": 596.95,
+"key": false,
+"mx": 1026,
+"my": 403
+},
+{
+"w": "is",
+"t": 596.95,
+"e": 597.43,
+"key": false,
+"mx": 1020,
+"my": 400
+},
+{
+"w": "the",
+"t": 597.43,
+"e": 597.63,
+"key": false,
+"mx": 1001,
+"my": 394
+},
+{
+"w": "same.",
+"t": 597.63,
+"e": 597.91,
+"key": true,
+"mx": 997,
+"my": 394
+}
+]
+},
+{
+"t0": 607.95,
+"t1": 609.25,
+"x0": 110,
+"maxw": 657,
+"y0": 334,
+"words": [
+{
+"w": "And",
+"t": 607.95,
+"e": 608.13,
+"key": false,
+"mx": 1023,
+"my": 374
+},
+{
+"w": "maybe",
+"t": 608.13,
+"e": 608.33,
+"key": false,
+"mx": 1041,
+"my": 372
+},
+{
+"w": "your",
+"t": 608.33,
+"e": 608.55,
+"key": false,
+"mx": 1062,
+"my": 365
+},
+{
+"w": "number",
+"t": 608.55,
+"e": 608.77,
+"key": true,
+"mx": 1083,
+"my": 369
+},
+{
+"w": "really",
+"t": 608.77,
+"e": 609.07,
+"key": false,
+"mx": 1074,
+"my": 365
+},
+{
+"w": "is",
+"t": 609.07,
+"e": 609.31,
+"key": false,
+"mx": 1058,
+"my": 372
+}
+]
+},
+{
+"t0": 609.31,
+"t1": 611.39,
+"x0": 110,
+"maxw": 657,
+"y0": 334,
+"words": [
+{
+"w": "a",
+"t": 609.31,
+"e": 609.45,
+"key": false,
+"mx": 1065,
+"my": 392
+},
+{
+"w": "million,",
+"t": 609.45,
+"e": 609.65,
+"key": true,
+"mx": 1045,
+"my": 393
+},
+{
+"w": "maybe",
+"t": 610.25,
+"e": 610.43,
+"key": false,
+"mx": 1050,
+"my": 380
+},
+{
+"w": "it's",
+"t": 610.43,
+"e": 610.67,
+"key": false,
+"mx": 1062,
+"my": 381
+},
+{
+"w": "more.",
+"t": 610.67,
+"e": 610.95,
+"key": false,
+"mx": 1057,
+"my": 394
+}
+]
+},
+{
+"t0": 613.49,
+"t1": 615.13,
+"x0": 110,
+"maxw": 674,
+"y0": 346,
+"words": [
+{
+"w": "I'm",
+"t": 613.49,
+"e": 613.71,
+"key": false,
+"mx": 1039,
+"my": 386
+},
+{
+"w": "not",
+"t": 613.71,
+"e": 613.85,
+"key": false,
+"mx": 1063,
+"my": 384
+},
+{
+"w": "against",
+"t": 613.85,
+"e": 614.13,
+"key": false,
+"mx": 1025,
+"my": 386
+},
+{
+"w": "the",
+"t": 614.13,
+"e": 614.39,
+"key": false,
+"mx": 1031,
+"my": 386
+},
+{
+"w": "number.",
+"t": 614.39,
+"e": 614.63,
+"key": true,
+"mx": 1033,
+"my": 394
+}
+]
+}
+],
+"fadeout": 651.35
+}

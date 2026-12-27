@@ -239,7 +239,7 @@ const SP = { size: 64, maxw: 1840, lh: 78, fly: 0.2 };
 function drawThought(th, t) {
   if (t < th.t0 || t >= th.t1) return;
   const out = 1 - ease(prog(t, th.t1 - 0.14, 0.14)); font(SP.size, 800); const sp = g.measureText(' ').width;
-  const maxw = SP.maxw - th.x0; let x = th.x0, line = 0; const pos = [];
+  const maxw = th.maxw || (SP.maxw - th.x0); let x = th.x0, line = 0; const pos = [];
   for (const w of th.words) { const ww = g.measureText(w.w).width; if (x > th.x0 && x + ww > th.x0 + maxw) { line++; x = th.x0; } pos.push({ x, line, ww }); x += ww + sp; }
   const nl = line + 1, ybase = th.y0 + SP.size * 0.36 - (nl - 1) * SP.lh / 2;
   th.words.forEach((w, i) => {
@@ -510,7 +510,7 @@ EL.namepill = function (e, t) {
 };
 // Grid of small squares filling in (1,300 Saturdays)
 EL.squares = function (e, t) {
-  if (t < e.at) return; const k = Math.floor(e.n * easeIO(prog(t, e.at, e.dur || 2))); g.globalAlpha = fadeOut(e, t);
+  if (t < e.at) return; const k = Math.floor((e.upto ?? e.n) * easeIO(prog(t, e.at, e.dur || 2))); g.globalAlpha = fadeOut(e, t);
   for (let i = 0; i < e.n; i++) { const c = i % e.cols, r = Math.floor(i / e.cols);
     g.fillStyle = i < k ? (e.color || C.yellow) : 'rgba(255,255,255,0.10)'; g.fillRect(e.x + c * (e.size + e.gap), e.y + r * (e.size + e.gap), e.size, e.size); }
   g.globalAlpha = 1;
@@ -557,4 +557,32 @@ EL.goldtag = function (e, t) {
   const x = e.align === 'left' ? e.x : e.x - w / 2, y = e.y - h / 2; g.globalAlpha = p * fadeOut(e, t);
   g.save(); g.translate(x + w / 2, y + h / 2); g.scale(0.85 + 0.15 * p, 0.85 + 0.15 * p); g.translate(-(x + w / 2), -(y + h / 2));
   rr(x, y, w, h, 14); g.fillStyle = e.bg || C.yellow; g.fill(); g.fillStyle = e.color || C.black; g.textBaseline = 'middle'; g.fillText(e.str, x + 30, y + h / 2 + 2); g.textBaseline = 'alphabetic'; g.restore(); g.globalAlpha = 1;
+};
+// Price line keyed to speech: pts [{t, v, label, lcolor, color}] — the line reaches each point when it's said
+EL.tline = function (e, t) {
+  const p0 = ease(prog(t, e.at, 0.4)); if (p0 <= 0) return; const n = e.pts.length;
+  const X = i => e.x + e.w * i / (n - 1), Y = v => e.y + e.h - e.h * (v - (e.min || 0)) / (e.max - (e.min || 0));
+  g.globalAlpha = p0 * fadeOut(e, t);
+  g.strokeStyle = C.faint; g.lineWidth = 2; font(26, 600); g.fillStyle = C.dim; g.textAlign = 'right';
+  for (const gv of e.grid || []) { g.beginPath(); g.moveTo(e.x, Y(gv)); g.lineTo(e.x + e.w, Y(gv)); g.stroke(); g.fillText('$' + gv, e.x - 18, Y(gv) + 9); }
+  g.textAlign = 'left';
+  let last = null;
+  for (let i = 1; i < n; i++) { const a = e.pts[i - 1], b = e.pts[i]; if (t < a.t) break;
+    const q = easeIO(prog(t, a.t, Math.max(0.05, b.t - a.t))); const x1 = X(i - 1) + (X(i) - X(i - 1)) * q, y1 = Y(a.v) + (Y(b.v) - Y(a.v)) * q;
+    if (b.fill) { g.beginPath(); g.moveTo(X(i - 1), Y(e.min || 0)); g.lineTo(X(i - 1), Y(a.v)); g.lineTo(x1, y1); g.lineTo(x1, Y(e.min || 0)); g.closePath(); g.fillStyle = hexA(b.fill, 0.22); g.fill(); }
+    g.beginPath(); g.moveTo(X(i - 1), Y(a.v)); g.lineTo(x1, y1); g.strokeStyle = b.color || C.white; g.lineWidth = 7; g.lineCap = 'round'; g.stroke(); last = [x1, y1, b.color || C.white]; }
+  if (t >= e.pts[0].t && !last) last = [X(0), Y(e.pts[0].v), C.white];
+  if (last) { g.beginPath(); g.arc(last[0], last[1], 13, 0, 7); g.fillStyle = last[2]; g.fill(); }
+  e.pts.forEach((pt, i) => { if (!pt.label || t < pt.t) return; const q = ease(prog(t, pt.t, 0.3)); g.globalAlpha = q * p0 * fadeOut(e, t);
+    font(pt.lsize || 50, 800, 'pop'); g.fillStyle = pt.lcolor || C.white; g.textAlign = 'center'; g.fillText(pt.label, X(i), Y(pt.v) + (pt.below ? 70 : -34)); g.textAlign = 'left'; });
+  g.globalAlpha = 1;
+};
+// Simple person silhouette (head + body), optional outline and tag
+EL.figure = function (e, t) {
+  const p = ease(prog(t, e.at, 0.4)); if (p <= 0) return; g.globalAlpha = p * fadeOut(e, t);
+  const h = e.h, w = h * 0.36, x = e.x - w / 2, y = e.y - h, hr = h * 0.09;
+  g.beginPath(); g.arc(e.x, y + hr, hr, 0, 7); rr(x, y + hr * 2.4, w, h - hr * 2.4, w * 0.3);
+  if (e.outline) { g.lineWidth = 6; g.strokeStyle = e.color; g.stroke(); } else { g.fillStyle = e.color; g.fill(); }
+  if (e.tag) { font(40, 800, 'pop'); g.fillStyle = e.tcolor || C.white; g.textAlign = 'center'; g.fillText(e.tag, e.x, e.y + 64); g.textAlign = 'left'; }
+  g.globalAlpha = 1;
 };
