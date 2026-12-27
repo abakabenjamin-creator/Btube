@@ -62,7 +62,7 @@ def namepill(a, b, name, role=None, color=GOLD, x=90, y=980):
     overlays.append(dict(t0=round(a, 2), t1=round(b, 2), els=[dict(type='namepill', at=round(a + 0.25, 2), x=x, y=y, name=name, role=role, color=color)]))
 
 # ================= HOOK =================
-rolls(0, [40640, 18305], ['million'])
+rolls(0, [608, 18305], ['million'])
 n = V[0]; a = wt(n, 'stop')
 overlays.append(dict(t0=round(a0(n) - 0.1, 2), t1=round(nxt(n), 2), els=[
     dict(type='rect', at=a0(n) - 0.1, x=0, y=0, w=1920, h=1080, color='rgba(8,8,8,0.42)', r=0, dur=0.3),
@@ -73,7 +73,7 @@ n = V[3]; vcard(3, [dict(type='figure', at=a0(n), x=760, y=780, h=600, color='rg
                    dict(type='text', str='6′4″', at=wt(n, 'six'), x=760, y=860, size=52, weight=800, color=RED, fam=POP),
                    dict(type='figure', at=a0(n) + 0.3, x=1180, y=780, h=430, color=GOLD, outline=True),
                    T('Your size', a0(n) + 0.5, 1180, 860, 52, weight=800, color=GOLD)])
-rolls(4, [13168]); rolls(5, [45977])
+rolls(4, [151]); rolls(5, [45977])
 # 6/7: the number
 n = V[6]; vcard(6, [T('The most important number in your goal', a0(n), 960, 330, 48, weight=600, color=DIM),
                    T('$1,000,000', a0(n) + 0.2, 960, 600, 190, weight=800, fam=POP, strike=wt(n, 'not'))])
@@ -140,7 +140,7 @@ n = V[23]; vcard(23, [T("Solomon's money, left alone", a0(n), 960, 150, 50, weig
                           grid=[100000, 200000, 300000, 400000], xticks=[[0, 'Age 33'], [7, '40'], [34, '67']],
                           series=[dict(ys=ys, color=GREEN, lcolor=GOLD, lsize=60, label=True, lalign='right', ldy=-30)]),
                      SRC("In today's money. Illustration: about 4.5% a year after inflation. Not a promise.", a0(n) + 0.5)])
-rolls(24, [42897, 39854], ['twenty'])
+rolls(24, [39841, 39854], ['twenty'])
 rolls(25, [11699])
 n = V[26]; vcard(26, [T('Your cloth', a0(n), 300, 280, 60, align='left', weight=800, color=DIM),
                      dict(type='rows', x=300, y=440, w=1320, gap=150, size=62, rule=True, rows=[
@@ -160,10 +160,16 @@ def three(i, cues, lit_last=True):
     vcard(i, els)
 three(27, [wt(V[27], 'measure'), wt(V[27], 'stitch'), wt(V[27], 'wear')])
 SUB = ['How much you *really* need', 'The hard work', 'The life you live the *whole* time']
+OBJ = f'file://{ROOT}/assets/objects/'
+OBJS = [('measure.jpg', 0), ('stitch.jpg', 0), ('wear.jpg', 0)]   # Monk 1: one soft-3D object per framework part, slow push-in
+def objbg(src, at, x0=0, dur=6):
+    return dict(type='photo', src=OBJ + src, at=round(at, 2), x=x0, y=0, w=1920 - x0, h=1080, fx=0.5, fy=0.5, dur=dur, **({'fade': 'left'} if x0 else {}))
 def framework(i, k):
-    n = V[i]; a = a0(n)
-    vcard(i, [T(f'{k + 1} / 3', a, 960, 320, 40, weight=600, color=DIM), dict(type='marks', at=round(a, 2), x=960, y=400, n=3, active=k + 1),
-              T(WORDS3[k], a + 0.05, 960, 640, 170, weight=800, fam=POP), PARA(SUB[k], a + 0.05, 960, 790, 52, 1400, color=DIM)])
+    n = V[i]; a = a0(n); src, x0 = OBJS[k]
+    vcard(i, [objbg(src, a - 0.1, x0), T(f'{k + 1} / 3', a, 200, 330, 40, align='left', weight=600, color=DIM),
+              dict(type='marks', at=round(a, 2), x=270, y=410, n=3, active=k + 1),
+              T(WORDS3[k], a + 0.05, 190, 620, 170, align='left', weight=800, fam=POP),
+              PARA(SUB[k], a + 0.05, 200, 760, 52, 760, color=DIM, left=True)])
     sfx.append(('whoosh', a))
 framework(28, 0)
 rolls(29, [4764, 18297], ['costs'])
@@ -172,8 +178,8 @@ n = V[30]; vcard(30, [T('One year, when you’re older', a0(n), 360, 400, 50, al
                           segs=[dict(v=62, color=GREEN), dict(v=38, color=RED)])]),
                      T('Social Security', wt(n, 'Social'), 360 + 372, 660, 44, weight=800, color=GREENL),
                      T('the gap', wt(n, 'cover'), 360 + 1200 - 228, 660, 48, weight=800, color=RED)])
-n = V[31]; vcard(31, [T('the gap', a0(n), 760, 600, 110, weight=800, color=RED, fam=POP),
-                     T('× 25', wt(n, 'multiply'), 1180, 600, 130, weight=800, color=GOLD, fam=POP)])
+n = V[31]; vcard(31, [objbg('hourglass.jpg', a0(n) - 0.1), T('the gap', a0(n), 330, 600, 110, weight=800, color=RED, fam=POP),
+                     T('× 25', wt(n, 'multiply'), 740, 600, 130, weight=800, color=GOLD, fam=POP)])
 n = V[32]; k = typed('15000', a0(n) - 0.05, a0(n) + 0.55) + [(a0(n) + 0.7, '×')] + typed('25', a0(n) + 0.85, a0(n) + 1.05) + [(wt(n, 'three'), '=')]
 vcard(32, [calc(1260, 540, k, a0(n) - 0.15, 0.95, GOLD), T('Short $15,000 a year', a0(n), 300, 470, 60, align='left', weight=800),
            T('× 25', a0(n) + 0.7, 300, 570, 60, align='left', weight=800), T('= your number', wt(n, 'three'), 300, 680, 60, align='left', weight=800, color=DIM)])
@@ -188,9 +194,18 @@ vcard(33, [T("Of your number, you need today", a0(n0), 960, 290, 52, weight=700,
            dict(type='rows', x=360, y=450, w=1200, gap=150, size=62, rows=rows)] + bars, j=35)
 framework(36, 1)
 # ================= STITCH: Ronald Read, Buffett =================
-rolls(37, [25001, 31961, 4716], ['pumped', 'fixed']); namepill(a0(V[37]) + 0.6, nxt(V[37]), 'Ronald Read', 'Brattleboro, Vermont', GOLD)
-rolls(38, [3132])
 PH = f'file://{ROOT}/assets/people/'
+RR = dict(type='photo', src=PH + 'ronald_read.jpg', x=1060, y=140, w=580, h=800, r=28, fx=0.5, fy=0.3, dur=6,
+          credit='Photo: estate of Ronald Read / AP')
+n = V[37]; ta, tb = a0(n) - 0.1, wt(n, 'pumped') - 0.08      # the real man as his name is said
+card([dict(RR, at=round(ta, 2)),
+      T('RONALD READ', a0(n) + 0.9, 300, 470, 92, align='left', weight=900, fam=POP),
+      T('Brattleboro, Vermont', a0(n) + 1.2, 300, 545, 44, align='left', weight=600, color=GOLD)], ta, tb)
+roll(tb, wt(n, 'fixed') - 0.08, 31961); roll(wt(n, 'fixed') - 0.08, nxt(n), 4716)
+n = V[38]; card([dict(RR, at=round(a0(n) - 0.1, 2)),
+      T('RONALD READ', a0(n), 300, 430, 92, align='left', weight=900, fam=POP),
+      T('Gas station attendant', a0(n), 300, 510, 44, align='left', weight=600, color='rgba(255,255,255,0.6)'),
+      T('Part-time janitor, JCPenney', wt(n, 'janitor') - 0.1, 300, 575, 44, align='left', weight=700, color=GOLD)], a0(n) - 0.1, nxt(n))
 n = V[39]; vcard(39, [dict(type='photo', src=PH + 'buffett_2015.jpg', at=round(a0(n), 2), x=860, y=0, w=1060, h=1080, fx=0.5, fy=0.2, fade='left', dur=8,
                           credit='Photo: U.S. International Trade Administration (public domain)'),
                      dict(type='namepill', at=round(a0(n) + 0.3, 2), x=120, y=560, name='Warren Buffett', role='Investor', color=GOLD),
@@ -242,7 +257,7 @@ n = V[61]; vcard(61, [cc('Solomon', GREEN, 960, a0(n) - 0.1, [dict(s='Stopped sa
                      dict(s='back in his pocket', at=wt(n, 'came'), dy=400, size=46, color=DIM)])])
 rolls(62, [23524, 18302], ['keep']); rolls(63, [47899, 22738], [('couple', 2)])
 three(64, [wt(V[64], 'measuring'), wt(V[64], 'stitching')])
-rolls(65, [42741, 31410], ['goes']); rolls(66, [13270, 24970, 23075], ['field', 'light'])
+rolls(65, [46977, 31410], ['goes']); rolls(66, [13270, 24970, 23075], ['field', 'light'])
 # ================= WHEN YOU JUST HAVE BILLS: three things =================
 ITEMS = ['Cut one', 'Count once', 'Put it down for the night']
 def listcard(i, k):
@@ -299,7 +314,7 @@ def mouth(src_t):
     m = MOUTH[min(len(MOUTH) - 1, max(0, bisect.bisect_left(MT, src_t)))]
     return m[1] * PUSH['s'] - PUSH['ox'], m[2] * PUSH['s'] - PUSH['oy'], m[3] * PUSH['s'] - PUSH['ox']
 KEY = {norm(w) for w in 'million measured size enough number chasing everybody start stop overtime cars nothing forgive research busy sleeve size waist plastic retirement quit season bills shoes perfect three same number six'.split()}
-STOP = set('maybe because thought there where would could about really then a an the and or but so to of in on at for is it its i im you your me my we he she they this that be was are do did not no if with just like'.split())
+STOP = set('thats whats were youre theyre hes shes its theres ive youve weve youll ill dont doesnt didnt cant wont isnt arent im id lets heres maybe because thought there where would could about really then a an the and or but so to of in on at for is it its i im you your me my we he she they this that be was are do did not no if with just like'.split())
 def keyword(ws):
     c = [w for w in ws if norm(w['w']) in KEY] or [w for w in ws if re.search(r'\d|hundred|thousand|million|dollar', w['w'], re.I)] or \
         sorted([w for w in ws if norm(w['w']) not in STOP], key=lambda w: -len(norm(w['w'])))[:1]

@@ -3,40 +3,20 @@
 import json, subprocess, numpy as np
 ROOT='/home/user/Btube/suit'; SR=48000
 E=json.load(open(f'{ROOT}/build/edl.json')); N=int((E['duration']+1)*SR); out=np.zeros(N)
-FILES={'P':'src/front.mp4','S':'src/side.mp4','V':'src/voiceover.wav'}
+FILES={'P':'src/front_clean.wav','S':'src/side_clean.wav','V':'src/voiceover.wav'}   # presenter = clean re-voice synced to his lips (build/cleanvoice.py)
 GAIN={}
 def load(f):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{ROOT}/{f}','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout,np.int16).astype(float)/32768
 A={k:load(f) for k,f in FILES.items()}
-# voiceover -> presenter sound: matched EQ (less boxy, brighter) + gentle gate so its hiss sits at the presenter's floor
-from scipy.signal import fftconvolve
 from scipy.ndimage import uniform_filter1d
-v=fftconvolve(A['V'],np.load(f'{ROOT}/work/vo_eq.npy'),'same')
-env=np.sqrt(uniform_filter1d(v**2,int(0.02*SR)))+1e-9; db=20*np.log10(env)
-g=np.clip((db+52)/8,0,1)            # below -60 dBFS fully gated by 8 dB, above -52 untouched
-g=10**((-8*(1-g))/20); g=uniform_filter1d(g,int(0.03*SR))
-A['V']=v*g
-def crest(x):
-    n=int(0.05*SR); fr=x[:len(x)//n*n].reshape(-1,n); e=np.sqrt((fr**2).mean(1)); a=e[e>np.percentile(e,30)]
-    return 20*np.log10(np.percentile(np.abs(x),99.9)/np.sqrt(np.mean(a**2)))
-def comp(x, ratio, thr_db):
-    env=np.sqrt(uniform_filter1d(x**2,int(0.010*SR)))+1e-9; db=20*np.log10(env)
-    over=np.maximum(0,db-thr_db); gr=-over*(1-1/ratio)
-    gr=uniform_filter1d(gr,int(0.04*SR))          # smooth attack/release
-    return x*10**(gr/20)
-# voiceover dynamics -> the presenter's: compress until its crest factor matches
-target=crest(A['P']); vr=A['V']; ref_db=20*np.log10(np.sqrt(np.mean(vr[np.abs(vr)>0.01]**2)))
-for ratio in np.arange(1.2,6.01,0.2):
-    y=comp(vr,ratio,ref_db+2)
-    if crest(y)<=target+0.1: break
-A['V']=y; print('VO compressor ratio %.1f, crest %.1f dB (presenter %.1f)'%(ratio,crest(y),target))
+# all three sources are the same clean studio voice now: no matching EQ / compression needed
 def act_rms(x):
     n=int(0.05*SR); fr=x[:len(x)//n*n].reshape(-1,n); e=np.sqrt((fr**2).mean(1)); return np.sqrt(np.mean(e[e>np.percentile(e,50)]**2))
 def lufs(f): 
     r=subprocess.run(['ffmpeg','-nostats','-i',f'{ROOT}/{f}','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
     return float([l for l in r.split('\n') if l.strip().startswith('I:')][-1].split()[1])
 for k,f in FILES.items(): GAIN[k]=10**((-16-lufs(f))/20)
-GAIN['V']=GAIN['P']*act_rms(A['P'])/act_rms(A['V'])   # same speech level as the presenter
+for k in 'SV': GAIN[k]=GAIN['P']*act_rms(A['P'])/act_rms(A[k])   # identical speech level everywhere
 P_=E['pieces']; F=int(0.06*SR)
 SWORDS={'P':json.load(open(f'{ROOT}/build/front_words.json')),'S':json.load(open(f'{ROOT}/build/side_words.json')),
         'V':[dict(w=w['text'],s=w['start_time'],e=w['end_time']) for w in json.load(open(f'{ROOT}/src/voiceover_tts.json'))['original_words'] if w['text'].strip()]}

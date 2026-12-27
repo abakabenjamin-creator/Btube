@@ -88,7 +88,7 @@ for i, (o, f0, f1) in enumerate(segs):
                 parts.append(f"((3*pow({ui}\\,2)-2*pow({ui}\\,3))-(3*pow({uo}\\,2)-2*pow({uo}\\,3)))")
             pre = f"[1:v]setsar=1[r];[0:v][r]hstack=shortest=1,crop=1920:1080:'{SH}*({'+'.join(parts)})':0,"
         if sh['src'] == 'S' and live:   # side view: pushed left so his words have room in front of him
-            u = f"clip((t+{T0 - sh['t0']:.3f})/{PU['dur']}\\,0\\,1)"; Ez = f"(3*pow({u}\\,2)-2*pow({u}\\,3))"
+            Ez = "1"   # hard cut straight into the framed side view (no zoom-in after the cut)
             Z = f"(1+{PU['s'] - 1:.3f}*{Ez})"
             pre = (f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,"
                    f"crop=1920:1080:'{PU['ox']}*{Ez}':'{PU['oy']}*{Ez}',")

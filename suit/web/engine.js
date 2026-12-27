@@ -234,8 +234,9 @@ function receipt(e, t) {
     g.drawImage(iz, (e.w - iz.width * sc) / 2, (e.h - iz.height * sc) / 2, iz.width * sc, iz.height * sc); g.globalAlpha = 1; }
   const gb = g.createLinearGradient(0, e.h - 160, 0, e.h); gb.addColorStop(0, 'rgba(10,10,10,0)'); gb.addColorStop(1, 'rgba(10,10,10,0.75)'); g.fillStyle = gb; g.fillRect(0, e.h - 160, e.w, 160);
 }
-// Side view text motion: each letter leaves his lips small, shoots forward, grows and lands in the line
-const SP = { size: 64, maxw: 1840, lh: 78, fly: 0.2 };
+// Side view words (Monk 1 motion): each word appears full size a little below the line, faint, then rises slowly and
+// settles onto the line as it brightens to full white (ease-out, ~0.45 s). Bigger type on the avatar scenes only.
+const SP = { size: 86, maxw: 1840, lh: 104, rise: 0.6, dur: 0.45 };
 function drawThought(th, t) {
   if (t < th.t0 || t >= th.t1) return;
   const out = 1 - ease(prog(t, th.t1 - 0.14, 0.14)); font(SP.size, 800); const sp = g.measureText(' ').width;
@@ -243,14 +244,10 @@ function drawThought(th, t) {
   for (const w of th.words) { const ww = g.measureText(w.w).width; if (x > th.x0 && x + ww > th.x0 + maxw) { line++; x = th.x0; } pos.push({ x, line, ww }); x += ww + sp; }
   const nl = line + 1, ybase = th.y0 + SP.size * 0.36 - (nl - 1) * SP.lh / 2;
   th.words.forEach((w, i) => {
-    if (t < w.t) return; const L = [...w.w], n = L.length, dur = Math.max(0.12, w.e - w.t), fl = Math.min(SP.fly, dur * 0.7);
-    let lx; const ly = ybase + pos[i].line * SP.lh;
-    L.forEach((ch, j) => {
-      lx = pos[i].x + (j ? g.measureText(w.w.slice(0, j)).width : 0); const s0 = w.t + (dur - fl) * (n > 1 ? j / (n - 1) : 0);
-      if (t >= s0) { const q = ease(prog(t, s0, fl)); const X = w.mx + (lx - w.mx) * q, Y = (w.my + SP.size * 0.3) + (ly - (w.my + SP.size * 0.3)) * q, sc = 0.12 + 0.88 * q;
-        g.globalAlpha = Math.min(1, 0.35 + q) * out; g.fillStyle = w.key ? C.yellow : C.white;
-        g.save(); g.translate(X, Y); g.scale(sc, sc); shadowOn(); g.fillText(ch, 0, 0); shadowOff(); g.restore(); }
-      });
+    if (t < w.t) return; const u = clamp((t - w.t) / SP.dur), q = 1 - Math.pow(1 - u, 3);
+    const ly = ybase + pos[i].line * SP.lh + (1 - q) * SP.size * SP.rise;
+    g.globalAlpha = (0.35 + 0.65 * q) * out; g.fillStyle = w.key ? C.yellow : C.white;
+    shadowOn(); g.fillText(w.w, pos[i].x, ly); shadowOff();
   });
   g.globalAlpha = 1;
 }
@@ -438,7 +435,7 @@ function setup(scenes) { S = scenes; return { cards: scenes.cards.length, overla
 function cardAt(t) { return S.cards.find(c => t >= c.t0 && t < c.t1); }
 // card entrance (never the same twice in a row; chosen in scenes.py): slide | zoom | wipe | flip | rise | fade
 function composite(card, t) {
-  const p = ease(prog(t, card.t0, 0.38)), q = 1 - ease(prog(t, card.t1 - 0.2, 0.2)); const cx = card.side === 'r' ? 1430 : W / 2;
+  const full = card.side !== 'r'; const p = full ? 1 : ease(prog(t, card.t0, 0.38)), q = full ? 1 : 1 - ease(prog(t, card.t1 - 0.2, 0.2)); const cx = card.side === 'r' ? 1430 : W / 2;
   g.save(); g.globalAlpha = q;
   switch (card.enter) {
     case 'slide': g.globalAlpha *= Math.min(1, p * 1.6); g.translate((1 - p) * 420, 0); break;
