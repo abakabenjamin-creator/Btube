@@ -195,22 +195,23 @@ vcard(33, [T("Of your number, you need today", a0(n0), 960, 290, 52, weight=700,
 framework(36, 1)
 # ================= STITCH: Ronald Read, Buffett =================
 PH = f'file://{ROOT}/assets/people/'
-RR = dict(type='photo', src=PH + 'ronald_read.jpg', x=1060, y=140, w=580, h=800, r=28, fx=0.5, fy=0.3, dur=6,
-          credit='Photo: estate of Ronald Read / AP')
-n = V[37]; ta, tb = a0(n) - 0.1, wt(n, 'pumped') - 0.08      # the real man as his name is said
-card([dict(RR, at=round(ta, 2)),
-      T('RONALD READ', a0(n) + 0.9, 300, 470, 92, align='left', weight=900, fam=POP),
-      T('Brattleboro, Vermont', a0(n) + 1.2, 300, 545, 44, align='left', weight=600, color=GOLD)], ta, tb)
+# real people named on screen: their photo covers the FULL screen (slow push-in), name + facts bottom-left over a soft shade
+def person(src, fy, credit, at, dur=8): return [dict(type='photo', fit='full', cx=1320, src=PH + src, at=round(at, 2), x=0, y=0, w=1920, h=1080, dur=dur, credit=credit),
+                                              dict(type='shade', at=round(at, 2))]
+def fact(s, at, y, size=50, color=None, weight=800): return T(s, at, 110, y, size, align='left', weight=weight, shadow=True, **({'color': color} if color else {}))
+RRC = 'Photo: estate of Ronald Read / AP'
+n = V[37]; ta, tb = a0(n) - 0.1, wt(n, 'pumped') - 0.08      # the real man, full screen, as his name is said
+card(person('ronald_read_4x.jpg', 0.40, RRC, ta) +
+     [dict(type='namepill', at=round(wt(n, 'Ronald') - 0.1, 2), x=90, y=900, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], ta, tb)
 roll(tb, wt(n, 'fixed') - 0.08, 31961); roll(wt(n, 'fixed') - 0.08, nxt(n), 4716)
-n = V[38]; card([dict(RR, at=round(a0(n) - 0.1, 2)),
-      T('RONALD READ', a0(n), 300, 430, 92, align='left', weight=900, fam=POP),
-      T('Gas station attendant', a0(n), 300, 510, 44, align='left', weight=600, color='rgba(255,255,255,0.6)'),
-      T('Part-time janitor, JCPenney', wt(n, 'janitor') - 0.1, 300, 575, 44, align='left', weight=700, color=GOLD)], a0(n) - 0.1, nxt(n))
-n = V[39]; vcard(39, [dict(type='photo', src=PH + 'buffett_2015.jpg', at=round(a0(n), 2), x=860, y=0, w=1060, h=1080, fx=0.5, fy=0.2, fade='left', dur=8,
-                          credit='Photo: U.S. International Trade Administration (public domain)'),
-                     dict(type='namepill', at=round(a0(n) + 0.3, 2), x=120, y=560, name='Warren Buffett', role='Investor', color=GOLD),
-                     T('First stock at 11', wt(n, 'eleven'), 140, 700, 60, align='left', weight=800),
-                     T('Most famous investor in the world', wt(V[40], 'famous'), 140, 790, 44, align='left', weight=600, color=DIM)], j=40)
+n = V[38]; card(person('ronald_read_4x.jpg', 0.40, RRC, a0(n) - 0.1) +
+     [fact('Gas station attendant', a0(n), 650, 48, 'rgba(255,255,255,0.75)', 700),
+      fact('Part-time janitor, JCPenney', wt(n, 'janitor') - 0.1, 740, 56, GOLD),
+      dict(type='namepill', at=round(a0(n), 2), x=90, y=900, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], a0(n) - 0.1, nxt(n))
+n = V[39]; vcard(39, person('buffett_2015.jpg', 0.2, 'Photo: U.S. International Trade Administration (public domain)', a0(n)) +
+                    [fact('First stock at 11', wt(n, 'eleven'), 650, 60),
+                     fact('Most famous investor in the world', wt(V[40], 'famous'), 740, 46, 'rgba(255,255,255,0.8)', 700),
+                     dict(type='namepill', at=round(a0(n) + 0.3, 2), x=90, y=900, name='Warren Buffett', role='Investor', color=GOLD)], j=40)
 n = V[41]; vcard(41, [dict(type='bars', x=360, y=430, w=1200, h=80, gap=230, max=12, rows=[
                          dict(label='$1,200 a month', at=a0(n) - 0.1, valueStr='7 years', segs=[dict(v=7, color=GREEN)]),
                          dict(label='$600 a month', at=wt(n, 'six'), valueStr='12 years', vcolor=GOLD, segs=[dict(v=12, color=GOLD)], dur=1.4)]),
@@ -237,9 +238,8 @@ n = V[50]; vcard(50, [dict(type='bars', x=360, y=430, w=1200, h=90, gap=240, max
 rolls(51, [13945]); rolls(52, [9607, 47016], ['some']); rolls(53, [11810, 11446], ['measured'])
 framework(54, 2)
 # ================= WEAR: Sagmeister =================
-n = V[55]; vcard(55, [dict(type='photo', src=PH + 'sagmeister_2025.jpg', at=round(a0(n), 2), x=860, y=0, w=1060, h=1080, fx=0.5, fy=0.22, fade='left', dur=8,
-                          credit='Photo: Cmichel67 / Wikimedia Commons, CC BY-SA 4.0'),
-                     dict(type='namepill', at=round(a0(n) + 0.3, 2), x=120, y=600, name='Stefan Sagmeister', role='Designer, New York', color=GOLD)])
+n = V[55]; vcard(55, person('sagmeister_2025.jpg', 0.22, 'Photo: Cmichel67 / Wikimedia Commons, CC BY-SA 4.0', a0(n)) +
+                    [dict(type='namepill', at=round(a0(n) + 0.3, 2), x=90, y=900, name='Stefan Sagmeister', role='Designer, New York', color=GOLD)])
 n = V[56]; yrs = [(6, 7), (13, 14), (20, 21), (27, 28)]
 vcard(56, [T('Every 7 years, a year off', a0(n), 960, 300, 60, weight=800),
            dict(type='span', at=round(a0(n), 2), x=260, y=480, w=1400, h=90, a0=0, a1=28, ticks=[0, 7, 14, 21, 28],

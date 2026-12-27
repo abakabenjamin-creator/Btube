@@ -66,6 +66,7 @@ function parseRich(s) {
 
 // Draw a line of rich text, optionally word-by-word reveal. Returns width.
 function richLine(e, t) {
+  if (e.shadow) { const S0 = SHADOW; SHADOW = true; const r = richLine({ ...e, shadow: false }, t); SHADOW = S0; return r; }
   let size = (e.size || 64) * (e.impact ? 1.15 : 1); font(size, e.impact ? 900 : (e.weight || 700), e.fam);
   const words = parseRich(e.str); let sp = g.measureText(' ').width;
   let widths = words.map(w => g.measureText(w.w).width);
@@ -100,6 +101,9 @@ function fadeOut(e, t) { return e.until != null ? 1 - ease(prog(t, e.until, 0.3)
 // ---------- elements
 const EL = {
   text: richLine,
+  shade(e, t) { if (t < e.at) return;   // legibility shade for full-screen people photos: bottom and left edges
+    let gr = g.createLinearGradient(0, H, 0, H * 0.45); gr.addColorStop(0, 'rgba(10,10,10,0.85)'); gr.addColorStop(1, 'rgba(10,10,10,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    gr = g.createLinearGradient(0, 0, W * 0.5, 0); gr.addColorStop(0, 'rgba(10,10,10,0.5)'); gr.addColorStop(1, 'rgba(10,10,10,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); },
   num(e, t) {   // count-up number
     const p = easeIO(prog(t, e.at, e.dur ?? 1.2)); if (t < e.at) return;
     const v = (e.from ?? 0) + ((e.to) - (e.from ?? 0)) * p;
@@ -127,6 +131,14 @@ const EL = {
   lower(e, t) { const p = ease(prog(t, e.at, 0.4)); if (p <= 0) return; g.globalAlpha = p * fadeOut(e, t);
     glass(e.x, e.y - (1 - p) * 14, e.w, e.h, 30, null); g.globalAlpha = 1; },
   photo(e, t) { if (e.scroll) return receipt(e, t);
+    if (e.fit === 'full') {   // person full screen: whole photo at full height + the same photo blurred behind it, filling every pixel
+      const im = IMG[e.src]; if (!im || t < e.at) return; const z = 1.03 + 0.05 * prog(t, e.at, e.dur ?? 8);
+      const bs = Math.max(W / im.width, H / im.height) * 1.15; g.save(); g.filter = 'blur(40px) brightness(0.45)';
+      g.drawImage(im, (W - im.width * bs) / 2, (H - im.height * bs) * 0.4, im.width * bs, im.height * bs); g.filter = 'none';
+      const sc = H / im.height * z, dw = im.width * sc, dh = im.height * sc, cx = e.cx ?? W / 2;
+      g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 60; g.drawImage(im, cx - dw / 2, (H - dh) * 0.3, dw, dh); shadowOff(); g.restore();
+      if (e.credit) { font(20, 600); g.fillStyle = 'rgba(255,255,255,0.7)'; g.textAlign = 'right'; g.fillText(e.credit, cx + dw / 2 - 16, H - 18); g.textAlign = 'left'; }
+      return; }
     const im = IMG[e.src]; if (!im || t < e.at) return; const p = ease(prog(t, e.at, 0.6));
     const z = 1.04 + 0.06 * prog(t, e.at, e.dur ?? 8), iw = im.width, ih = im.height;
     const sc = Math.max(e.w / iw, e.h / ih) * z, dw = iw * sc, dh = ih * sc;

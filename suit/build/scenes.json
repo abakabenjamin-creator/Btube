@@ -6,7 +6,7 @@
 "file:///home/user/Btube/suit/assets/objects/stitch.jpg",
 "file:///home/user/Btube/suit/assets/objects/wear.jpg",
 "file:///home/user/Btube/suit/assets/people/buffett_2015.jpg",
-"file:///home/user/Btube/suit/assets/people/ronald_read.jpg",
+"file:///home/user/Btube/suit/assets/people/ronald_read_4x.jpg",
 "file:///home/user/Btube/suit/assets/people/sagmeister_2025.jpg",
 "file:///home/user/Btube/suit/assets/receipts/bo.png",
 "file:///home/user/Btube/suit/assets/receipts/bo_z.png",
@@ -1351,38 +1351,28 @@
 "els": [
 {
 "type": "photo",
-"src": "file:///home/user/Btube/suit/assets/people/ronald_read.jpg",
-"x": 1060,
-"y": 140,
-"w": 580,
-"h": 800,
-"r": 28,
-"fx": 0.5,
-"fy": 0.3,
-"dur": 6,
-"credit": "Photo: estate of Ronald Read / AP",
+"fit": "full",
+"cx": 1320,
+"src": "file:///home/user/Btube/suit/assets/people/ronald_read_4x.jpg",
+"at": 303.91,
+"x": 0,
+"y": 0,
+"w": 1920,
+"h": 1080,
+"dur": 8,
+"credit": "Photo: estate of Ronald Read / AP"
+},
+{
+"type": "shade",
 "at": 303.91
 },
 {
-"type": "text",
-"str": "RONALD READ",
-"at": 304.91,
-"x": 300,
-"y": 470,
-"size": 92,
-"align": "left",
-"weight": 900,
-"fam": "pop"
-},
-{
-"type": "text",
-"str": "Brattleboro, Vermont",
-"at": 305.21,
-"x": 300,
-"y": 545,
-"size": 44,
-"align": "left",
-"weight": 600,
+"type": "namepill",
+"at": 305.58,
+"x": 90,
+"y": 900,
+"name": "Ronald Read",
+"role": "Brattleboro, Vermont",
 "color": "#FFD21F"
 }
 ],
@@ -1395,49 +1385,52 @@
 "els": [
 {
 "type": "photo",
-"src": "file:///home/user/Btube/suit/assets/people/ronald_read.jpg",
-"x": 1060,
-"y": 140,
-"w": 580,
-"h": 800,
-"r": 28,
-"fx": 0.5,
-"fy": 0.3,
-"dur": 6,
-"credit": "Photo: estate of Ronald Read / AP",
-"at": 310.14
+"fit": "full",
+"cx": 1320,
+"src": "file:///home/user/Btube/suit/assets/people/ronald_read_4x.jpg",
+"at": 310.14,
+"x": 0,
+"y": 0,
+"w": 1920,
+"h": 1080,
+"dur": 8,
+"credit": "Photo: estate of Ronald Read / AP"
 },
 {
-"type": "text",
-"str": "RONALD READ",
-"at": 310.24,
-"x": 300,
-"y": 430,
-"size": 92,
-"align": "left",
-"weight": 900,
-"fam": "pop"
+"type": "shade",
+"at": 310.14
 },
 {
 "type": "text",
 "str": "Gas station attendant",
 "at": 310.24,
-"x": 300,
-"y": 510,
-"size": 44,
+"x": 110,
+"y": 650,
+"size": 48,
 "align": "left",
-"weight": 600,
-"color": "rgba(255,255,255,0.6)"
+"weight": 700,
+"shadow": true,
+"color": "rgba(255,255,255,0.75)"
 },
 {
 "type": "text",
 "str": "Part-time janitor, JCPenney",
 "at": 311.67,
-"x": 300,
-"y": 575,
-"size": 44,
+"x": 110,
+"y": 740,
+"size": 56,
 "align": "left",
-"weight": 700,
+"weight": 800,
+"shadow": true,
+"color": "#FFD21F"
+},
+{
+"type": "namepill",
+"at": 310.24,
+"x": 90,
+"y": 900,
+"name": "Ronald Read",
+"role": "Brattleboro, Vermont",
 "color": "#FFD21F"
 }
 ],
@@ -1492,47 +1485,52 @@
 "els": [
 {
 "type": "photo",
+"fit": "full",
+"cx": 1320,
 "src": "file:///home/user/Btube/suit/assets/people/buffett_2015.jpg",
 "at": 319.23,
-"x": 860,
+"x": 0,
 "y": 0,
-"w": 1060,
+"w": 1920,
 "h": 1080,
-"fx": 0.5,
-"fy": 0.2,
-"fade": "left",
 "dur": 8,
 "credit": "Photo: U.S. International Trade Administration (public domain)"
 },
 {
-"type": "namepill",
-"at": 319.53,
-"x": 120,
-"y": 560,
-"name": "Warren Buffett",
-"role": "Investor",
-"color": "#FFD21F"
+"type": "shade",
+"at": 319.23
 },
 {
 "type": "text",
 "str": "First stock at 11",
 "at": 323.23,
-"x": 140,
-"y": 700,
+"x": 110,
+"y": 650,
 "size": 60,
 "align": "left",
-"weight": 800
+"weight": 800,
+"shadow": true
 },
 {
 "type": "text",
 "str": "Most famous investor in the world",
 "at": 325.69,
-"x": 140,
-"y": 790,
-"size": 44,
+"x": 110,
+"y": 740,
+"size": 46,
 "align": "left",
-"weight": 600,
-"color": "rgba(255,255,255,0.62)"
+"weight": 700,
+"shadow": true,
+"color": "rgba(255,255,255,0.8)"
+},
+{
+"type": "namepill",
+"at": 319.53,
+"x": 90,
+"y": 900,
+"name": "Warren Buffett",
+"role": "Investor",
+"color": "#FFD21F"
 }
 ],
 "kind": "full",
@@ -1888,23 +1886,26 @@
 "els": [
 {
 "type": "photo",
+"fit": "full",
+"cx": 1320,
 "src": "file:///home/user/Btube/suit/assets/people/sagmeister_2025.jpg",
 "at": 452.06,
-"x": 860,
+"x": 0,
 "y": 0,
-"w": 1060,
+"w": 1920,
 "h": 1080,
-"fx": 0.5,
-"fy": 0.22,
-"fade": "left",
 "dur": 8,
 "credit": "Photo: Cmichel67 / Wikimedia Commons, CC BY-SA 4.0"
 },
 {
+"type": "shade",
+"at": 452.06
+},
+{
 "type": "namepill",
 "at": 452.36,
-"x": 120,
-"y": 600,
+"x": 90,
+"y": 900,
 "name": "Stefan Sagmeister",
 "role": "Designer, New York",
 "color": "#FFD21F"
