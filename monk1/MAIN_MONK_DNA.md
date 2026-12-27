@@ -56,7 +56,9 @@ The job column is a suggestion: change any job you don't like.
 > - Glasses, eyes, brows, lips and beard are never touched. Neutral, grey pixels are kept out of the skin mask.
 > - **Camera:**
 >   - Monk 1's shallow depth of field: the room is soft, the face crisp with a gentle lift.
->   - The room keeps its own brightness and warm colour.
+>   - The room is bright and rich, matched to the owner's reference photo `suit/assets/ref/bg_colour_ref.jpg`:
+>     - Deep amber wood, a golden cream wall, glowing lamp shades, clear blue through the blinds.
+>     - Applied as LAB quantile curves (`suit/build/bgcurves.py`) to the background only. Skin is untouched.
 >   - **No moody or darkened background and no teal accent.** The owner rejected that.
 >   - The person mask comes from a guided filter and is feathered, so there is never an outline, halo or rim glow.
 > - Tool: `suit/build/look.py`, the same settings for front and side.

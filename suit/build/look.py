@@ -34,6 +34,7 @@ LUT = (curve * 255).astype(np.uint8)
 W4, H4 = W // 4, H // 4
 yy4, xx4 = np.mgrid[0:H4, 0:W4].astype(np.float32)
 vig4 = np.clip(1 - 0.16 * (((xx4 - W4 / 2) / (W4 * 0.62)) ** 2 + ((yy4 - H4 * 0.45) / (H4 * 0.75)) ** 2), 0.78, 1).astype(np.float32)
+BGC = np.clip(np.load('/home/user/Btube/suit/build/bgcurves.npy'), 0, 255).astype(np.uint8)
 VIG = cv2.resize(vig4, (W, H)); yyF, xxF = np.mgrid[0:H, 0:W].astype(np.float32)
 GLOW = np.exp(-(((xxF - W * 0.95) / (W * 0.30)) ** 2 + ((yyF - H * 0.42) / (H * 0.55)) ** 2)).astype(np.float32)
 TEAL = np.array([62, 34, -14], np.float32)   # BGR add: teal
@@ -88,8 +89,10 @@ while True:
     ff = f.astype(np.float32); ylum = ff.mean(2, keepdims=True)
     ff = ff + 0.35 * (ylum - cv2.GaussianBlur(ylum, (0, 0), 1.0)[..., None])
     small = cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float32)
-    bgb = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (W, H), interpolation=cv2.INTER_LINEAR)   # ~f/2 lens blur
-    # room keeps its own brightness and colour (owner: no moody background) - only the lens blur
+    bgb = cv2.resize(cv2.GaussianBlur(small, (0, 0), 2.4), (W, H), interpolation=cv2.INTER_LINEAR)   # ~f/2 lens blur
+    # room colours matched to the owner's reference photo (rich amber wood, golden wall, glowing lamps) - bright, not moody
+    lab = cv2.cvtColor(np.clip(bgb, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB)
+    bgb = 0.2 * bgb + 0.8 * cv2.cvtColor(cv2.merge([cv2.LUT(lab[..., c], BGC[c]) for c in range(3)]), cv2.COLOR_LAB2BGR).astype(np.float32)
     A = cv2.GaussianBlur(cv2.erode(al, np.ones((3, 3), np.uint8)), (0, 0), 2.0)[..., None]
     comp = ff * A + bgb * (1 - A)
     face = cv2.resize(np.exp(-(((xx4 - cx / 4) / (fw / 4 * 1.8)) ** 2 + ((yy4 - cy / 4) / (fw / 4 * 2.4)) ** 2)), (W, H))
