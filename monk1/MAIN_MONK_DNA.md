@@ -118,7 +118,7 @@ These numbers come from measuring the Monk 1 video (331 shots, 18 min). The targ
 | FRONT | 4.5 s (median 3.7) | **3–6 s**. Takeaway lines may run 6–14 s. |
 | SIDE | 2.9 s (never more than 6.6) | **1.5–4 s**. Never more than 7 s. |
 | Graphic card | 4.6 s | **3–6 s**, long enough to read. Up to 20 s for a quiz or a list that builds. |
-| B-roll clip | 1.9 s | **3–6 s** (the style prompt's rule, kept for now; see §6 Q1) |
+| B-roll clip | 1.9 s | **1.5–4 s, about 2 s typical** (Monk 1 pace; see §6) |
 | Whole video | 3.3 s per shot | **3–4 s per shot** |
 | Angle changes | 14 per minute, steady | **10–15 per minute**, with no slow middle |
 
@@ -166,11 +166,55 @@ Monk 1 uses a small set of graphics that come back again and again. Each one is 
 | **Phone calculator** | Any sum in the script | He moves to the side, and a calculator types out the sum. Result in gold. |
 | **Real source scroll** | Every quoted study or source | A real screen capture of the source page, with the quoted line highlighted in gold at about 35 %. |
 
+### 3b. Reference video: Monk 1 is the visual model
+
+**The Monk 1 video** (`monk 1.mp4`, Nov 18 copy) **is the reference for how graphics, stock footage and data look and move.** Match its feel, not its colours: everything is recoloured to the Main Monk palette (§1).
+
+**Graphics:**
+- **Look:**
+  - Soft, premium 3D objects: a glossy brain, a see-through layered pyramid, a glowing neon human figure, rounded icon discs.
+  - Frosted-glass cards with a soft blur behind them.
+  - Smooth gradient fields and a lot of empty space.
+  - One idea on screen at a time.
+- **Motion:**
+  - The camera drifts or pushes slowly through the graphic, with gentle depth between layers.
+  - List items light up one at a time, while the other items dim or blur back.
+  - Nothing snaps; every move eases in and out.
+- **Type:**
+  - Clean rounded sans serif with generous spacing.
+  - Short labels: one to four words per item, never sentences on a card.
+- **Recolour:**
+  - Pastel lilac, pink and blue fields become black `#0A0A0A`, with a faint red radial glow.
+  - Glass cards become frosted black.
+  - The active item turns red (white text) or gold (black text).
+  - Gains are green, losses red.
+
+**Stock footage:**
+- **Literal match.** The clip shows exactly what the line says: an elevator button for "walked me out to the elevator", a subway carriage for "train ride home", a firefighter for "firefighter".
+- **Cinematic real moments:** shallow focus, warm or moody light, often slow motion, people not posing.
+- **Fast inside a beat:** two to five quick clips can cover one voiceover sentence.
+
+**Words over footage:** when a line is a quote or the hook payoff:
+- A short phrase is set small and centred over darkened footage.
+- It fades in word by word.
+- One word turns gold.
+
+**Real people:**
+- Archive clips or photos of the actual person (Ed Sheeran, Buffett, Bill Campbell), held 2–3 s each.
+- Book covers and real photos sit on a clean card with a slow Ken Burns move.
+
+**Sources:** the real document or web page scrolls slowly, with the quoted sentence highlighted (gold at about 35 %).
+
+**Data:**
+- Big numbers sit on a glass pill.
+- Rings fill to show a percentage.
+- A clipboard or quiz card shows questions, with the answers appearing in colour.
+- Counters run up to the number as it's said.
+
 **These rules from the style prompt still apply:**
 - Text on a card appears with the card, already set (no typing).
 - Letters that fly from his mouth are only for the side view.
-- B-roll stays clean.
-- Archive clips of real people may carry no name tag.
+- Words over footage and name tags follow §6 (the Monk 1 way).
 
 ---
 
@@ -208,20 +252,21 @@ Monk 1 uses a small set of graphics that come back again and again. Each one is 
 > **Edit scale:** FRONT 40–50 % of runtime, SIDE 12–20 %, VOICEOVER 35–45 %. Voiceover is about 55 % luxury or archive footage and 45 % graphics or real screens. Change angle about once per sentence, cutting mid-sentence on "and / so / but / because". Average 3–4 s per shot, 10–15 angle changes a minute. FRONT shots 3–6 s, with takeaways up to 14 s. SIDE 1.5–4 s, never more than 7 s. Cards 3–6 s.
 > **Who carries what:** each new point is named on a voiceover graphic card, then explained on FRONT. Takeaways go on FRONT, held, then the principle card. Transitions go on SIDE or a chapter-map card. Numbers go on graphics (counter, bar, curve, calculator), with real source scrolls for quoted studies. Punchlines land on his face. After b-roll, return to FRONT. Hook: fastest, about 2 s per shot. Close: one long FRONT take with no b-roll.
 > **Presenter look (always):** smooth the avatar's facial skin texture on every frame (masked to skin only, still real, never plastic) and even out the tone. Grade front and side view as one studio shoot: soft warm key light from the side he faces, a subtle rim light on hair and shoulders, low fill (about 3 : 1), background 1–1.5 stops under the face, the same white balance, contrast and blacks on both cameras, gentle highlight roll-off, fine grain, and eased camera moves. Grade the b-roll to match. Same voice EQ and level on both views.
-> **Recurring graphics:** chapter map (three bubbles, active one red), framework card "N / 5" with a gold mark, list cards that build item by item with the current item gold, icon trios in red circles, principle card (black, white text, one gold word), quiz card with green and red answers, data callouts beside the presenter, phone calculator, real source scroll. Card text appears with the card, already set. Side-view text flies from his mouth. B-roll stays clean, with no name tags.
+> **Recurring graphics:** chapter map (three bubbles, active one red), framework card "N / 5" with a gold mark, list cards that build item by item with the current item gold, icon trios in red circles, principle card (black, white text, one gold word), quiz card with green and red answers, data callouts beside the presenter, phone calculator, real source scroll. Card text appears with the card, already set. Side-view text flies from his mouth. Monk 1 visual style: quick literal b-roll (~2 s a clip), small word-by-word quotes over darkened footage for the hook and quotes, glass name pills on real people.
 
 ---
 
-## 6. Open questions for the channel owner
+## 6. Settled: Monk 1 wins on visuals (2026-12-27)
 
-Monk 1 does a few things that differ from your written style prompt. Until you decide, I follow your prompt:
+The channel owner confirmed that the Monk 1 video pulled from Google Drive is **the** visual style for Main Monk. Where the older written style prompt disagreed, the visuals now follow Monk 1:
 
-1. **B-roll pace.** Monk 1 cuts stock every ~2 s; your prompt says every 3–6 s. *Current: 3–6 s, but up to ~2 s in the hook.*
-2. **Words on b-roll.** Monk 1 puts hook words and quotes over footage (about 32 s in all); your prompt says b-roll stays 100 % clean. *Current: clean, with words only on cards and on the side view.*
-3. **Name tags.** Monk 1 puts a name tag on archive clips (e.g. "Ed Sheeran, Singer Songwriter"); your prompt bans tags on footage. *Current: no tags. The name is said in the voice, or shown on a card.*
-4. **Charts.** Monk 1 has almost no charts; your prompt wants an animated graphic for every number. *Current: a graphic for every proof number.*
+1. **B-roll pace:** quick, as in Monk 1. About 2 s per clip, 2–5 clips inside one voiceover sentence (range 1.5–4 s). This overrides the older 3–6 s rule.
+2. **Words over footage:** allowed in the Monk 1 way. A short phrase or quote is set small and centred over darkened footage and fades in word by word, with one gold word. Use it for the hook and for quotes, not on every clip.
+3. **Name tags on real people:** allowed. A small frosted-glass pill, lower left, gives the name and a one-line role (e.g. "Warren Buffett · Investor").
+4. **Numbers:** shown the Monk 1 way, on cards: big number pills, rings, counters, the clipboard quiz and simple bars. Charts stay simple, one idea each. Every proof number still gets a visual.
+5. **Footage choice:** cinematic and an exact match to the line comes first, as in Monk 1. Use luxury footage where the line is about wealth or the good life. Struggle scenes stay true to the story.
 
----
+Colours stay Main Monk (§1). The presenter look stays §1b.
 
 ## 7. Final check (added to the style prompt's checklist)
 
