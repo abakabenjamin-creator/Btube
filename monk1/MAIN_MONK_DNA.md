@@ -49,13 +49,13 @@ The job column is a suggestion: change any job you don't like.
 ## 1b. Presenter look: one studio, best crew (always)
 
 > **Rule 0, from the owner: match the look reference clip `suit/assets/ref/look_ref.mp4`.** It sets the skin texture, skin colour, smoothness and room colours.
-> - **Skin colour:** pulled to the reference's measured skin colour, a brighter and warmer brown. It's applied to all visible skin (face, neck, arms, hands, from the segmentation skin classes), so the body matches. Lips and eyes are excluded.
+> - **Skin colour and tone range:** the skin's full tone range (shadows, mid-tones, highlights, copper colour) is matched to the reference's face skin through L/a/b quantile curves (`suit/build/skincurves.py`). That gives the reference's warm copper brown and the soft highlights on forehead, nose and cheekbones that give the face shape. Applied to all visible skin, so face, neck, arms and hands match. Lips get a lighter touch; eyes are excluded.
 > - **Skin smoothness:** set band by band to the reference's measured level:
 >   - Fine pores toned down to the reference.
 >   - Dark marks and creases lifted out, at both the small and the larger scale.
 >   - Blotches evened.
 > - **All dark spots and marks removed:** a two-size morphological spot remover fills every dark spot with the surrounding skin tone.
-> - **Skin tone:** rich and slightly deep (owner: "richer, slightly darker"). The warmth shift is above the measured one; the brightness lift is about half of it.
+> - **Texture:** keep the reference's fine natural texture (fine band at 80%, creases softened, not erased). Never waxy or flat.
 > - **Never touched:** glasses, eyes, brows and beard. Lips get a lighter warm shift.
 > - **Room:** bright, warm and sharp, as in the reference. No moody darkening, no teal and no background blur. Our room already matches it closely, so it's left natural.
 > - **Crispness:** luminance sharpening to the reference's crisp look.
