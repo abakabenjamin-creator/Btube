@@ -294,7 +294,7 @@ broll = [x for x in broll if x['t1'] - x['t0'] > 0.3]
 
 # ================= side view: pushed in a touch, words fly from his mouth into the space in front of him (left) =================
 MOUTH = json.load(open(f'{ROOT}/build/mouth.json')); MT = [m[0] for m in MOUTH]
-PUSH = dict(s=1.08, cx=1500, cy=420, dur=0.5); PUSH['ox'] = round((PUSH['s'] - 1) * PUSH['cx']); PUSH['oy'] = round((PUSH['s'] - 1) * PUSH['cy'])
+PUSH = dict(s=1.18, cx=80, cy=300, dur=0.5); PUSH['ox'] = round((PUSH['s'] - 1) * PUSH['cx']); PUSH['oy'] = round((PUSH['s'] - 1) * PUSH['cy'])
 def mouth(src_t):
     m = MOUTH[min(len(MOUTH) - 1, max(0, bisect.bisect_left(MT, src_t)))]
     return m[1] * PUSH['s'] - PUSH['ox'], m[2] * PUSH['s'] - PUSH['oy'], m[3] * PUSH['s'] - PUSH['ox']
