@@ -1,0 +1,667 @@
+[
+ {
+  "i": 0,
+  "text": "I will make you stop chasing the one million dollar goal.",
+  "start": 0.284,
+  "end": 3.492,
+  "gap_after": 0.443,
+  "type": "S",
+  "visual": "Hook: man walking fast through a night city (chasing), slow motion. Words over darkened footage: 'stop chasing the **$1,000,000**'"
+ },
+ {
+  "i": 1,
+  "text": "I sew clothes.",
+  "start": 3.935,
+  "end": 4.962,
+  "gap_after": 0.442,
+  "type": "S",
+  "visual": "Tailor's hands sewing, close-up (mixkit 12524)"
+ },
+ {
+  "i": 2,
+  "text": "I have to make a suit that fits him,",
+  "start": 5.404,
+  "end": 7.253,
+  "gap_after": 0.285,
+  "type": "S",
+  "visual": "Tailor marks fabric along a measuring tape (11812)"
+ },
+ {
+  "i": 3,
+  "text": "not the same one I made for the guy who's six foot four.",
+  "start": 7.538,
+  "end": 10.066,
+  "gap_after": 0.314,
+  "type": "G",
+  "visual": "Two suit silhouettes side by side, the tall one tagged 6\u20324\u2033 in red; the fitted one gold outline"
+ },
+ {
+  "i": 4,
+  "text": "We heard somebody else's size,",
+  "start": 10.38,
+  "end": 12.119,
+  "gap_after": 0.442,
+  "type": "S",
+  "visual": "Person scrolling advice videos on a phone at night"
+ },
+ {
+  "i": 5,
+  "text": "that helps you build enough for later without giving away everything you have right now.",
+  "start": 12.561,
+  "end": 16.828,
+  "gap_after": 0.474,
+  "type": "S",
+  "visual": "Warm family dinner, real moment (life you have right now)"
+ },
+ {
+  "i": 6,
+  "text": "The most important number in your million dollar goal is not one million.",
+  "start": 17.302,
+  "end": 21.01,
+  "gap_after": 0.589,
+  "type": "G",
+  "visual": "Big glass pill '$1,000,000', a red strike line draws through it"
+ },
+ {
+  "i": 7,
+  "text": "It's four hundred and seventy-eight thousand.",
+  "start": 21.599,
+  "end": 23.843,
+  "gap_after": 0.411,
+  "type": "G",
+  "visual": "Counter runs $1,000,000 \u2192 **$478,000** (gold). Small note: 25 years at 3 % inflation"
+ },
+ {
+  "i": 8,
+  "text": "if prices keep going up around three percent a year.",
+  "start": 24.254,
+  "end": 27.071,
+  "gap_after": 0.323,
+  "type": "S",
+  "visual": "Price tags being changed upward in a store; grocery receipt getting longer (2 clips)"
+ },
+ {
+  "i": 9,
+  "text": "You open your phone, somebody tells you that you need a million, maybe two,",
+  "start": 27.394,
+  "end": 31.882,
+  "gap_after": 0.443,
+  "type": "S",
+  "visual": "Phone screen of finance influencer clips; 2 quick clips"
+ },
+ {
+  "i": 10,
+  "text": "The Federal Reserve checked, and if you take all the families from fifty-five to sixty-four,",
+  "start": 32.325,
+  "end": 37.677,
+  "gap_after": 0.465,
+  "type": "R",
+  "visual": "Federal Reserve Survey of Consumer Finances page scrolls, the 55\u201364 line highlighted gold"
+ },
+ {
+  "i": 11,
+  "text": "half of them have less than about forty-five thousand dollars in retirement accounts.",
+  "start": 38.142,
+  "end": 42.63,
+  "gap_after": 0.442,
+  "type": "G",
+  "visual": "100 dots, half dim; label 'less than **$45,000** in retirement accounts' + source line (Fed SCF 2022)"
+ },
+ {
+  "i": 12,
+  "text": "At work, somebody tells you when you're done. The shift ends, you clock out, you go home.",
+  "start": 43.072,
+  "end": 48.761,
+  "gap_after": 0.38,
+  "type": "S",
+  "visual": "Time clock punch \u2192 worker leaving warehouse at dusk (2 clips)"
+ },
+ {
+  "i": 13,
+  "text": "Take two guys, Simon and Solomon.",
+  "start": 49.141,
+  "end": 51.734,
+  "gap_after": 0.542,
+  "type": "G",
+  "visual": "Character cards: SIMON (red edge) and SOLOMON (green edge), frosted black glass"
+ },
+ {
+  "i": 14,
+  "text": "They're both thirty-three, they both work at the same warehouse,",
+  "start": 52.276,
+  "end": 55.42,
+  "gap_after": 0.222,
+  "type": "S",
+  "visual": "Warehouse workers; the two cards slide back in with '33' on each"
+ },
+ {
+  "i": 15,
+  "text": "And they both find a way to put away about twelve hundred dollars a month.",
+  "start": 55.642,
+  "end": 59.529,
+  "gap_after": 0.379,
+  "type": "G",
+  "visual": "Both cards: '**$1,200** / month' (gold)"
+ },
+ {
+  "i": 16,
+  "text": "Simon takes overtime.",
+  "start": 59.908,
+  "end": 61.346,
+  "gap_after": 0.317,
+  "type": "S",
+  "visual": "Warehouse night shift, worker tired (Simon, red tag)"
+ },
+ {
+  "i": 17,
+  "text": "Solomon cleans cars.",
+  "start": 61.663,
+  "end": 63.143,
+  "gap_after": 0.59,
+  "type": "S",
+  "visual": "Hand-washing a car, foam, slow motion (Solomon, green tag)"
+ },
+ {
+  "i": 18,
+  "text": "Three cars every Saturday, a hundred dollars a car, so that's about twelve hundred a month.",
+  "start": 63.733,
+  "end": 68.979,
+  "gap_after": 0.443,
+  "type": "C",
+  "visual": "Calculator: 3 \u00d7 100 \u00d7 4 = 1,200"
+ },
+ {
+  "i": 19,
+  "text": "so he keeps maybe nine hundred.",
+  "start": 69.422,
+  "end": 71.381,
+  "gap_after": 0.506,
+  "type": "G",
+  "visual": "Simon's $1,200 bar loses a red 'taxes' slice \u2192 **$900**"
+ },
+ {
+  "i": 20,
+  "text": "He starts bringing his lunch, and he cancels the things he forgot he was paying for.",
+  "start": 71.887,
+  "end": 76.199,
+  "gap_after": 0.376,
+  "type": "S",
+  "visual": "Packing a lunch box; thumb cancels a subscription on a phone (2 clips)"
+ },
+ {
+  "i": 21,
+  "text": "Simon does it for twenty-five years, and he gets his million.",
+  "start": 76.575,
+  "end": 80.225,
+  "gap_after": 0.567,
+  "type": "G",
+  "visual": "Simon timeline 33 \u2192 58, counter to $1,000,000; the 25-year bar is red (overtime)"
+ },
+ {
+  "i": 22,
+  "text": "He does it for seven years, and then he stops,",
+  "start": 80.792,
+  "end": 83.447,
+  "gap_after": 0.284,
+  "type": "G",
+  "visual": "Solomon timeline 33 \u2192 40, a short green block, then it stops"
+ },
+ {
+  "i": 23,
+  "text": "And if the market is decent to him, it can grow into something like three hundred and seventy-five thousand in today's money.",
+  "start": 83.731,
+  "end": 89.989,
+  "gap_after": 0.379,
+  "type": "G",
+  "visual": "Solomon's money keeps growing alone to 67: curve to **$375,000** (today's dollars), green"
+ },
+ {
+  "i": 24,
+  "text": "But he worked overtime for twenty-five years to get it.",
+  "start": 90.368,
+  "end": 93.243,
+  "gap_after": 0.44,
+  "type": "S",
+  "visual": "Tired worker, alarm clock at 4 a.m., night shift (2 clips)"
+ },
+ {
+  "i": 25,
+  "text": "Before I cut anything, I look at how much cloth I have.",
+  "start": 93.683,
+  "end": 96.843,
+  "gap_after": 0.348,
+  "type": "S",
+  "visual": "Tailor unrolls a bolt of fabric on the table (shelf of fabric rolls 35884)"
+ },
+ {
+  "i": 26,
+  "text": "Write down what you've saved, what you add every month, and what you owe.",
+  "start": 97.191,
+  "end": 101.315,
+  "gap_after": 0.379,
+  "type": "G",
+  "visual": "Notebook card fills three lines: Saved \u00b7 Add each month \u00b7 Owe"
+ },
+ {
+  "i": 27,
+  "text": "You measure, you stitch, and you wear it.",
+  "start": 101.694,
+  "end": 104.302,
+  "gap_after": 0.284,
+  "type": "G",
+  "visual": "Framework intro: three glass cards MEASURE \u00b7 STITCH \u00b7 WEAR light up in turn; 3 marks at top"
+ },
+ {
+  "i": 28,
+  "text": "Let's start with measure.",
+  "start": 104.586,
+  "end": 105.673,
+  "gap_after": 0.562,
+  "type": "G",
+  "visual": "Framework card **1 / 3 MEASURE**"
+ },
+ {
+  "i": 29,
+  "text": "Think about what one year costs when you're older.",
+  "start": 106.235,
+  "end": 108.795,
+  "gap_after": 0.474,
+  "type": "S",
+  "visual": "Older couple at the grocery till / looking over bills"
+ },
+ {
+  "i": 30,
+  "text": "Take off what Social Security will cover.",
+  "start": 109.269,
+  "end": 111.434,
+  "gap_after": 0.443,
+  "type": "G",
+  "visual": "Bar: one year's cost; a green 'Social Security' block slides off it, leaving the GAP"
+ },
+ {
+  "i": 31,
+  "text": "Whatever is left, multiply it by twenty-five.",
+  "start": 111.877,
+  "end": 114.848,
+  "gap_after": 0.442,
+  "type": "C",
+  "visual": "Calculator: GAP \u00d7 25"
+ },
+ {
+  "i": 32,
+  "text": "you need about three hundred and seventy-five thousand.",
+  "start": 115.29,
+  "end": 117.77,
+  "gap_after": 0.599,
+  "type": "C",
+  "visual": "Calculator: 15,000 \u00d7 25 = **375,000**"
+ },
+ {
+  "i": 33,
+  "text": "If you're thirty, you need about a quarter of it.",
+  "start": 118.369,
+  "end": 120.898,
+  "gap_after": 0.316,
+  "type": "G",
+  "visual": "Age ladder card: 30 \u2192 \u00bc (fills a quarter of the suit outline)"
+ },
+ {
+  "i": 34,
+  "text": "If you're forty, about a third, maybe a little more.",
+  "start": 121.214,
+  "end": 124.453,
+  "gap_after": 0.601,
+  "type": "G",
+  "visual": "Same card: 40 \u2192 \u2153"
+ },
+ {
+  "i": 35,
+  "text": "If you're fifty, about half.",
+  "start": 125.054,
+  "end": 127.14,
+  "gap_after": 0.474,
+  "type": "G",
+  "visual": "Same card: 50 \u2192 \u00bd"
+ },
+ {
+  "i": 36,
+  "text": "Now the second one, stitch.",
+  "start": 127.614,
+  "end": 129.49,
+  "gap_after": 0.528,
+  "type": "G",
+  "visual": "Framework card **2 / 3 STITCH**"
+ },
+ {
+  "i": 37,
+  "text": "There was a man in Vermont named Ronald Read, who pumped gas and fixed cars for about twenty-five years,",
+  "start": 130.018,
+  "end": 135.976,
+  "gap_after": 0.253,
+  "type": "A",
+  "visual": "Ronald Read story: Vermont small-town street + gas pump nozzle (31961) + mechanic (4716); name pill 'Ronald Read \u00b7 Brattleboro, Vermont'"
+ },
+ {
+  "i": 38,
+  "text": "and then went to work as a janitor at a JCPenney.",
+  "start": 136.229,
+  "end": 139.479,
+  "gap_after": 0.432,
+  "type": "S",
+  "visual": "Janitor mopping a store floor at night"
+ },
+ {
+  "i": 39,
+  "text": "Warren Buffett, on the other side, bought his first stock when he was eleven years old,",
+  "start": 139.911,
+  "end": 144.841,
+  "gap_after": 0.19,
+  "type": "A",
+  "visual": "Warren Buffett photo with name pill 'Warren Buffett \u00b7 Investor'; old stock certificate"
+ },
+ {
+  "i": 40,
+  "text": "and he became the most famous investor in the world.",
+  "start": 145.031,
+  "end": 147.954,
+  "gap_after": 0.632,
+  "type": "A",
+  "visual": "Buffett, later photo, slow Ken Burns"
+ },
+ {
+  "i": 41,
+  "text": "do six hundred, and it takes about twelve years instead of seven.",
+  "start": 148.586,
+  "end": 152.585,
+  "gap_after": 0.506,
+  "type": "G",
+  "visual": "Two bars: $1,200/mo \u2192 7 yrs, $600/mo \u2192 **12 yrs**"
+ },
+ {
+  "i": 42,
+  "text": "Cut what's eating you first, and then go and earn more, because there's only so much you can cut.",
+  "start": 153.091,
+  "end": 158.258,
+  "gap_after": 0.284,
+  "type": "S",
+  "visual": "Scissors cut a credit card; then someone working a side job (2 clips)"
+ },
+ {
+  "i": 43,
+  "text": "Cars, cooking, sewing, whatever people will pay you for.",
+  "start": 158.542,
+  "end": 162.667,
+  "gap_after": 0.284,
+  "type": "S",
+  "visual": "Three quick clips: car wash, cooking, sewing machine (12520)"
+ },
+ {
+  "i": 44,
+  "text": "Put the extra into something boring, like an index fund.",
+  "start": 162.951,
+  "end": 166.204,
+  "gap_after": 0.438,
+  "type": "G",
+  "visual": "Card: 'index fund' with a slow, steady green line; the word 'boring' in gold"
+ },
+ {
+  "i": 45,
+  "text": "That first stock Warren Buffett bought? He paid thirty-eight dollars a share,",
+  "start": 166.642,
+  "end": 170.608,
+  "gap_after": 0.253,
+  "type": "G",
+  "visual": "Ticker card: first stock, **$38** a share (young Buffett photo small in the corner)"
+ },
+ {
+  "i": 46,
+  "text": "and it dropped, and he got nervous, so when it climbed back to forty, he sold it and took his two dollars.",
+  "start": 170.861,
+  "end": 176.55,
+  "gap_after": 0.379,
+  "type": "G",
+  "visual": "Line drops below 38, climbs back to 40: SOLD marker, '+$2'"
+ },
+ {
+  "i": 47,
+  "text": "And then it went to two hundred.",
+  "start": 176.929,
+  "end": 178.319,
+  "gap_after": 0.598,
+  "type": "G",
+  "visual": "Same line keeps climbing to **$200**; the area after SOLD fills red"
+ },
+ {
+  "i": 48,
+  "text": "But grown people do this every week, on their phone,",
+  "start": 178.917,
+  "end": 181.698,
+  "gap_after": 0.253,
+  "type": "S",
+  "visual": "Person trading on a phone app at night"
+ },
+ {
+  "i": 49,
+  "text": "Two professors, Barber and Odean, looked at more than sixty-six thousand households,",
+  "start": 181.951,
+  "end": 187.672,
+  "gap_after": 0.158,
+  "type": "R",
+  "visual": "Barber & Odean, 'Trading Is Hazardous to Your Wealth' (Journal of Finance, 2000), title page scroll, 66,465 households highlighted"
+ },
+ {
+  "i": 50,
+  "text": "and the ones who traded the most made about eleven percent a year, while the market made almost eighteen.",
+  "start": 187.83,
+  "end": 193.843,
+  "gap_after": 0.285,
+  "type": "G",
+  "visual": "Two bars: most active traders 11.4 % (red) vs market 17.9 % (green)"
+ },
+ {
+  "i": 51,
+  "text": "They kept pulling at the thread,",
+  "start": 194.128,
+  "end": 195.471,
+  "gap_after": 0.316,
+  "type": "S",
+  "visual": "Close-up: a loose thread is pulled and a seam opens"
+ },
+ {
+  "i": 52,
+  "text": "The market is not a promise, and some years it will fall hard,",
+  "start": 195.787,
+  "end": 199.264,
+  "gap_after": 0.316,
+  "type": "S",
+  "visual": "Stock screen turning red, a market falling (mixkit 9607 / 47016)"
+ },
+ {
+  "i": 53,
+  "text": "So once a year, get measured again.",
+  "start": 199.58,
+  "end": 201.571,
+  "gap_after": 0.284,
+  "type": "S",
+  "visual": "Tailor wraps a measuring tape around a client's shoulders"
+ },
+ {
+  "i": 54,
+  "text": "And now, the last one, wear it.",
+  "start": 201.855,
+  "end": 204.209,
+  "gap_after": 0.441,
+  "type": "G",
+  "visual": "Framework card **3 / 3 WEAR**"
+ },
+ {
+  "i": 55,
+  "text": "There's a designer in New York named Stefan Sagmeister,",
+  "start": 204.65,
+  "end": 207.668,
+  "gap_after": 0.348,
+  "type": "A",
+  "visual": "Stefan Sagmeister photo, name pill 'Stefan Sagmeister \u00b7 Designer, New York'; NYC studio"
+ },
+ {
+  "i": 56,
+  "text": "and every seven years, he closes his studio for a whole year.",
+  "start": 208.016,
+  "end": 212.29,
+  "gap_after": 0.585,
+  "type": "G",
+  "visual": "Timeline: a gold 'year off' block every 7 years"
+ },
+ {
+  "i": 57,
+  "text": "about twenty-five years learning, forty years working, and fifteen years retired,",
+  "start": 212.875,
+  "end": 217.885,
+  "gap_after": 0.347,
+  "type": "G",
+  "visual": "Life bar: 25 learning \u00b7 40 working \u00b7 15 retired"
+ },
+ {
+  "i": 58,
+  "text": "And he says the ideas from his time off fed the work that came after.",
+  "start": 218.232,
+  "end": 222.824,
+  "gap_after": 0.652,
+  "type": "S",
+  "visual": "Designer sketching in a bright studio"
+ },
+ {
+  "i": 59,
+  "text": "People call that a mini-retirement,",
+  "start": 223.476,
+  "end": 225.293,
+  "gap_after": 0.221,
+  "type": "S",
+  "visual": "Slow travel moment: train window / coast road"
+ },
+ {
+  "i": 60,
+  "text": "Maybe it's one summer with your kids while they still want you there.",
+  "start": 225.514,
+  "end": 228.836,
+  "gap_after": 0.481,
+  "type": "S",
+  "visual": "Parent and kids at a summer lake"
+ },
+ {
+  "i": 61,
+  "text": "When Solomon stopped at forty, that twelve hundred a month came back to him,",
+  "start": 229.317,
+  "end": 233.378,
+  "gap_after": 0.253,
+  "type": "G",
+  "visual": "Solomon card: '$1,200 / month' arrow comes back to him at 40 (green)"
+ },
+ {
+  "i": 62,
+  "text": "Save up the months you want to take off, keep that money separate,",
+  "start": 233.631,
+  "end": 237.092,
+  "gap_after": 0.095,
+  "type": "S",
+  "visual": "Cash going into a separate envelope / jar, close-up"
+ },
+ {
+  "i": 63,
+  "text": "A couple with a newborn doesn't have the same year as a couple whose kids just moved out.",
+  "start": 237.187,
+  "end": 241.767,
+  "gap_after": 0.438,
+  "type": "S",
+  "visual": "Couple with a newborn; empty-nest couple at a quiet table (2 clips)"
+ },
+ {
+  "i": 64,
+  "text": "Are you measuring, are you stitching,",
+  "start": 242.205,
+  "end": 244.512,
+  "gap_after": 0.442,
+  "type": "G",
+  "visual": "Three-part card: MEASURE \u00b7 STITCH \u00b7 WEAR, each lights as asked"
+ },
+ {
+  "i": 65,
+  "text": "reads the whole retirement packet, and goes to bed at ten.",
+  "start": 244.954,
+  "end": 248.32,
+  "gap_after": 0.664,
+  "type": "S",
+  "visual": "Person reads a thick retirement packet, switches the lamp off"
+ },
+ {
+  "i": 66,
+  "text": "Real life has flat tires, and field trips, and the light bill,",
+  "start": 248.984,
+  "end": 252.871,
+  "gap_after": 0.285,
+  "type": "S",
+  "visual": "Three quick clips: flat tyre, school field trip bus, light bill"
+ },
+ {
+  "i": 67,
+  "text": "First, cut one.",
+  "start": 253.156,
+  "end": 254.42,
+  "gap_after": 0.348,
+  "type": "G",
+  "visual": "List card item 1 'Cut one'"
+ },
+ {
+  "i": 68,
+  "text": "probably that gym you visited in March.",
+  "start": 254.768,
+  "end": 256.934,
+  "gap_after": 0.541,
+  "type": "S",
+  "visual": "Empty gym, machines unused"
+ },
+ {
+  "i": 69,
+  "text": "Second, count once.",
+  "start": 257.475,
+  "end": 259.04,
+  "gap_after": 0.379,
+  "type": "G",
+  "visual": "List card item 2 'Count once'"
+ },
+ {
+  "i": 70,
+  "text": "what came in, what went out, and what did we actually enjoy?",
+  "start": 259.419,
+  "end": 263.354,
+  "gap_after": 0.284,
+  "type": "G",
+  "visual": "Three columns: Came in \u00b7 Went out \u00b7 Enjoyed (gold)"
+ },
+ {
+  "i": 71,
+  "text": "And third, put it down for the night.",
+  "start": 263.638,
+  "end": 265.835,
+  "gap_after": 0.316,
+  "type": "G",
+  "visual": "List card item 3 'Put it down for the night'"
+ },
+ {
+  "i": 72,
+  "text": "When you sew tired, you spend the next morning taking the stitches out.",
+  "start": 266.151,
+  "end": 270.035,
+  "gap_after": 0.469,
+  "type": "S",
+  "visual": "Seam ripper taking stitches out, close-up"
+ },
+ {
+  "i": 73,
+  "text": "Twenty-five years is about thirteen hundred Saturdays.",
+  "start": 270.504,
+  "end": 273.918,
+  "type": "G",
+  "visual": "Counter: 25 \u00d7 52 = **1,300 Saturdays**; a calendar grid of 1,300 small squares fills"
+ }
+]
