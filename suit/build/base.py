@@ -8,6 +8,7 @@ E = json.load(open(f'{ROOT}/build/edl.json')); SC = json.load(open(f'{ROOT}/buil
 NF = round(SC['duration'] * FPS)
 FILE = {'P': f'{ROOT}/src/front_look.mp4', 'S': f'{ROOT}/src/side_look.mp4'}
 SH = 380
+ONLY = [float(v) for v in os.environ['ONLY'].split(',')] if os.environ.get('ONLY') else None
 runs = []   # lines that run straight on in the same recording become ONE continuous shot (no cut, no freeze)
 for p in E['pieces']:
     if p['view'] == 'V': continue
@@ -19,7 +20,7 @@ shots = []; n_long = 0
 PU = B['pushp']; PUNCH = B['punch']
 for r in runs:
     a, b = r['t0'], r['t1']
-    sl = [x for x in B['slide'] if a - 0.05 <= x[0] < b]
+    sl = [x for x in B['slide'] if a - 0.6 <= x[0] < b]   # a card can cue a beat before the cut
     mv = None
     if r['src'] == 'P' and not sl and b - a >= 8: n_long += 1; mv = 'in' if n_long % 2 == 1 else 'out'   # slow push-in as an idea builds, pull-out as it lands
     shots.append(dict(r, slides=sl, move=mv, punch=[p for p in PUNCH if a - 0.05 <= p[0] < b] if r['src'] == 'P' else [],
@@ -63,6 +64,7 @@ d = f'{ROOT}/work/base'; os.makedirs(d, exist_ok=True); lst = []
 enc = ['-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-an']
 for i, (o, f0, f1) in enumerate(segs):
     out = f'{d}/s{i:03d}.mp4'; n = f1 - f0; lst.append(out); T0 = f0 / FPS
+    if ONLY and os.path.exists(out) and not (ONLY[0] < f1 / FPS and f0 / FPS < ONLY[1]): continue   # partial rebuild
     if o is None:
         cmd = ['-f', 'lavfi', '-i', f'color=c=0x0A0A0A:s=1920x1080:r={FPS}']; vf = None
     elif o[0] == 'broll':
