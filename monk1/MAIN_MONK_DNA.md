@@ -57,7 +57,7 @@ The job column is a suggestion: change any job you don't like.
 > - **Dark marks:** lifted smoothly at the mid and large detail sizes. Never filled with flat patches, which reads as paint or artwork.
 > - **Texture, smoothness, softness:** matched to the owner's close-up clip `suit/assets/ref/look_ref3.mp4` (real camera footage) at 6 detail sizes, from pores to broad patches (`suit/build/bandmatch.py`). Faces are scaled to the same width before measuring. Every frame is measured and each detail size is set to the reference level, smoothed over time. Colour blotches are evened. The crisp-detail sharpen stays off the skin, so skin is soft like the clips while room, clothes and eyes stay crisp.
 > - **Never touched:** glasses, eyes, brows and beard. Lips get a lighter warm shift.
-> - **Room:** bright, warm and sharp, as in the reference. No moody darkening, no teal and no background blur. Our room already matches it closely, so it's left natural.
+> - **Room brightness:** matched to the owner's room photo `suit/assets/ref/brightness_ref.jpg`. A brightness-only curve on room pixels (person masked out) brightens the mid-tones and highlights (wall, curtains, lamps, window light) and never darkens shadows. The skin is not affected (`suit/build/roomcurve.py`). No moody darkening, no teal, no background blur.
 > - **Real-footage feel (owner: "like a human being, not artwork"):**
 >   - Soften the AI brush-stroke micro-structure (finest two detail sizes at 35%).
 >   - Add real pore and fine-mottling texture locked to the face, tracked with landmarks so it moves with the face (`PA` = 1.5).
