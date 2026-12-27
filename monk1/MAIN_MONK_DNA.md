@@ -48,6 +48,16 @@ The job column is a suggestion: change any job you don't like.
 
 ## 1b. Presenter look: one studio, best crew (always)
 
+> **Rule 0, from the owner: a real person, real skin texture.** It must never look like an artwork, a painting, a filter or a cut-out.
+> - Keep pores and fine texture at 100%. Only the tone layer (blotches, dark patches, shine) is evened, gently, using frequency separation.
+> - No bilateral or "beauty" blur on the skin.
+> - No person cut-out relight and no fake rim glow.
+> - Light changes must be smooth and global: a soft lens falloff and a small lift where the face is.
+> - Allowed: a slight detail restore on luminance to undo the avatar encode softness, and a soft contrast curve.
+> - If a choice ever looks "treated", take it out.
+>
+> This rule overrides the smoothing, rim and background lines below.
+
 Every avatar video, on both front and side view, gets this finish before any graphics go on. The goal: it looks like one shoot in one room, lit by a professional crew on a cinema camera, not like two separate AI renders.
 
 **Skin (always on):**
@@ -251,7 +261,7 @@ Monk 1 uses a small set of graphics that come back again and again. Each one is 
 > **MAIN MONK DNA (master visual style).** Brand colours: red `#D3161C`, gold `#FFD21F`, green `#0B7A3B`, on a black `#0A0A0A` base, with white for plain text. White text on red and green; black text on gold (never white on gold). These replace all earlier brand colours. Gold = the one key word or number per card or thought. Green = money growing, gains, the winner. Red = money shrinking, losses, warnings, the loser. Fonts: Poppins Bold for titles and numbers, Inter for the rest.
 > **Edit scale:** FRONT 40–50 % of runtime, SIDE 12–20 %, VOICEOVER 35–45 %. Voiceover is about 55 % luxury or archive footage and 45 % graphics or real screens. Change angle about once per sentence, cutting mid-sentence on "and / so / but / because". Average 3–4 s per shot, 10–15 angle changes a minute. FRONT shots 3–6 s, with takeaways up to 14 s. SIDE 1.5–4 s, never more than 7 s. Cards 3–6 s.
 > **Who carries what:** each new point is named on a voiceover graphic card, then explained on FRONT. Takeaways go on FRONT, held, then the principle card. Transitions go on SIDE or a chapter-map card. Numbers go on graphics (counter, bar, curve, calculator), with real source scrolls for quoted studies. Punchlines land on his face. After b-roll, return to FRONT. Hook: fastest, about 2 s per shot. Close: one long FRONT take with no b-roll.
-> **Presenter look (always):** smooth the avatar's facial skin texture on every frame (masked to skin only, still real, never plastic) and even out the tone. Grade front and side view as one studio shoot: soft warm key light from the side he faces, a subtle rim light on hair and shoulders, low fill (about 3 : 1), background 1–1.5 stops under the face, the same white balance, contrast and blacks on both cameras, gentle highlight roll-off, fine grain, and eased camera moves. Grade the b-roll to match. Same voice EQ and level on both views.
+> **Presenter look (always):** a real person with real skin texture, never artwork. Keep pores and fine texture; only gently even out the tone (frequency separation, no beauty blur, no cut-out relight, no fake rim). Grade front and side view as one studio shoot: soft warm key light from the side he faces, a subtle rim light on hair and shoulders, low fill (about 3 : 1), background 1–1.5 stops under the face, the same white balance, contrast and blacks on both cameras, gentle highlight roll-off, fine grain, and eased camera moves. Grade the b-roll to match. Same voice EQ and level on both views.
 > **Recurring graphics:** chapter map (three bubbles, active one red), framework card "N / 5" with a gold mark, list cards that build item by item with the current item gold, icon trios in red circles, principle card (black, white text, one gold word), quiz card with green and red answers, data callouts beside the presenter, phone calculator, real source scroll. Card text appears with the card, already set. Side-view text flies from his mouth. Monk 1 visual style: quick literal b-roll (~2 s a clip), small word-by-word quotes over darkened footage for the hook and quotes, glass name pills on real people.
 
 ---
@@ -276,6 +286,6 @@ Colours stay Main Monk (§1). The presenter look stays §1b.
 4. Are FRONT, SIDE and VO shares and shot lengths inside the §2 bands?
 5. Is each new point named on a card, each takeaway on FRONT, and each transition on SIDE or the map?
 6. Is the hook fast and the close one long FRONT take?
-7. Is the skin smoothed on every frame, with the same strength on both views, and still natural with no plastic look?
+7. Does he look like a real person on camera, with pores and texture visible and nothing painterly, plastic or cut-out, the same on both views?
 8. Do FRONT and SIDE cut together like one lit room: the same key side, the same rim, the same white balance and black level?
 9. Are there no clipped highlights on the face, no sharpening halos, and is the b-roll graded to the same look?
