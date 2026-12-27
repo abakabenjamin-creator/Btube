@@ -13,7 +13,7 @@ def skin(f, n):
         P = np.array([(l.x * fr.shape[1], l.y * fr.shape[0]) for l in r.face_landmarks[0]])
         m, _ = skinmask(fr.astype(np.float32), P); out.append(cv2.cvtColor(fr, cv2.COLOR_BGR2LAB)[m > 0.8])
     return np.vstack(out).astype(np.float32)
-R = skin('assets/ref/look_ref.mp4', 30); q = np.linspace(1, 99, 99)
+R = skin(sys.argv[1] if len(sys.argv) > 1 else 'assets/ref/look_ref3.mp4', 30); q = np.linspace(1, 99, 99)
 for cam in ('front', 'side'):
     S = skin(f'src/{cam}.mp4', 30); C = np.zeros((3, 256), np.float32); x = np.arange(256, dtype=np.float32)
     for ch in range(3):
