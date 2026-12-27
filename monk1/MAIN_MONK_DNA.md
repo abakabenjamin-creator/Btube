@@ -46,6 +46,55 @@ The job column is a suggestion: change any job you don't like.
 
 ---
 
+## 1b. Presenter look: one studio, best crew (always)
+
+Every avatar video, on both front and side view, gets this finish before any graphics go on. The goal: it looks like one shoot in one room, lit by a professional crew on a cinema camera, not like two separate AI renders.
+
+**Skin (always on):**
+- **Smooth the facial skin texture on every frame.**
+  - Mask the skin: face oval minus eyes, brows, lips, beard, glasses and hairline.
+  - Inside the mask, soften blotches, pores and AI noise.
+  - Keep enough fine detail that it still reads as real skin, never plastic or blurred.
+- **Even out the tone.** Take down redness, shine and patchy colour, and keep the natural warm skin colour.
+- **Same skin on both cameras.** Front and side get the same strength, so his face doesn't change between cuts.
+- **Hands and neck** get a lighter pass, so they match the face.
+
+**Light (built in the grade):**
+- **Key light:** soft, warm-neutral light on his face from the side he faces, about 45° off camera, so one side is a touch brighter. The face is the brightest thing in frame.
+- **Rim light:** a thin, cool-to-neutral edge of light on the hair, shoulders and the back edge of the jaw, separating him from the background. It's subtle and never a glowing halo.
+- **Fill:** low, so the shadow side keeps shape (about a 3 : 1 key-to-fill look). The shadows stay soft, never muddy.
+- **Background:** about 1–1.5 stops darker than his face, with a gentle vignette. Practical lamps can glow warm.
+- **Same set-up on both cameras:**
+  - Key from the same side of the room.
+  - The same rim colour.
+  - The same background brightness.
+  - Cutting FRONT ↔ SIDE must feel like two cameras in one lit room.
+
+**Camera finish:**
+- **One colour grade for both views.** Match the side view to the front: skin tone, contrast, black level and white balance.
+  - Warm highlights, deep but not crushed blacks, natural skin.
+  - The b-roll is graded to the same look.
+- **Cinema-camera feel:**
+  - Gentle highlight roll-off, with no clipped white on the forehead.
+  - A slight shallow-depth look on the background.
+  - A fine, even grain over everything, so the AI render and the stock footage sit together.
+- **Sharpness:** clean eyes and hairline, with a light local-contrast boost on the eyes only. No over-sharpening halos.
+- **Steady frame:** the punch-ins and push-ins from the style prompt are smooth, eased camera moves, like a dolly or slider.
+
+**Audio to match:** a clear, broadcast voice on both views, with the same EQ, the same level and the same room feel, so the voice doesn't jump at a cut.
+
+**Tools already built:** these are in `ahead/build/` and can be reused for every video:
+- `skin.py`: face-mesh skin mask and retouch.
+- `skin2.py`: skin texture and colour matched to a reference.
+- `match_lut3.py`: matches one camera's grade to another or to a reference.
+- `clarity.py`: the broadcast voice pass.
+
+The key light, rim light and vignette are added as soft, masked light passes in the same grade.
+
+> Note: this is a relight in post. It can shape and balance light convincingly, but it can't add light that the render never had, such as filling a fully black side. If a HeyGen look is very flat or badly lit, re-shoot or replace that avatar look rather than push the grade until it breaks.
+
+---
+
 ## 2. The Main Monk scale: targets for every long-form video
 
 These numbers come from measuring the Monk 1 video (331 shots, 18 min). The target band is what to aim for in a 10–20 minute video.
@@ -158,6 +207,7 @@ Monk 1 uses a small set of graphics that come back again and again. Each one is 
 > **MAIN MONK DNA (master visual style).** Brand colours: red `#D3161C`, gold `#FFD21F`, green `#0B7A3B`, on a black `#0A0A0A` base, with white for plain text. White text on red and green; black text on gold (never white on gold). These replace all earlier brand colours. Gold = the one key word or number per card or thought. Green = money growing, gains, the winner. Red = money shrinking, losses, warnings, the loser. Fonts: Poppins Bold for titles and numbers, Inter for the rest.
 > **Edit scale:** FRONT 40–50 % of runtime, SIDE 12–20 %, VOICEOVER 35–45 %. Voiceover is about 55 % luxury or archive footage and 45 % graphics or real screens. Change angle about once per sentence, cutting mid-sentence on "and / so / but / because". Average 3–4 s per shot, 10–15 angle changes a minute. FRONT shots 3–6 s, with takeaways up to 14 s. SIDE 1.5–4 s, never more than 7 s. Cards 3–6 s.
 > **Who carries what:** each new point is named on a voiceover graphic card, then explained on FRONT. Takeaways go on FRONT, held, then the principle card. Transitions go on SIDE or a chapter-map card. Numbers go on graphics (counter, bar, curve, calculator), with real source scrolls for quoted studies. Punchlines land on his face. After b-roll, return to FRONT. Hook: fastest, about 2 s per shot. Close: one long FRONT take with no b-roll.
+> **Presenter look (always):** smooth the avatar's facial skin texture on every frame (masked to skin only, still real, never plastic) and even out the tone. Grade front and side view as one studio shoot: soft warm key light from the side he faces, a subtle rim light on hair and shoulders, low fill (about 3 : 1), background 1–1.5 stops under the face, the same white balance, contrast and blacks on both cameras, gentle highlight roll-off, fine grain, and eased camera moves. Grade the b-roll to match. Same voice EQ and level on both views.
 > **Recurring graphics:** chapter map (three bubbles, active one red), framework card "N / 5" with a gold mark, list cards that build item by item with the current item gold, icon trios in red circles, principle card (black, white text, one gold word), quiz card with green and red answers, data callouts beside the presenter, phone calculator, real source scroll. Card text appears with the card, already set. Side-view text flies from his mouth. B-roll stays clean, with no name tags.
 
 ---
@@ -181,3 +231,6 @@ Monk 1 does a few things that differ from your written style prompt. Until you d
 4. Are FRONT, SIDE and VO shares and shot lengths inside the §2 bands?
 5. Is each new point named on a card, each takeaway on FRONT, and each transition on SIDE or the map?
 6. Is the hook fast and the close one long FRONT take?
+7. Is the skin smoothed on every frame, with the same strength on both views, and still natural with no plastic look?
+8. Do FRONT and SIDE cut together like one lit room: the same key side, the same rim, the same white balance and black level?
+9. Are there no clipped highlights on the face, no sharpening halos, and is the b-roll graded to the same look?
