@@ -48,20 +48,16 @@ The job column is a suggestion: change any job you don't like.
 
 ## 1b. Presenter look: one studio, best crew (always)
 
-> **Rule 0, from the owner:** smooth skin with wrinkles and dark marks reduced, but still a real person. Never an artwork, painting or cut-out.
-> - Skin is done in three bands:
->   - Fine pores are kept, at about 85%.
->   - The mid band is cleaned: creases, wrinkles, dark marks and blotches. Dark detail is lifted about 90%; bright detail is softened.
->   - The tone layer is evened: shine down, dark patches lifted.
-> - Glasses, eyes, brows, lips and beard are never touched. Neutral, grey pixels are kept out of the skin mask.
-> - **Camera:**
->   - Monk 1's shallow depth of field: the room is soft, the face crisp with a gentle lift.
->   - The room is bright and rich, matched to the owner's reference photo `suit/assets/ref/bg_colour_ref.jpg`:
->     - The full-room photo: deep amber wood, a golden cream wall, glowing lamp shades, clear blue sky through the blinds, crisp detail with only a light lens softness.
->     - Applied as LAB quantile curves (`suit/build/bgcurves.py`) to the background only. Skin is untouched.
->   - **No moody or darkened background and no teal accent.** The owner rejected that.
->   - The person mask comes from a guided filter and is feathered, so there is never an outline, halo or rim glow.
-> - Tool: `suit/build/look.py`, the same settings for front and side.
+> **Rule 0, from the owner: match the look reference clip `suit/assets/ref/look_ref.mp4`.** It sets the skin texture, skin colour, smoothness and room colours.
+> - **Skin colour:** pulled to the reference's measured skin colour, a brighter and warmer brown. It's applied to all visible skin (face, neck, arms, hands, from the segmentation skin classes), so the body matches. Lips and eyes are excluded.
+> - **Skin smoothness:** set band by band to the reference's measured level:
+>   - Fine pores toned down to the reference.
+>   - Dark marks and creases lifted out, at both the small and the larger scale.
+>   - Blotches evened.
+> - **Never touched:** glasses, eyes, brows, lips and beard.
+> - **Room:** bright, warm and sharp, as in the reference. No moody darkening, no teal and no background blur. Our room already matches it closely, so it's left natural.
+> - **Crispness:** luminance sharpening to the reference's crisp look.
+> - Measured by `suit/build/refmatch.py`; applied by `suit/build/look2.py`. The same settings are used on front and side.
 > This rule overrides the smoothing, rim and background lines below.
 
 Every avatar video, on both front and side view, gets this finish before any graphics go on. The goal: it looks like one shoot in one room, lit by a professional crew on a cinema camera, not like two separate AI renders.
