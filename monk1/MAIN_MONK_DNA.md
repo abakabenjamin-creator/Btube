@@ -54,7 +54,9 @@ The job column is a suggestion: change any job you don't like.
 >   - Fine pores toned down to the reference.
 >   - Dark marks and creases lifted out, at both the small and the larger scale.
 >   - Blotches evened.
-> - **Never touched:** glasses, eyes, brows, lips and beard.
+> - **All dark spots and marks removed:** a two-size morphological spot remover fills every dark spot with the surrounding skin tone.
+> - **Skin tone:** rich and slightly deep (owner: "richer, slightly darker"). The warmth shift is above the measured one; the brightness lift is about half of it.
+> - **Never touched:** glasses, eyes, brows and beard. Lips get a lighter warm shift.
 > - **Room:** bright, warm and sharp, as in the reference. No moody darkening, no teal and no background blur. Our room already matches it closely, so it's left natural.
 > - **Crispness:** luminance sharpening to the reference's crisp look.
 > - Measured by `suit/build/refmatch.py`; applied by `suit/build/look2.py`. The same settings are used on front and side.

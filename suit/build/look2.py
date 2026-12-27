@@ -35,7 +35,8 @@ while n < F1:
     Sprev = S
     if r.face_landmarks:
         PP = np.array([(l.x * W, l.y * H) for l in r.face_landmarks[0]]); keep = np.ones((H, W), np.float32)
-        for part, g in ((LIPS, 0.12), (L_EYE, 0.5), (R_EYE, 0.5)): poly(keep, PP[part], 0.0, g)
+        poly(keep, PP[LIPS], 0.55, 0.12)
+        for part, g in ((L_EYE, 0.5), (R_EYE, 0.5)): poly(keep, PP[part], 0.0, g)
         S = S * cv2.GaussianBlur(keep, (0, 0), 3)
     if r.face_landmarks: last = np.array([(l.x * W, l.y * H) for l in r.face_landmarks[0]])
     if last is not None:
@@ -48,10 +49,17 @@ while n < F1:
         l2 = b2.mean(2, keepdims=True); b2 = b2 - np.minimum(l2, 0) * 0.85 - np.maximum(l2, 0) * 0.3   # dark marks + creases out, bright detail softened
         l3 = b3.mean(2, keepdims=True); b3 = b3 * 0.8 - np.minimum(l3, 0) * 0.55            # larger dark spots / patches out
         out = b4 + b3 + b2 + b1 * K[0]
+        # spot remover: every dark spot / mark (two sizes) filled with the surrounding skin level (morphological closing on L)
+        lab = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32); Lc = lab[..., 0]
+        for ks in (max(5, int(fw * 0.035)) | 1, max(9, int(fw * 0.08)) | 1):
+            cl = cv2.morphologyEx(Lc, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ks, ks)))
+            bh = cv2.GaussianBlur(np.clip(cl - Lc, 0, 40), (0, 0), 1.2)
+            Lc = Lc + bh * 0.95
+        lab[..., 0] = Lc; out = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
         a = m[..., None]; f[y0:y1, x0:x1] = np.clip(roi * (1 - a) + out * a, 0, 255).astype(np.uint8)
     # skin colour toward the reference (brighter, warmer brown) on every visible bit of skin, so face/neck/arms match
     lab = cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32)
-    lab += (DM * np.array([0.9, 0.85, 0.85], np.float32))[None, None, :] * S[..., None]
+    lab += (DM * np.array([0.55, 1.1, 1.05], np.float32))[None, None, :] * S[..., None]
     f = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
     ff = f.astype(np.float32); yl = ff.mean(2, keepdims=True)
     ff += 0.6 * (yl - cv2.GaussianBlur(yl, (0, 0), 1.0)[..., None]) + 0.15 * (yl - cv2.GaussianBlur(yl, (0, 0), 4.0)[..., None])   # reference-like crispness
