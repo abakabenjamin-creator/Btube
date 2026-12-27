@@ -54,11 +54,15 @@ The job column is a suggestion: change any job you don't like.
 >   - Fine pores toned down to the reference.
 >   - Dark marks and creases lifted out, at both the small and the larger scale.
 >   - Blotches evened.
-> - **All dark spots and marks removed:** a two-size morphological spot remover fills every dark spot with the surrounding skin tone.
+> - **Dark marks:** lifted smoothly at the mid and large detail sizes. Never filled with flat patches, which reads as paint or artwork.
 > - **Texture, smoothness, softness:** matched to the owner's close-up clip `suit/assets/ref/look_ref3.mp4` (real camera footage) at 6 detail sizes, from pores to broad patches (`suit/build/bandmatch.py`). Faces are scaled to the same width before measuring. Every frame is measured and each detail size is set to the reference level, smoothed over time. Colour blotches are evened. The crisp-detail sharpen stays off the skin, so skin is soft like the clips while room, clothes and eyes stay crisp.
 > - **Never touched:** glasses, eyes, brows and beard. Lips get a lighter warm shift.
 > - **Room:** bright, warm and sharp, as in the reference. No moody darkening, no teal and no background blur. Our room already matches it closely, so it's left natural.
-> - **Crispness:** luminance sharpening to the reference's crisp look.
+> - **Real-footage feel (owner: "like a human being, not artwork"):**
+>   - Soften the AI brush-stroke micro-structure (finest two detail sizes at 35%).
+>   - Add real pore and fine-mottling texture locked to the face, tracked with landmarks so it moves with the face (`PA` = 1.5).
+>   - Add a fine, soft camera grain over the whole frame.
+>   - **No sharpening anywhere:** sharpening makes AI footage look painted.
 > - Measured by `suit/build/refmatch.py`; applied by `suit/build/look2.py`. The same settings are used on front and side.
 > This rule overrides the smoothing, rim and background lines below.
 

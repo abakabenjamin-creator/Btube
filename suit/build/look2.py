@@ -13,6 +13,8 @@ B = '/home/user/Btube/suit/'; src = B + f'src/{cam}.mp4'
 T = json.load(open(B + 'build/skin_targets.json')); R, O = T['ref'], T[cam]
 K = [float(np.clip(r / max(o, 1e-3), 0.25, 1.3)) for r, o in zip(R['bands'], O['bands'])]   # band gains toward the reference
 DM = np.array(R['lab_mean'], np.float32) - np.array(O['lab_mean'], np.float32)            # skin colour shift
+PA = 1.5; STAB = [33, 133, 263, 362, 1, 168, 6, 61, 291, 152, 10, 234, 454]; P0 = None; PORE = None
+RNG = np.random.default_rng(1)
 TX = json.load(open(B + 'build/tex_targets.json')); TREF = TX['ref']; GS = [None] * 6
 SC = np.load(B + f'build/skin_curves_{cam}.npy')
 print('band gains', np.round(K, 2), 'skin lab shift', np.round(DM, 1), flush=True)
@@ -22,6 +24,9 @@ if not STILLS:
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', src,
         '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', '11', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', dst], stdin=subprocess.PIPE)
 else: os.makedirs(dst, exist_ok=True); orig = cv2.VideoCapture(src)
+GR = []
+for _ in range(8):
+    gg = cv2.GaussianBlur(RNG.standard_normal((H, W)).astype(np.float32), (0, 0), 0.65); GR.append(gg / gg.std() * 1.3)
 fl = landmarker(True); sg = segmenter(True); last = None; Sprev = None; n = 0; FS = W * H * 3
 while n < F1:
     buf = rd.stdout.read(FS)
@@ -46,19 +51,30 @@ while n < F1:
         x0, y0 = np.maximum(P.min(0) - 50, 0).astype(int); x1, y1 = np.minimum(P.max(0) + 50, [W, H]).astype(int)
         roi = f[y0:y1, x0:x1].astype(np.float32); m, sk = skinmask(roi, P - [x0, y0])
         m = cv2.GaussianBlur(m, (0, 0), max(2, fw * 0.02))
-        # 1) dark-spot remover (two sizes): fill every dark spot/mark with the surrounding skin level
+        # 1) soften the AI "brush-stroke" micro-structure, match larger detail to the owner's close-up clip.
+        #    No flat-patch filling (that read as paint). Dark marks are lifted smoothly in the mid/large sizes.
         lab = cv2.cvtColor(roi.astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32); Lc = lab[..., 0]
-        for ks in (max(5, int(fw * 0.035)) | 1, max(9, int(fw * 0.08)) | 1):
-            cl = cv2.morphologyEx(Lc, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ks, ks)))
-            Lc = Lc + cv2.GaussianBlur(np.clip(cl - Lc, 0, 40), (0, 0), 1.2) * 0.9
-        # 2) texture matched to the owner's texture clips at 6 detail sizes, measured on THIS frame's skin
         sc = fw / TX['fw']; mk = m > 0.8; prev = Lc; out = np.zeros_like(Lc)
         for i, sgm in enumerate(TX['sig']):
             bl = cv2.GaussianBlur(Lc, (0, 0), sgm * sc); band = prev - bl; prev = bl
+            if i < 2: out += band * 0.35; continue                     # painted micro-strokes mostly out; real pores are added back below
             cur = float(band[mk].std()) if mk.sum() > 500 else TREF[i]
-            g = float(np.clip(TREF[i] / max(cur, 1e-3), 0.3, 1.4)); GS[i] = g if GS[i] is None else 0.85 * GS[i] + 0.15 * g
-            if i >= 2: band = band - np.minimum(band, 0) * 0.25          # leftover dark blotches a touch lighter than bright detail
+            g = float(np.clip(TREF[i] / max(cur, 1e-3), 0.3, 1.2)); GS[i] = g if GS[i] is None else 0.9 * GS[i] + 0.1 * g
+            band = band - np.minimum(band, 0) * 0.45                    # dark marks lifted (smooth, no patches)
             out += band * GS[i]
+        # 2) real skin micro-texture (pores, fine mottling) that is stuck to the face and moves with it
+        if P0 is None:
+            P0 = P.copy(); g0 = np.random.default_rng(7); s0 = fw / TX['fw']
+            n1 = g0.standard_normal((H, W)).astype(np.float32); n2 = g0.standard_normal((H, W)).astype(np.float32)
+            pore = cv2.GaussianBlur(n1, (0, 0), 0.55 * s0 + 0.3) - cv2.GaussianBlur(n1, (0, 0), 1.6 * s0 + 0.6)
+            pore = pore / pore.std(); pore = np.where(pore < 0, pore * 1.35, pore * 0.75)      # pores read as tiny dips
+            mot = cv2.GaussianBlur(n2, (0, 0), 3.5 * s0) - cv2.GaussianBlur(n2, (0, 0), 9 * s0); mot /= mot.std()
+            PORE = pore * PA + mot * PA * 0.55
+        Mx, _ = cv2.estimateAffinePartial2D(P0[STAB].astype(np.float32), P[STAB].astype(np.float32))
+        if Mx is not None:
+            Mx[:, 2] -= [x0, y0]
+            tex = cv2.warpAffine(PORE, Mx, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            out += tex * np.clip(Lc / 120.0, 0.5, 1.2)                   # a little less in deep shadow, like real skin
         lab[..., 0] = prev + out
         # 3) even colour: chroma blotches (mid/large size) evened, fine chroma kept
         for ch in (1, 2):
@@ -70,9 +86,8 @@ while n < F1:
     l8 = cv2.cvtColor(f, cv2.COLOR_BGR2LAB); lab = l8.astype(np.float32)
     for ch in range(3): lab[..., ch] += (SC[ch][l8[..., ch]] - lab[..., ch]) * S * 0.95   # full tone-range match to the reference skin
     f = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
-    ff = f.astype(np.float32); yl = ff.mean(2, keepdims=True)
-    shp = 0.6 * (yl - cv2.GaussianBlur(yl, (0, 0), 1.0)[..., None]) + 0.15 * (yl - cv2.GaussianBlur(yl, (0, 0), 4.0)[..., None])
-    ff += shp * (1 - 0.85 * S)[..., None]      # crisp room/clothes/eyes, soft skin like the texture clips   # reference-like crispness
+    # soft camera grain over the whole frame (real-footage feel, hides AI smearing); no sharpening anywhere
+    ff = f.astype(np.float32) + np.roll(GR[n % len(GR)], (int(RNG.integers(0, 64)), int(RNG.integers(0, 64))), (0, 1))[..., None]
     o8 = np.clip(ff, 0, 255).astype(np.uint8)
     if STILLS:
         orig.set(1, n); ok, of = orig.read(); cv2.imwrite(f'{dst}/orig{n:05d}.png', of); cv2.imwrite(f'{dst}/full{n:05d}.png', o8)
