@@ -28,6 +28,23 @@
 - **A voiceover stretch often has several shots in a row.** That happens in 31 of its 89 stretches, so b-roll cuts quickly inside one voiceover beat. FRONT and SIDE are almost always a single shot before the angle changes.
 - **On FRONT he talks; SIDE is a short insert.** FRONT is the longest presenter shot. SIDE never runs longer than 6.6 s.
 
+## 1b. What fills the voiceover
+
+I sorted all 165 voiceover shots by what is on screen. Voiceover takes 7:11 in all, 40 % of the video.
+
+| Type | Shots | Time | % of voiceover | % of whole video | Avg shot |
+|---|---|---|---|---|---|
+| **Stock b-roll clips** (people, offices, sport, nature; includes 5 clips framed in a card in the intro) | 95 | 3:04 | **43 %** | 17 % | 1.9 s |
+| **Archive footage of real people** (Ed Sheeran, Steve Jobs, Buffett, Bill Campbell, Seligman) | 20 | 0:48 | **11 %** | 4 % | 2.4 s |
+| **Graphic cards** (pyramid, brain, circle map, CARE, cheat-code cards, icon cards, quiz clipboard, AI list) | 38 | 2:54 | **40 %** | 16 % | 4.6 s |
+| **Screen recordings / documents** (Google study page, job listings, AI chat, code) | 12 | 0:26 | **6 %** | 2 % | 2.2 s |
+
+- **Moving footage is 54 % of the voiceover** (stock plus archive). **Designed visuals are 46 %** (graphics plus screens).
+- **Real data or charts are rare.** Only about 50 s of the whole video shows numbers: the 3-question quiz clipboard (about 43 s), Buffett's "$3 Billion", and one stock close-up of a receipt. There are no bar or line charts.
+- **Graphics stay on screen about 2.5× longer than footage** (4.6 s against 1.9 s). Footage is cut fast for energy; cards are held long enough to read.
+- **About 32 s of the stock has a word or quote over it**, mostly in the hook.
+- The `voiceover_type` column in `angle_map.csv` gives the type for each voiceover shot.
+
 ## 2. Which angle carries which kind of line
 
 These figures are the share of spoken words in each category that fall on each angle.
