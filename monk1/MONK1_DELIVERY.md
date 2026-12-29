@@ -41,3 +41,10 @@ Note: the video is edited with jump cuts, so most breaths and dead air are alrea
 The Suit avatar talks at about 180 to 186 wpm overall, about 15 to 20% faster than Monk 1's 156.
 Its pitch and slow-downs were not measured in this pass.
 To match Monk 1: slow the voice to about 155 wpm, add 0.8 to 2.6 s pauses only around the conclusion, and stress one pointer word per key line.
+
+## Applying it with HeyGen voice tags (lessons from the catch-up voice)
+- One tag per spot. Never put two side by side ("[pause] [slowly]" is wrong).
+- Don't tag every sentence; tag only where the delivery changes.
+- A span tag such as [slowly] lasts about 17 s (about 233 characters). One [slowly] drags the lines after it, so use it rarely, or not at all, and slow the lesson lines in the edit instead.
+- Default pauses: a comma is a short break, a period a longer one, and a [pause] about half a second.
+- Set pauses in the edit: comma about 0.25 s, sentence 0.38 s, new paragraph or reply 0.75 to 0.9 s, around a lesson 0.7 to 1.0 s, closing about 0.95 to 1.5 s.
