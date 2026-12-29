@@ -22,6 +22,11 @@ const SRC = ONLY.length ? SRC0.filter(x => ONLY.includes(x[0])) : SRC0;
       await pg.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); await pg.waitForTimeout(4000);
       const hit = await pg.evaluate(([needles, process_zoom]) => {
         document.querySelectorAll('body *').forEach(e => { const cs = getComputedStyle(e); if ((cs.position === 'fixed' || cs.position === 'sticky') && e.tagName !== 'HTML') e.remove(); });
+        const AD = /(^|[\s_-])(ad|ads|advert|advertisement|sponsor|sponsored|promo|banner|taboola|outbrain|dfp|gpt)([\s_-]|$)/i;
+        document.querySelectorAll('iframe,video,ins,aside,[data-ad],[id^=google_ads],[class*=jwplayer],[class*=video-player],[class*=sticky]').forEach(e => e.remove());
+        document.querySelectorAll('body *').forEach(e => { const c = (typeof e.className === 'string' ? e.className : '') + ' ' + (e.id || '');
+          if (AD.test(c)) e.remove(); else if (/^\s*advertisement\s*$/i.test(e.textContent || '') && e.children.length < 3) e.remove(); });
+        document.querySelectorAll('img').forEach(im => { const a = im.closest('a'); if (a && a.href && !a.href.includes(location.hostname)) a.remove(); });   // off-site image links = display ads
         document.body.style.overflow = 'auto'; document.documentElement.style.zoom = process_zoom; document.documentElement.style.overflow = 'auto';
         for (const sel of ['[id*=cookie]','[class*=cookie]','[id*=consent]','[class*=consent]','[class*=modal]','[class*=popup]']) document.querySelectorAll(sel).forEach(e => { if (e.offsetHeight < 900) e.remove(); });
         const found = [];
@@ -36,7 +41,11 @@ const SRC = ONLY.length ? SRC0.filter(x => ONLY.includes(x[0])) : SRC0;
         if (!found.length) return null;
         found[0].scrollIntoView({ block: 'center' }); return found.length; }, [needles, 1.7]);
       if (!hit) { console.log(name, 'NOT FOUND'); await pg.screenshot({ path: OUT + name + '_miss.png' }); continue; }
-      await pg.waitForTimeout(800); await pg.screenshot({ path: OUT + name + '.png' }); console.log(name, 'ok', hit);
+      await pg.waitForTimeout(2500);
+      await pg.evaluate(() => { document.querySelectorAll('body *').forEach(e => { const cs = getComputedStyle(e);
+        if ((cs.position === 'fixed' || cs.position === 'sticky' || /video|player|float/i.test((typeof e.className === 'string' ? e.className : '') + e.id)) && !e.querySelector('mark')) e.remove(); });
+        document.querySelectorAll('video,iframe').forEach(e => e.remove()); });
+      await pg.waitForTimeout(500); await pg.screenshot({ path: OUT + name + '.png' }); console.log(name, 'ok', hit);
     } catch (e) { console.log(name, 'ERR', e.message.split('\n')[0]); }
     await pg.close();
   }

@@ -60,7 +60,9 @@ def typed(s, a, b): n = len(s); return [(a + (b - a) * k / max(1, n - 1), c) for
 # ---------- HOOK
 vc(1, [T('NEW CAR · WINDOW STICKER', a0(1) + 0.1, 960, 380, 40, color=DIM), NUM(a0(1) + 0.1, 45000, color=GOLD, size=230, dur=1.0)])
 vc(3, [T('THE SECOND NUMBER', a0(3), 960, 400, 44, color=DIM), BIG('$ ? ? ?', a0(3) + 0.15, 640, 220, GOLD)])
-vc(6, [dict(type='charcard', at=wt(6, 'rich') - 0.1, x=560, y=540, w=720, h=400, color=RED, name='Rich', lines=[dict(s='The new car', at=wt(6, 'rich') + 0.3, dy=260, size=60, color=DIM)]),
+vc(6, [T('TWO FRIENDS', a0(6) + 0.05, 960, 250, 56, color=WHITE),
+       dict(type='rect', at=a0(6) + 0.1, x=200, y=340, w=720, h=400, color='rgba(255,255,255,0.05)', r=34), dict(type='rect', at=a0(6) + 0.25, x=1000, y=340, w=720, h=400, color='rgba(255,255,255,0.05)', r=34),
+       dict(type='charcard', at=wt(6, 'rich') - 0.1, x=560, y=540, w=720, h=400, color=RED, name='Rich', lines=[dict(s='The new car', at=wt(6, 'rich') + 0.3, dy=260, size=60, color=DIM)]),
        dict(type='charcard', at=wt(6, 'freedom') - 0.1, x=1360, y=540, w=720, h=400, color=GREEN, name='Freedom', lines=[dict(s='The used car', at=wt(6, 'freedom') - 0.1, dy=260, size=60, color=DIM)])])
 # ---------- STORY
 ov(wt(11, 'forty'), a1(11), [GT('$45,000', wt(11, 'forty'), 960, 900, 70)])
@@ -99,13 +101,14 @@ vc(58, [T('FULL COVERAGE · AVERAGE', wt(58, 'full'), 960, 400, 46, color=DIM), 
 vc(61, [dict(type='lifebar', at=a0(61), x=210, y=470, w=1500, h=120, fs=44, segs=[dict(v=55, label='$55,000', color=RED, at=a0(61), sub='loan + interest'),
                                                                                dict(v=21, label='$21,000', color='#8E0E12', at=wt(61, 'twenty'), sub='insurance · 10 yrs')]),
         BIG('$76,000', wt(61, 'seventy'), 830, 160, RED)])
-icons = [dict(icon='fuel', label='Gas', tint='red'), dict(icon='tire', label='Tires', tint='red'), dict(icon='wrench', label='Repairs', tint='red')]
-card([dict(type='icons', at=a0(65) + 1.8 * k, until=a0(65) + 1.8 * (k + 1) if k < 2 else None, items=icons, active=k) for k in range(3)], a0(65), wt(65, 'average') - 0.05)
+icons = [dict(icon='fuel', label='Gas', tint='red'), dict(icon='tire', label='Tires', tint='red'), dict(icon='wrench', label='Repairs', tint='red'), dict(icon='down', label='Value lost', tint='red')]
+cue = [a0(65), wt(65, 'tires') - 0.1, wt(65, 'repairs') - 0.1, wt(65, 'loses') - 0.3, wt(65, 'average') - 0.05]
+card([dict(type='icons', at=round(cue[k], 2), until=round(cue[k + 1], 2), items=icons, active=k) for k in range(4)], a0(65), cue[4])
 receipt(65, 'aaa', wt(65, 'average') - 0.05, a1(65), "AAA Your Driving Costs 2026 · $12,863 a year to own and drive a new car")
 # ---------- 4 VALUE
 listcard(68, 4, a0(68), wt(68, 'new') - 0.05)
 yrs = [wt(68, 'new') + 0.3 + 0.9 * k for k in range(6)] + [wt(69, 'twenty')]
-vc(68, [dict(type='tline', at=wt(68, 'new') - 0.05, x=330, y=280, w=1300, h=520, min=20000, max=46000, grid=[],
+vc(68, [dict(type='tline', at=wt(68, 'new') - 0.05, x=330, y=280, w=1150, h=520, min=20000, max=46000, grid=[],
              pts=[dict(t=round(yrs[0], 2), v=45000, label='$45,000')] + [dict(t=round(yrs[k], 2), v=45000 - 4400 * k, color=RED, fill=RED) for k in range(1, 5)] +
                  [dict(t=round(yrs[6], 2), v=23000, color=RED, fill=RED, label='−$22,000', lcolor=RED, lsize=80, below=True)]),
         T('− $4,400 / year', wt(68, 'forty'), 1500, 220, 54, color=RED, align='right'), SRC('AAA Your Driving Costs 2026 · depreciation $4,422 a year', wt(68, 'forty'))], 69).update(t0=round(wt(68, 'new') - 0.05, 2))
@@ -141,7 +144,7 @@ vc(138, [dict(type='clipboard', at=a0(138), x=560, y=110, w=800, h=880, title='B
               lines=[dict(s='1. Your own mechanic', at=a0(138) + 0.1), dict(s='2. Insurance price', at=wt(138, 'insurance'), color='#D3161C'),
                      dict(s='3. Total, not monthly', at=wt(138, 'not'))])])
 # ---------- REVEAL
-ov(wt(152, 'sixty'), a1(152), [GT('65', wt(152, 'sixty'), 960, 880, 110)])
+ov(a0(152), a1(152), [T('AGE', a0(152) + 0.2, 960, 760, 44, color=WHITE, shadow=True), dict(type='num', at=round(a0(152) + 0.2, 2), **{'from': 30}, to=65, x=960, y=930, size=170, fam=POP, color=GOLD, dur=round(wt(152, 'sixty') - a0(152), 2), fmt='plain')])
 gy2 = [36000 * 1.07 ** k for k in range(0, 38, 3)]; gy2 = [g / gy2[-1] * 280000 for g in gy2]
 vc(155, [dict(type='chart', at=a0(155), dur=a1(155) - a0(155) - 0.5, years=len(gy2) - 1, max=300000, x=330, y=250, w=1300, h=560, grid=[100000, 200000, 300000],
               xticks=[[0, 'Yr 6'], [len(gy2) - 1, 'Age 65']], series=[dict(ys=gy2, color=GREEN, lcolor=GOLD, label=True, lsize=72, lalign='right', ldy=-40)])])

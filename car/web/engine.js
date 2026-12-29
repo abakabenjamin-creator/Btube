@@ -758,6 +758,7 @@ function glyph(kind, x, y, s) {
   if (kind === 'fuel') { rr(-34, -40, 46, 80, 8); g.stroke(); g.fillRect(-26, -30, 30, 22); g.beginPath(); g.moveTo(12, -20); g.lineTo(30, -6); g.lineTo(30, 26); g.arc(36, 26, 6, Math.PI, 0, true); g.lineTo(42, -16); g.stroke(); }
   else if (kind === 'tire') { g.beginPath(); g.arc(0, 0, 42, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 18, 0, 7); g.stroke();
     for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g.beginPath(); g.moveTo(18 * Math.cos(a), 18 * Math.sin(a)); g.lineTo(42 * Math.cos(a), 42 * Math.sin(a)); g.stroke(); } }
+  else if (kind === 'down') { g.beginPath(); g.moveTo(-40, -30); g.lineTo(-8, 4); g.lineTo(10, -14); g.lineTo(40, 22); g.stroke(); g.beginPath(); g.moveTo(16, 24); g.lineTo(42, 24); g.lineTo(42, -2); g.stroke(); }
   else if (kind === 'wrench') { g.rotate(-Math.PI / 4); g.lineWidth = 14; g.beginPath(); g.moveTo(0, -18); g.lineTo(0, 40); g.stroke(); g.lineWidth = 7;
     g.beginPath(); g.arc(0, -34, 22, -0.2 * Math.PI, 1.2 * Math.PI); g.stroke(); }
   g.restore();

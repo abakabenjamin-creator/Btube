@@ -12,5 +12,5 @@ done
 wait
 for i in $(seq 0 $((N-1))); do echo "file '$PWD/work/comp/part_$i.mp4'"; done > work/comp/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i work/comp/list.txt -c copy work/comp/video.mp4
-ffmpeg -v error -y -i work/comp/video.mp4 -i voice/RichFreedom_Car_voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest out/RichFreedom_Car_1080p.mp4
+ffmpeg -v error -y -i work/comp/video.mp4 -i work/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest out/RichFreedom_Car_1080p.mp4
 ls -la out

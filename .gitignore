@@ -35,3 +35,4 @@ car/out/
 car/build/transcribe.log
 car/work/
 car/build/*.log
+car/assets/music/*.wav

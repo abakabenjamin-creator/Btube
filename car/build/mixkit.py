@@ -5,9 +5,13 @@ CACHE='/home/user/Btube/car/assets/stock/search_cache.json'
 cache=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 import subprocess, time
 def get(u):
-    time.sleep(7); r=subprocess.run(['curl','-sfL','-A','Mozilla/5.0',u],capture_output=True)
-    if r.returncode: raise IOError(u)
-    return r.stdout.decode('utf8','ignore')
+    for k in range(6):   # back off on rate limits (429), give up on real misses (404)
+        time.sleep(8); r=subprocess.run(['curl','-sL','-A','Mozilla/5.0','-w','\n%{http_code}',u],capture_output=True)
+        body, code = r.stdout.decode('utf8','ignore').rsplit('\n', 1)
+        if code == '200': return body
+        if code != '429': raise IOError(u)
+        time.sleep(60 * (k + 1))
+    raise IOError(u)
 def search(term):
     if term in cache: return cache[term]
     slug=term.strip().lower().replace(' ','-'); out={}

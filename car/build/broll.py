@@ -4,16 +4,16 @@ sys.path.insert(0, '/home/user/Btube/car/build')
 from scenes import S, wt, a0, a1
 PLAN = {   # shot: ([clip ids], [cut words between them])
     8:   ([3527, 33324], ['same']),                       # parked side by side -> hood up, car dead
-    11:  ([24423, 47832, 17613], ['leather', 'big']),     # dealership -> leather seats -> big screen
-    12:  ([47585], []),                                   # the clean used car
-    14:  ([44554, 23989], ['everybody']),                 # pulls in at work -> everybody photographing it
+    11:  ([24409, 47832, 23048], ['leather', 'big']),     # dealership -> leather seats -> big screen
+    12:  ([22916], []),                                   # the clean used car
+    14:  ([44554, 23476], ['everybody']),                 # pulls in at work -> everybody photographing it
     25:  ([38492, 17416], ['seven']),                     # paper across the table -> pen on the contract
     40:  ([14850, 24907, 42039, 42367], ['pack', 'sit', 'doing']),   # alarm, lunch, traffic, for the car
     85:  ([11195, 24970], ['behind']),                    # same traffic -> school bus
     87:  ([32408, 13270], ['needed']),                    # hood up -> mechanic underneath
     106: ([45706, 9607], ['moving']),                     # checking the app -> line barely moving
     111: ([35223, 44541], ['nobody']),                    # new car arrives -> second new car
-    114: ([23075, 17450], ['trying']),                    # couple and the bills -> laptop at night
+    114: ([15831, 24064], ['trying']),                    # couple and the bills -> laptop at night
     116: ([35244, 47833], ['very']),                      # shiny cars, very clean
     118: ([17051, 241], ['another']),                     # one signature -> another signature
     124: ([49817, 47832], ['you']),                       # parked far away -> spotless back seat
@@ -22,10 +22,10 @@ PLAN = {   # shot: ([clip ids], [cut words between them])
     137: ([4716, 15056], ["you'll"]),                     # own mechanic -> checks what the seller forgot
     143: ([11697, 50635, 47588], ['camera', 'pressure']),  # sewing machine / camera / pressure washer
     144: ([48714, 46755, 4533], ['good', 'more']),        # first customer, handshake, busier
-    148: ([9601, 24456], ['gives']),                      # the years go by -> keys handed over
+    148: ([38501, 24456], ['gives']),                      # the years go by -> keys handed over
     150: ([49817], []),                                   # an empty spot
     152: ([33969], []),                                   # both sixty-five
-    165: ([48162, 10451], ['your']),                      # leaving work early -> daughter calling
+    165: ([4832, 10451], ['your']),                      # leaving work early -> daughter calling
 }
 out = []
 for n, (ids, cuts) in PLAN.items():
