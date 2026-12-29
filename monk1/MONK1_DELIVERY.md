@@ -31,7 +31,7 @@ Note: the video is edited with jump cuts, so most breaths and dead air are alrea
 
 ## Sentence shape
 - 67% of sentences end with the pitch falling (about 2.6 semitones down), which sounds certain and authoritative. Only 17% rise at the end.
-- Contrast pattern: "It's not X, it's Y" / "not just X… It's Y" ("It's not about persuasion, it's about credibility").
+- Contrast pattern: "It's not X, it's Y" / "not just X… It's Y" ("The biggest misconception about selling is that it's about tactics. It's not, it's about credibility.").
 - Lists of three with a beat after each: "Take risks, but size them, limit them."; "your judgment, your empathy, your genuine character."
 - Numbered signposts said with a lift: "One, …", "Two, …", "And third, …".
 - Short punch lines after long set-ups: "For 10 months, nothing." / "Something deeper starts happening."
