@@ -22,3 +22,5 @@ catchup/*_tts.json
 catchup/build/*.wav
 catchup/real1/*.wav
 catchup/real1/*.mp3
+catchup/real1b/*.wav
+catchup/real1b/*.mp3
