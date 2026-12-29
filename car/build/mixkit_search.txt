@@ -1,0 +1,389 @@
+## car dealership (2)
+23476 | family buying a new car in the dealership
+23989 | taking a picture of the new car in the dealership
+## car showroom (0)
+## new car (23)
+23476 | family buying a new car in the dealership
+24423 | salesman showing new car to client
+33707 | senior woman showing keys to her new car
+23989 | taking a picture of the new car in the dealership
+23369 | a young family buying a new car
+23993 | delivering key of the new car to family
+24456 | giving the key to a new car owner
+4086 | brooklyn bridge with car traffic
+4331 | traffic on a rainy night
+4000 | busy street in the city
+4442 | times square during a sunny day
+4272 | traffic light directing traffic
+4338 | street junction at night
+4443 | center of the street in times square
+4194 | exposure video of a street with traffic and people
+22953 | car lights over the george washington bridge
+16488 | driving down a street in nyc
+16485 | yellow taxis in nyc
+27073 | two way vehicular bridge one with traffic
+27078 | highway near apartment buildings in new york
+31718 | fluent and heavy traffic on bridge in new york
+30418 | slow traffic on the bridge at the industrial zone
+16443 | by the highway in new york
+## car interior (5)
+47832 | man carefully cleaning a leather interior of a car
+49064 | car cleaning professional vacuums the interior of a car
+49063 | car cleaning professional vacuums the interior of a car trunk
+13269 | young woman cleaning the interior of a luxury car
+3474 | snowy mountains seen from a cable car station
+## used car (1)
+129 | bicycle being used on the sidewalk
+## parking lot (24)
+49817 | sunny parking lot in an aerial view from above
+3527 | bmw in a parking lot
+44554 | stylish woman getting out of a camaro in a parking
+40735 | building parking lot in the city at night
+45387 | couple kissing in a parking lot
+34553 | man doing tricks with roller skates in a parking lot
+781 | woman jogging through parking lot
+43508 | street soccer match in a parking lot at night
+43500 | street soccer game in a parking lot
+45383 | playful romantic couple walking through a parking lot
+34552 | urban boy with roller skates sliding and spinning in a
+34548 | girl gently skating in a parking lot
+43512 | parking lot street soccer match
+45382 | loving couple playing through a parking lot
+34551 | rolling on roller skates on the ground of a parking
+8685 | dancing break dance in an empty parking lot with a
+45380 | romantic couple getting off a van in a parking lot
+43506 | guys playing football in a parking lot
+35890 | cars and people passing in a parking lot
+45384 | romantic date in a van in a parking lot
+784 | woman jogs in parking lot
+34549 | young woman skating down a parking lot up to a
+34554 | girl skating slowly in a parking lot
+34550 | young man skating in a parking lot
+## office parking (1)
+2065 | office and apartment buildings
+## car engine smoke (1)
+33324 | man opening the hood of his broken down car
+## car broken down (0)
+## signing contract (0)
+## contract (0)
+## alarm clock (24)
+42897 | woman turning off her alarm clock
+14850 | hand turning the alarm clock off
+28899 | woman turning off her alarm clock in the morning
+28902 | alarm clock ringing on a wooden table
+50753 | a young man turns off the alarm clock by the
+39834 | metal bells alarm clock
+4758 | silencing the alarm clock in the morning
+42122 | couple opening a package with an alarm clock
+31410 | man setting his alarm clock before going to sleep
+39828 | alarm clock on a table while time flies by
+28883 | alarm clock activated close up on a black background
+50752 | a young man wakes up and turns the alarm clock
+4749 | woman waking up while turning off her alarm clock
+39826 | alarm clock outside time lapse
+2570 | alarm clock in the snow
+38510 | hammer of an alarm clock hitting the bells
+28361 | close up of an alarm clock
+38511 | alarm clock as its hammer rings the bells
+17414 | red alarm clock close up
+17379 | alarm clock close up
+31414 | man lying down moving a lot because of not being
+42125 | excited couple opening a package
+3649 | detailed wrist watch while working
+31402 | young woman wakes up quickly and restlessly in her bed
+## packing lunch (0)
+## traffic jam (0)
+## morning traffic (0)
+## school bus (8)
+21558 | waiting to get home on the bus
+24973 | elementary kids boarding the bus
+24970 | american children boarding a school bus
+35960 | children getting off a yellow school bus
+44288 | aerial shot of a long highway that crosses the nature
+24969 | children walking off of the bus
+14951 | driver saying goodbye to school kids
+24972 | getting ready for a school trip
+## mechanic (24)
+4716 | mechanic repairing a car engine
+41937 | mechanic pouring oil into an engine
+41935 | man maintaining a motorcycle
+13260 | mechanic working in the bottom of a car
+41928 | mechanic repairing a motorcycle engine
+23751 | manager talking to plane mechanic
+13270 | mechanic in overalls working under the hood of a car
+41933 | professional mechanic fixing a motorcycle
+41936 | mechanic changing the oil of a motorcycle
+41927 | many motorcycles parked in a row in a garage
+41943 | speedometer of a motorcycle
+15056 | checking the oil level in an engine
+41947 | row of motorcycles in a garage
+41929 | close up shot of a motorcycle engine in a workshop
+41930 | man repairing his motorcycle in a garage
+41944 | headlight of a motorcycle that is turned on by a
+41931 | mechanic looking at a motorcycle in a workshop
+41934 | mechanic maintaining a motorcycle engine
+41939 | motorcyclist arriving at a mechanical workshop
+41925 | close up view of parked motorcycles in a workshop
+41926 | mechanisms of a motorcycle in a workshop
+41941 | arriving at a workshop full of motorcycles
+41946 | close up view of a motocross motorcycle
+41932 | handlebars of a motorcycle in a mechanical workshop
+## car repair (1)
+13180 | mechanic holding a repair tool with a broken car in
+## snow car (0)
+## receipt (0)
+## stock market app (0)
+## checking phone (0)
+## driveway (0)
+## couple bills (0)
+## kitchen table night (0)
+## car keys (0)
+## odometer (0)
+## car lift (0)
+## phone call (0)
+## sewing machine (24)
+45527 | slow motion of a sewing machine stiching an item of
+34239 | man sewing a garment on a sewing machine
+32429 | close up of the needle of a sewing machine at
+35365 | person changing the thread of a sewing machine
+11697 | stitching using a sewing machine
+11700 | threading a sewing machine needle
+35387 | sewing machine for industrial use
+32532 | sewing machine in slow motion
+12527 | industrial sewing machine
+12520 | working with a sewing machine
+48150 | man using a sewing machine to mend an item of
+15081 | woman using a sewing machine at home
+32432 | close up of a sewing machine needle emotion
+32375 | sewing machine needle in slow motion
+12020 | machine sewing fabric
+14950 | stitching a wallet using a sewing machine
+32428 | sewing machine needle working in slow motion
+5627 | using a sewing machine
+13147 | young woman working on a sewing machine
+11701 | sewing machine in use
+11703 | sewing machine in america
+11702 | preparing a sewing machine
+11696 | sewing using a machine seen in detail
+35882 | hands of a man sewing on a machine
+## camera (0)
+## pressure washer (0)
+## small business (23)
+42652 | entrepreneur woman typing on her laptop
+4607 | bored young office workers in an office
+48713 | group of colleagues brainstorming in a meeting
+48714 | retail worker smiling at the camera at a clothes shop
+4533 | woman doing accounts on a calculator
+25425 | placing down a toy house
+48715 | two architects brainstorming ideas together
+48028 | architectural plans on the table
+4451 | quiet tokyo street at night
+4468 | a port on a sunny day with motorboats on the
+4390 | interior of the train station
+3432 | narrow avenue at night
+206 | woman typing on her laptop in a coffee shop
+248 | phone on round end table
+44641 | drone flying over nature
+49922 | table in a room while a woman works with paper
+4497 | cranes build a stage in a city in japan
+49916 | morning coffee of a young woman
+49927 | woman working in front at home on a computer
+44642 | drone flying with the sky in the background
+44734 | small drone flying low on the shore of a lake
+44735 | small drone flying with the sky in the background
+100077 | colorful desk with phone books and mini figurines
+## customer (0)
+## handshake (24)
+46755 | close up of a handshake between two colleagues
+24047 | shaking hands and signing contract
+30012 | pair of hands shaking hands on white background
+28309 | hands of two people shaking hands on a green background
+23115 | man signing off a contract and handshake
+8909 | businessman and client handshake over project plan
+30005 | woman giving her hand to a couple of men in
+100114 | close up shot of a handshake between to chess players
+30016 | man in a suit giving a firm handshake
+30015 | two people shaking hands with the sky in the background
+24635 | two different handshakes
+15716 | men in black shirts shake hands at business meetng
+15795 | silhouette of business handshake in skyscraper
+20867 | two people shaking hands after an agreement
+30010 | two office men approving data with a handshake
+30013 | close up handshake between formal dressed men
+34431 | persons agree with a deal
+30004 | hands in a handshake with a person in a suit
+12877 | slow motion offer of house key and handshake
+30007 | woman in a suit approves the work of her office
+30008 | handshake with the sky in the background
+30009 | pair of happy office workers shake hands strongly
+30017 | people hands giving a handshake on a white background
+6518 | couple get the keys to their new house
+## seasons time lapse (17)
+9601 | transitioning seasons time lapse
+46203 | stardust and clouds over mountains at night
+46189 | beautiful sunset over the mountains
+46194 | skyline of san francisco on a foggy night
+46188 | time lapse of clouds over a canyon
+46198 | beautiful sunset on a calm lake
+46196 | winter clouds over mountains with snow
+46187 | snow mountains with clouds in winter
+46192 | time lapse of a storm over chicago city
+46195 | time lapse of a sunset in yosemite park
+46197 | relaxing landscape with mountains and clouds
+46200 | time lapse of tourists in an island beach
+46201 | clouds and pines on a sunny day
+46193 | mojave desert with a fast passing clouds
+46190 | sunset through a cloudy sky
+46202 | time lapse in joshua tree at night
+46199 | time lapse of a hot day in the mojave desert
+## teenager car (0)
+## empty parking (24)
+8685 | dancing break dance in an empty parking lot with a
+43501 | soccer freestyler juggling the ball very skillfully
+49817 | sunny parking lot in an aerial view from above
+43522 | goal play in a street soccer game
+781 | woman jogging through parking lot
+8691 | break dance dancer with muzzle in dim light
+43500 | street soccer game in a parking lot
+43519 | talented freestyle soccer player juggling the ball
+43503 | skillful play in a street soccer game
+45383 | playful romantic couple walking through a parking lot
+43518 | soccer player juggling the ball very skillfully
+40353 | friends dancing happily hip hop
+45382 | loving couple playing through a parking lot
+43513 | man juggling the ball very skilfully
+43506 | guys playing football in a parking lot
+43504 | player making skillful play in a street soccer game
+784 | woman jogs in parking lot
+43505 | soccer player doing complicated juggling with the ball
+43507 | talented freestyle soccer player doing tricks with the ball
+43520 | skillful ball juggling from a skilled freestyler
+43510 | football game in a parking lot
+34555 | young woman skating slowly in a parking lot
+43516 | man juggling the ball in a parking lot
+43517 | two soccer players skilfully juggling the ball
+## old men (24)
+4764 | cute old couple in a park
+100801 | a vertical video of a mature couple sharing a lovely
+4738 | old couple sitting on a bench in a park
+49020 | elderly man looks out of his window with a hopeful
+21449 | old man remembering with his photo album
+35364 | old aged man relaxing in front of the sea
+33358 | gray haired old man counting a few coins
+21669 | old man opening the window curtains
+33968 | silhouette of an old man relaxing at sunset
+33210 | old man smiling portrait
+13044 | young man walking with grandfather in a wheelchair
+33361 | profile face of an sad old man in the dark
+9248 | confused elderly man using a tablet
+46776 | man sitting on his own on a park bench in
+33427 | old poor man praying
+13322 | old man answers mobile phone call while on tablet at
+32139 | senior man using laptop at home
+33539 | old and depressed man portrait
+13079 | an old mans face with wrinkles
+33418 | tired old man wakes up in his bed
+32129 | senior man reading information on the computer
+33401 | old and depressed man overthinking
+48063 | older man sitting on a bench in the park using
+5784 | older couple enjoy romantic dinner date
+## elderly friends (24)
+33969 | old friends watching the sunset
+42689 | back view of friends playing old video games
+43182 | friends talking in a convertible car
+46873 | group of friends having a party
+43247 | friends talking in the cafe
+46874 | funny group of friends dancing at a party
+46872 | three friends dancing at a party
+42313 | two girls take a selfie having fun and dancing in
+23381 | group of friends having a discussion in the table
+48119 | friends chatting while sitting at a party
+43179 | friends in a convertible car
+42282 | pair of female friends having fun in a retro restaurant
+42681 | boy and girl having fun playing video games
+34455 | two friends dressed up for halloween taking a selfie
+42293 | a pair of young urban trendy girls wearing stylish sunglasses
+43592 | two retro styled women taking selfies
+4519 | students walking in a university
+4566 | students studying on a bench
+34447 | girl dressed as a hippie at a costume party
+46893 | party between friends dancing and having fun
+46884 | friends dancing and having fun at a party
+46895 | fun party between friends dancing
+46875 | couple of friends dancing at a party
+44300 | couple of friends exploring a haunted mansion
+## leaving office (3)
+48162 | business people leaving a productive meeting
+39848 | man in an office taking a white sheet of paper
+101533 | woman preparing to take notes
+## father phone (2)
+40429 | mother and daughter having a video call
+10462 | dad and daughter lying excitedly watching a video on a
+## french fries (24)
+3535 | texture of french fries with ketchup macro close up
+9278 | cooking french fries in oil
+3533 | burger being prepared with french fries
+3537 | chicken burger with french fries
+3549 | french fries texture
+3539 | french fries with ketchup
+3551 | shrimp burger on a plate
+14010 | double burger with fries
+47159 | french fries falling in slow motion next to a burger
+3532 | shrimp burger with french fries
+3540 | burger and a sliced pear on a plate
+24163 | men eating french fries
+36582 | placing french fries on a plate with a hamburger
+24105 | a hamburger and french fries close up
+23543 | hamburger and fries on a tray
+22826 | sandwich with ham and fries
+22595 | cat eating dropped fries
+14504 | french fries next to a burger
+9379 | slicing french fries
+26619 | dropping fries next to burgers
+26616 | burgers and a cone of fries
+26615 | chef preparing fried potatoes
+24107 | hamburger and french fries on the table
+26263 | eating large potato fries
+## car wash (21)
+47585 | man washing a soapy car down with a sponge
+47833 | close up of a man polishing a newly polished car
+45755 | employee washing down a car at a car wash
+36522 | cleaning a car carpet with a vacuum cleaner
+47588 | shiny black car being sprayed with a cleaning solution
+47830 | close up of a technician applying polish to a car
+47834 | man carefully polishing the front of a shiny car
+47586 | car covered in soap being washed down in the carwash
+47587 | man using a sponge to clean a soap covered car
+49200 | automated commercial car wash
+23317 | family washing the car on a sunny day
+49197 | aerial view of a man washing his blue car
+19548 | car wash seen from inside the car
+49198 | aerial view of a car going through an automatic carwash
+49199 | aerial view of a car being washed
+12726 | soapy windscreen in car wash
+15178 | inside an automatic car wash
+2604 | small snowy town
+47832 | man carefully cleaning a leather interior of a car
+49064 | car cleaning professional vacuums the interior of a car
+33699 | senior woman disinfecting the steering wheel
+## dashboard (20)
+4521 | blonde woman driving on road
+31987 | professional audio console mixer with led lights
+23208 | dj equipment in the room with club lights
+25242 | adjusting knobs in mixer controller
+22997 | surveillance team checking the cameras
+20858 | fuel meter on a car dashboard
+15052 | turning down the air conditioning
+14479 | voltage meter close up
+24815 | dashboard while revving an engine
+17613 | car speed dashboard
+31368 | vintage volume level indicators
+22020 | woman switching on lighting
+24423 | salesman showing new car to client
+32294 | mans hand working on a sound mixing console
+12054 | car dashboard
+15189 | closeup of signal meters
+31984 | professional audio console mixer
+25363 | stop button flashing
+27764 | gps stuck on a car dashboard
+15051 | woman using a car dashboard

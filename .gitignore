@@ -27,3 +27,9 @@ catchup/real1b/*.mp3
 __pycache__/
 car/voice/*.wav
 car/voice/*.mp3
+car/preview/
+car/node_modules
+car/clips/
+car/renders/
+car/out/
+car/build/transcribe.log
