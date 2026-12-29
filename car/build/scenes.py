@@ -107,8 +107,8 @@ card([dict(type='icons', at=round(cue[k], 2), until=round(cue[k + 1], 2), items=
 receipt(65, 'aaa', wt(65, 'average') - 0.05, a1(65), "AAA Your Driving Costs 2026 · $12,863 a year to own and drive a new car")
 # ---------- 4 VALUE
 listcard(68, 4, a0(68), wt(68, 'new') - 0.05)
-yrs = [wt(68, 'new') + 0.3 + 0.9 * k for k in range(6)] + [wt(69, 'twenty')]
-vc(68, [dict(type='tline', at=wt(68, 'new') - 0.05, x=330, y=280, w=1150, h=520, min=20000, max=46000, grid=[],
+yrs = [wt(68, 'new') + 0.9 * k for k in range(6)] + [wt(69, 'twenty')]
+vc(68, [T('WHAT THE CAR IS WORTH', wt(68, 'new') - 0.05, 960, 150, 46, color=WHITE), dict(type='tline', at=wt(68, 'new') - 0.05, x=330, y=280, w=1150, h=520, min=20000, max=46000, grid=[],
              pts=[dict(t=round(yrs[0], 2), v=45000, label='$45,000')] + [dict(t=round(yrs[k], 2), v=45000 - 4400 * k, color=RED, fill=RED) for k in range(1, 5)] +
                  [dict(t=round(yrs[6], 2), v=23000, color=RED, fill=RED, label='−$22,000', lcolor=RED, lsize=80, below=True)]),
         T('− $4,400 / year', wt(68, 'forty'), 1500, 220, 54, color=RED, align='right'), SRC('AAA Your Driving Costs 2026 · depreciation $4,422 a year', wt(68, 'forty'))], 69).update(t0=round(wt(68, 'new') - 0.05, 2))
