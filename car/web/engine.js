@@ -762,3 +762,11 @@ function glyph(kind, x, y, s) {
     g.beginPath(); g.arc(0, -34, 22, -0.2 * Math.PI, 1.2 * Math.PI); g.stroke(); }
   g.restore();
 }
+
+// side view: soft dark edge on the left behind the words (legibility), fades with the thought
+const _drawThought = drawThought;
+drawThought = function (th, t) {
+  if (t < th.t0 || t >= th.t1) return; const a = ease(prog(t, th.t0, 0.25)) * (1 - ease(prog(t, th.t1 - 0.14, 0.14)));
+  const gr = g.createLinearGradient(0, 0, 900, 0); gr.addColorStop(0, 'rgba(10,10,10,0.55)'); gr.addColorStop(1, 'rgba(10,10,10,0)');
+  g.globalAlpha = a; g.fillStyle = gr; g.fillRect(0, 0, 900, H); g.globalAlpha = 1; _drawThought(th, t);
+};

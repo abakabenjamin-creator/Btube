@@ -149,6 +149,16 @@ vc(157, [T('THE STICKER', a0(157), 560, 400, 44, color=DIM), T('$45,000', a0(157
          T('WHAT RICH NEVER SEES', wt(157, 'two'), 1360, 400, 44, color=DIM), GT('$280,000', wt(157, 'two'), 1360, 550, 110)])
 vc(163, [T('KEEP THE GAP UNTIL 65', a0(163), 960, 380, 46, color=DIM), NUM(a0(163) + 0.3, 700000, y=640, size=230, color=GOLD, dur=1.6, fmt='plain', prefix='$', suffix='+')])
 
-json.dump(dict(duration=S[max(S)]['c1'], images=images, cards=sorted(cards, key=lambda c: c['t0']), overlays=overlays, captions=[], thoughts=[], fadeout=None),
+# ---------- SIDE view: his words rise into place beside him (Monk 1 motion); he sits right, so text sits left
+thoughts = []
+for n, o in S.items():
+    if o['ang'] != 'S': continue
+    wl = [w for w in ws(n) if w['s'] < o['c1'] - 0.1]
+    if not wl: continue
+    words = [dict(w=w['w'].strip(), t=round(w['s'], 2), key=bool(re.match(r'[$]?\d', w['w'].strip()))) for w in wl]
+    if len(words) > 9:   # long lines: show the last phrase only, so it stays in the clear space
+        words = words[-9:]
+    thoughts.append(dict(t0=round(o['c0'], 2), t1=round(o['c1'], 2), x0=80, y0=540, maxw=640, words=words))
+json.dump(dict(duration=S[max(S)]['c1'], images=images, cards=sorted(cards, key=lambda c: c['t0']), overlays=overlays, captions=[], thoughts=thoughts, fadeout=None),
           open(f'{ROOT}/build/scenes.json', 'w'))
 print(len(cards), 'cards', len(overlays), 'overlays')
