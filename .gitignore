@@ -19,3 +19,4 @@ bin-release/
 catchup/*.wav
 catchup/*.mp3
 catchup/*_tts.json
+catchup/build/*.wav
