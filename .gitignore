@@ -24,3 +24,4 @@ catchup/real1/*.wav
 catchup/real1/*.mp3
 catchup/real1b/*.wav
 catchup/real1b/*.mp3
+__pycache__/
