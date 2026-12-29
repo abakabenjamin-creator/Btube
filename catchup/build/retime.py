@@ -3,7 +3,13 @@
 import json,re,subprocess,numpy as np,soundfile as sf,os
 B='/home/user/Btube/catchup/'; T='/tmp/claude-0/s/922843399057/scratchpad/rt/'; os.makedirs(T,exist_ok=True)
 M=json.load(open(B+'build/map.json')); toks=M['toks']; sents=M['sents']
-y,sr=sf.read(B+'Catchup_RawVoice_fast.wav'); y=y if y.ndim==1 else y.mean(1)
+# source: HeyGen's original parts, gently dereverbed (build/dereverb.py). The map is on the 6%-faster timeline,
+# so source time = map time x 1.06, and every sentence is stretched once by 1.06 x its own fix (no double processing).
+G=1.06
+y,sr=sf.read(B+'build/orig_dry.wav'); y=y if y.ndim==1 else y.mean(1)
+for t in toks:
+    for kk in ('s','e','gs','ge'):
+        if kk in t: t[kk]*=G
 med=float(np.median([s['sps'] for s in sents if s['words']>=3]))
 LESSON=["That's the thing I've been learning.","Most of the stuff that feels","Seriously, that takes courage.","Eventually, I learned","and I think the missing ingredient","But then I remind myself","We only see the highlights.","Everyone is fighting something","Small progress.","One percent better.","It's not exciting, but it adds up.",
         "He used to say, \"Slowly","Now I think he was the smartest","And he said, \"I'm listening","I didn't understand it then.","I think I understand it","The hardest part wasn't","And I pressed it.","Waiting for the perfect time is a trap.","There's never a perfect time.","There's just now","Start small.","Start ugly.","Just start.","You can fix it as you go."]
@@ -19,9 +25,8 @@ def sil(d):
 def fade(x,ms=8):
     k=min(len(x)//2,int(sr*ms/1000)); w=np.linspace(0,1,k); x=x.copy(); x[:k]*=w; x[-k:]*=w[::-1]; return x
 def stretch(x,f,name):
-    if abs(f-1)<0.02: return x
     sf.write(T+name+'_i.wav',x,sr)
-    subprocess.run(['ffmpeg','-v','error','-y','-i',T+name+'_i.wav','-af',f'rubberband=tempo={f:.4f}:pitchq=quality:transients=smooth:detector=soft','-ar',str(sr),T+name+'_o.wav'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',T+name+'_i.wav','-af',f'rubberband=tempo={f:.4f}:pitchq=quality:transients=mixed:detector=soft:window=short:phase=independent:formant=preserved','-ar',str(sr),T+name+'_o.wav'],check=True)
     return sf.read(T+name+'_o.wav')[0]
 def gap_after(ti, s, k):
     t=toks[ti]['t']; close=k>=CLOSE_FROM
@@ -46,12 +51,16 @@ out=[sil(0.35)]; log=[]
 for k,s in enumerate(sents):
     # sentence audio with inner gaps reset
     pieces=[]; ids=s['tok']
+    f0=1.0
+    if s['words']>=4 and s['sps']<0.72*med: f0=min(med*(0.72 if k>=CLOSE_FROM else 0.80 if has(s,LESSON) else 0.85)/s['sps'],1.75)
+    elif 2<=s['words']<=3 and (s['sps']<0.5*med or s['txt'].startswith('The real one.')): f0=min((0.85 if s['txt'].startswith('The real one.') else 0.66)*med/s['sps'],1.5)
+    if has(s,CHUCKLE): f0=min(f0,1.2)
     a=toks[ids[0]]['gs']
     for j,ti in enumerate(ids[:-1]):
         g0,g1=toks[ti]['ge'],toks[ids[j+1]]['gs']
         if g1-g0>0.12:
             pieces.append(fade(y[max(0,int((a-0.02)*sr)):int((g0+0.03)*sr)])); want=gap_after(ti,s,k)
-            pieces.append(sil(min(g1-g0,0.15) if want is None else want)); a=g1
+            pieces.append(sil((min(g1-g0,0.15*G) if want is None else want*G*f0))); a=g1
     pieces.append(fade(y[max(0,int((a-0.02)*sr)):int((toks[ids[-1]]['ge']+0.04)*sr)]))
     x=np.concatenate(pieces)
     # pace fix
@@ -62,9 +71,10 @@ for k,s in enumerate(sents):
     elif 2<=s['words']<=3 and (s['sps']<0.5*med or s['txt'].startswith('The real one.')):
         f=min((0.85 if s['txt'].startswith('The real one.') else 0.66)*med/s['sps'],1.5)
     if has(s,CHUCKLE): f=min(f,1.2)
-    x=stretch(x,f,f's{k}')
+    x=stretch(x,G*f,f's{k}')
+    t0=sum(len(o) for o in out)/sr
     out.append(x); g=gap_after(ids[-1],s,k); out.append(sil(g))
-    log.append((round(s['a'],1),s['sps'],round(f,2),g,s['txt'][:60]))
+    log.append((round(s['a'],1),s['sps'],round(f,2),g,s['txt'][:60],round(t0,3),round(t0+len(x)/sr,3)))
 out.append(sil(0.8))
 z=np.concatenate(out)
 sf.write(B+'build/retimed_raw.wav',z,sr)

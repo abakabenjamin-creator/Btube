@@ -4,1238 +4,1592 @@
 1.33,
 1.0,
 0.38,
-"Hey!"
+"Hey!",
+0.35,
+1.138
 ],
 [
 0.8,
 3.81,
 1.0,
 0.38,
-"Come in, come in."
+"Come in, come in.",
+1.518,
+2.624
 ],
 [
 2.0,
 4.84,
 1.0,
 0.38,
-"Sit anywhere you like."
+"Sit anywhere you like.",
+3.004,
+4.401
 ],
 [
 3.8,
 5.0,
 1.0,
 0.38,
-"Honestly, it's so good to see you."
+"Honestly, it's so good to see you.",
+4.781,
+6.965
 ],
 [
 6.2,
 5.32,
 1.0,
 0.38,
-"How long has it been?"
+"How long has it been?",
+7.345,
+8.341
 ],
 [
 7.2,
 3.13,
 1.0,
 0.38,
-"Six months?"
+"Six months?",
+8.721,
+9.418
 ],
 [
 8.3,
 4.8,
 1.0,
 0.38,
-"No, wait, it's closer to a year now, isn't it?"
+"No, wait, it's closer to a year now, isn't it?",
+9.798,
+12.492
 ],
 [
 11.3,
 4.35,
 1.0,
 0.75,
-"Time just disappears."
+"Time just disappears.",
+12.872,
+14.078
 ],
 [
 12.8,
 4.0,
 1.0,
 0.38,
-"So, how have you been?"
+"So, how have you been?",
+14.828,
+16.135
 ],
 [
 14.1,
 4.46,
 1.0,
 0.38,
-"Really, I mean it."
+"Really, I mean it.",
+16.515,
+17.801
 ],
 [
 15.8,
 1.93,
 1.75,
 0.38,
-"Not the \"I'm fine\" answer."
+"Not the \"I'm fine\" answer.",
+18.181,
+20.042
 ],
 [
 19.6,
 2.83,
 1.33,
 0.75,
-"The real one."
+"The real one.",
+20.422,
+21.26
 ],
 [
 20.9,
 2.99,
 1.2,
 0.38,
-"Okay, I'll go first, since you're giving me that look."
+"Okay, I'll go first, since you're giving me that look.",
+22.01,
+25.965
 ],
 [
 25.7,
 4.03,
 1.0,
 0.38,
-"This year has been a lot."
+"This year has been a lot.",
+26.345,
+27.892
 ],
 [
 27.5,
 3.85,
 1.0,
 0.38,
-"Good, mostly, but a lot."
+"Good, mostly, but a lot.",
+28.272,
+30.089
 ],
 [
 29.3,
 3.47,
 1.0,
 0.38,
-"You know how you plan one thing, and then life says, \"Nice p"
+"You know how you plan one thing, and then life says, \"Nice p",
+30.469,
+35.06
 ],
 [
 34.2,
 6.52,
 1.0,
 0.38,
-"Here's something completely different\"?"
+"Here's something completely different\"?",
+35.44,
+37.336
 ],
 [
 36.7,
 4.35,
 1.0,
 0.75,
-"That was basically my whole year."
+"That was basically my whole year.",
+37.716,
+39.933
 ],
 [
 39.2,
 5.34,
 1.0,
 0.38,
-"Let me tell you about March."
+"Let me tell you about March.",
+40.683,
+42.109
 ],
 [
 41.1,
 5.25,
 1.0,
 0.6,
-"I woke up one Tuesday morning, around six thirty, and I thou"
+"I woke up one Tuesday morning, around six thirty, and I thou",
+42.489,
+48.228
 ],
 [
 47.0,
 2.83,
 1.0,
 0.38,
-"Big mistake."
+"Big mistake.",
+48.828,
+49.944
 ],
 [
 48.3,
 4.92,
 1.0,
 0.38,
-"First, the power went off."
+"First, the power went off.",
+50.324,
+51.888
 ],
 [
 49.8,
 3.48,
 1.0,
 0.38,
-"Then my phone was on two percent."
+"Then my phone was on two percent.",
+52.268,
+54.915
 ],
 [
 52.9,
 5.39,
 1.0,
 0.38,
-"Then I realized I had a meeting at eight, across town, and t"
+"Then I realized I had a meeting at eight, across town, and t",
+55.295,
+60.903
 ],
 [
 58.4,
 3.73,
 1.0,
 0.38,
-"I'm talking bumper to bumper, nobody moving, horns going lik"
+"I'm talking bumper to bumper, nobody moving, horns going lik",
+61.283,
+67.094
 ],
 [
 64.5,
 4.86,
 1.0,
 0.6,
-"I sat in that car for an hour and forty minutes."
+"I sat in that car for an hour and forty minutes.",
+67.474,
+70.717
 ],
 [
 68.2,
 4.42,
 1.0,
 0.38,
-"An hour and forty minutes!"
+"An hour and forty minutes!",
+71.317,
+73.274
 ],
 [
 70.5,
 5.06,
 1.0,
 0.75,
-"I could have walked there faster, I promise you."
+"I could have walked there faster, I promise you.",
+73.654,
+76.528
 ],
 [
 73.5,
 6.25,
 1.0,
 0.38,
-"And when I finally arrived?"
+"And when I finally arrived?",
+77.278,
+78.814
 ],
 [
 75.4,
 5.78,
 1.0,
 0.6,
-"The meeting had been moved to Thursday."
+"The meeting had been moved to Thursday.",
+79.194,
+81.228
 ],
 [
 77.5,
 4.35,
 1.0,
 0.38,
-"Nobody told me."
+"Nobody told me.",
+81.828,
+83.035
 ],
 [
 79.1,
 5.31,
 1.0,
 0.38,
-"I just stood there in the reception, sweating, holding my la"
+"I just stood there in the reception, sweating, holding my la",
+83.415,
+91.89
 ],
 [
 87.6,
 2.31,
 1.63,
 0.38,
-"I said, \"Yes, please."
+"I said, \"Yes, please.",
+92.27,
+93.468
 ],
 [
 89.7,
 2.78,
 1.0,
 0.75,
-"Maybe two.\""
+"Maybe two.\"",
+93.848,
+94.624
 ],
 [
 90.7,
 5.88,
 1.0,
 0.38,
-"But you know what?"
+"But you know what?",
+95.374,
+96.111
 ],
 [
 91.8,
 6.11,
 1.0,
 0.7,
-"I laughed about it later."
+"I laughed about it later.",
+96.491,
+97.897
 ],
 [
 93.5,
 2.54,
 1.4,
 0.75,
-"That's the thing I've been learning."
+"That's the thing I've been learning.",
+98.597,
+100.817
 ],
 [
 97.1,
 4.25,
 1.0,
 1.0,
-"Most of the stuff that feels like a disaster in the moment t"
+"Most of the stuff that feels like a disaster in the moment t",
+101.567,
+108.273
 ],
 [
 104.3,
 6.7,
 1.0,
 0.38,
-"Anyway, enough about my traffic problems."
+"Anyway, enough about my traffic problems.",
+109.273,
+111.447
 ],
 [
 106.7,
 8.0,
 1.0,
 0.38,
-"What about you?"
+"What about you?",
+111.827,
+112.434
 ],
 [
 107.5,
 5.65,
 1.0,
 0.38,
-"Are you still at the same place?"
+"Are you still at the same place?",
+112.814,
+114.16
 ],
 [
 109.1,
 5.56,
 1.0,
 0.9,
-"Still working with that manager who sends emails at midnight"
+"Still working with that manager who sends emails at midnight",
+114.54,
+117.297
 ],
 [
 112.1,
 2.25,
 1.0,
 0.38,
-"No way."
+"No way.",
+118.197,
+119.144
 ],
 [
 113.0,
 2.3,
 1.0,
 0.38,
-"You left?"
+"You left?",
+119.524,
+120.45
 ],
 [
 114.2,
 1.85,
 1.0,
 0.38,
-"When?"
+"When?",
+120.83,
+121.427
 ],
 [
 115.0,
 1.56,
 1.0,
 0.38,
-"Wow."
+"Wow.",
+121.807,
+122.503
 ],
 [
 115.8,
 3.41,
 1.0,
 0.7,
-"Good for you."
+"Good for you.",
+122.883,
+123.82
 ],
 [
 117.4,
 3.11,
 1.14,
 0.75,
-"Seriously, that takes courage."
+"Seriously, that takes courage.",
+124.52,
+127.241
 ],
 [
 121.0,
 4.42,
 1.0,
 0.38,
-"A lot of people complain for years and never actually move."
+"A lot of people complain for years and never actually move.",
+127.991,
+131.618
 ],
 [
 124.9,
 4.35,
 1.0,
 0.9,
-"So what are you doing now?"
+"So what are you doing now?",
+131.998,
+133.484
 ],
 [
 126.7,
 3.82,
 1.0,
 0.38,
-"That sounds exciting."
+"That sounds exciting.",
+134.384,
+135.751
 ],
 [
 128.4,
 4.48,
 1.0,
 0.38,
-"Is it hard?"
+"Is it hard?",
+136.131,
+136.908
 ],
 [
 129.5,
 4.65,
 1.0,
 0.38,
-"I imagine the first few weeks are rough."
+"I imagine the first few weeks are rough.",
+137.288,
+139.614
 ],
 [
 132.3,
 3.69,
 1.0,
 0.38,
-"New people, new systems, new everything."
+"New people, new systems, new everything.",
+139.994,
+143.021
 ],
 [
 135.7,
 5.7,
 1.0,
 0.75,
-"You don't even know where the good coffee is yet."
+"You don't even know where the good coffee is yet.",
+143.401,
+145.468
 ],
 [
 138.3,
 5.95,
 1.0,
 0.38,
-"I remember when I started something new a few years back."
+"I remember when I started something new a few years back.",
+146.218,
+149.144
 ],
 [
 141.5,
 4.9,
 1.0,
 0.38,
-"The first week, I said yes to everything, because I didn't w"
+"The first week, I said yes to everything, because I didn't w",
+149.524,
+154.035
 ],
 [
 145.9,
 4.25,
 1.0,
 0.38,
-"Someone would ask, \"Have you seen the quarterly report?\""
+"Someone would ask, \"Have you seen the quarterly report?\"",
+154.415,
+157.859
 ],
 [
 149.9,
 3.57,
 1.0,
 0.6,
-"and I'd say, \"Oh, yes, of course.\""
+"and I'd say, \"Oh, yes, of course.\"",
+158.239,
+161.01
 ],
 [
 152.8,
 5.68,
 1.0,
 0.38,
-"I had not seen the quarterly report."
+"I had not seen the quarterly report.",
+161.61,
+163.476
 ],
 [
 154.9,
 5.28,
 1.0,
 0.7,
-"I didn't even know there was a quarterly report."
+"I didn't even know there was a quarterly report.",
+163.856,
+166.503
 ],
 [
 158.2,
 3.54,
 1.0,
 0.75,
-"Eventually, I learned that it's fine to say, \"I don't know y"
+"Eventually, I learned that it's fine to say, \"I don't know y",
+167.203,
+172.474
 ],
 [
 163.8,
 4.71,
 1.0,
 0.38,
-"Can you show me?\""
+"Can you show me?\"",
+173.224,
+174.13
 ],
 [
 165.1,
 4.06,
 1.0,
 0.75,
-"People actually respect that more."
+"People actually respect that more.",
+174.51,
+176.697
 ],
 [
 167.6,
 4.8,
 1.0,
 0.38,
-"Oh, before I forget, how's your family?"
+"Oh, before I forget, how's your family?",
+177.447,
+180.161
 ],
 [
 170.7,
 4.83,
 1.0,
 0.38,
-"Your mum, is she doing better?"
+"Your mum, is she doing better?",
+180.541,
+182.395
 ],
 [
 172.9,
 4.68,
 1.0,
 0.75,
-"I heard she wasn't well for a while."
+"I heard she wasn't well for a while.",
+182.775,
+184.591
 ],
 [
 174.7,
 3.2,
 1.0,
 0.38,
-"I'm really glad to hear that."
+"I'm really glad to hear that.",
+185.341,
+187.628
 ],
 [
 177.5,
 3.42,
 1.0,
 0.38,
-"Please greet her for me."
+"Please greet her for me.",
+188.008,
+189.524
 ],
 [
 179.4,
 4.56,
 1.0,
 0.38,
-"Tell her I still remember that soup she made the last time I"
+"Tell her I still remember that soup she made the last time I",
+189.904,
+194.051
 ],
 [
 183.9,
 4.71,
 1.0,
 0.7,
-"I've tried to make it myself three times, and three times it"
+"I've tried to make it myself three times, and three times it",
+194.431,
+198.898
 ],
 [
 188.8,
 4.67,
 1.0,
 1.0,
-"Something is missing, and I think the missing ingredient is "
+"Something is missing, and I think the missing ingredient is ",
+199.598,
+203.554
 ],
 [
 193.0,
 5.41,
 1.0,
 0.38,
-"Speaking of food, are you hungry?"
+"Speaking of food, are you hungry?",
+204.554,
+206.428
 ],
 [
 195.0,
 7.41,
 1.0,
 0.38,
-"I can make something."
+"I can make something.",
+206.808,
+207.755
 ],
 [
 196.4,
 4.26,
 1.0,
 0.38,
-"I've got rice, I've got some chicken, there's plantain in th"
+"I've got rice, I've got some chicken, there's plantain in th",
+208.135,
+212.956
 ],
 [
 201.6,
 6.29,
 1.0,
 0.38,
-"Or we can just order something."
+"Or we can just order something.",
+213.336,
+215.022
 ],
 [
 203.2,
 3.4,
 1.0,
 0.38,
-"What do you feel like?"
+"What do you feel like?",
+215.402,
+216.989
 ],
 [
 205.1,
 4.39,
 1.0,
 0.38,
-"Something spicy?"
+"Something spicy?",
+217.369,
+218.565
 ],
 [
 206.6,
 4.26,
 1.0,
 0.9,
-"Something light?"
+"Something light?",
+218.945,
+219.942
 ],
 [
 207.6,
 2.69,
 1.0,
 0.38,
-"Okay, let's order."
+"Okay, let's order.",
+220.842,
+223.046
 ],
 [
 210.1,
 6.12,
 1.0,
 0.38,
-"I'm not cooking today."
+"I'm not cooking today.",
+223.426,
+224.502
 ],
 [
 211.5,
 5.31,
 1.0,
 0.75,
-"I'm being honest with you."
+"I'm being honest with you.",
+224.882,
+226.069
 ],
 [
 213.0,
 4.56,
 1.0,
 0.38,
-"So, while we wait, can I ask you something?"
+"So, while we wait, can I ask you something?",
+226.819,
+229.673
 ],
 [
 216.2,
 5.21,
 1.0,
 0.38,
-"Do you ever feel like everybody else has their life figured "
+"Do you ever feel like everybody else has their life figured ",
+230.053,
+234.567
 ],
 [
 221.0,
 3.91,
 1.0,
 0.38,
-"Because sometimes I scroll on my phone, and it's all success"
+"Because sometimes I scroll on my phone, and it's all success",
+234.947,
+240.907
 ],
 [
 227.3,
 2.47,
 1.0,
 0.38,
-"New car."
+"New car.",
+241.287,
+242.154
 ],
 [
 228.3,
 2.53,
 1.0,
 0.38,
-"New house."
+"New house.",
+242.534,
+243.381
 ],
 [
 229.3,
 5.5,
 1.0,
 0.38,
-"Vacation in Dubai."
+"Vacation in Dubai.",
+243.761,
+244.907
 ],
 [
 230.4,
 4.22,
 1.0,
 0.38,
-"Another person just got engaged."
+"Another person just got engaged.",
+245.287,
+247.714
 ],
 [
 232.9,
 3.68,
 1.0,
 0.9,
-"And I'm sitting there in my old T-shirt, eating crackers, th"
+"And I'm sitting there in my old T-shirt, eating crackers, th",
+248.094,
+253.72
 ],
 [
 238.7,
 2.75,
 1.29,
 0.75,
-"But then I remind myself: nobody posts the hard parts."
+"But then I remind myself: nobody posts the hard parts.",
+254.62,
+258.982
 ],
 [
 245.0,
 4.33,
 1.0,
 0.7,
-"Nobody posts, \"Today I cried in the bathroom at work,\" or \"I"
+"Nobody posts, \"Today I cried in the bathroom at work,\" or \"I",
+259.732,
+268.046
 ],
 [
 253.7,
 5.3,
 1.0,
 0.75,
-"We only see the highlights."
+"We only see the highlights.",
+268.746,
+270.183
 ],
 [
 255.2,
 2.4,
 1.48,
 1.0,
-"Everyone is fighting something you can't see."
+"Everyone is fighting something you can't see.",
+270.933,
+274.737
 ],
 [
 261.1,
 4.09,
 1.0,
 0.7,
-"What I've been trying to do is focus on my own lane."
+"What I've been trying to do is focus on my own lane.",
+275.737,
+279.074
 ],
 [
 264.6,
 1.65,
 1.5,
 0.75,
-"Small progress."
+"Small progress.",
+279.774,
+281.025
 ],
 [
 266.8,
 2.86,
 1.0,
 0.75,
-"One percent better."
+"One percent better.",
+281.775,
+283.622
 ],
 [
 269.2,
 4.34,
 1.0,
 0.7,
-"If I'm a little bit better than I was last month, that's a w"
+"If I'm a little bit better than I was last month, that's a w",
+284.372,
+288.175
 ],
 [
 273.3,
 4.31,
 1.0,
 1.0,
-"It's not exciting, but it adds up."
+"It's not exciting, but it adds up.",
+288.875,
+291.189
 ],
 [
 276.1,
 6.12,
 1.0,
 0.38,
-"You know who taught me that?"
+"You know who taught me that?",
+292.189,
+293.276
 ],
 [
 277.6,
 4.35,
 1.0,
 0.7,
-"My grandfather."
+"My grandfather.",
+293.656,
+294.632
 ],
 [
 279.0,
 3.02,
 1.18,
 0.75,
-"He used to say, \"Slowly, slowly, the bird builds its nest.\""
+"He used to say, \"Slowly, slowly, the bird builds its nest.\"",
+295.332,
+300.259
 ],
 [
 284.5,
 4.84,
 1.0,
 0.38,
-"He'd say it every time I was impatient about anything."
+"He'd say it every time I was impatient about anything.",
+301.009,
+304.853
 ],
 [
 288.6,
 3.01,
 1.25,
 0.38,
-"Exams, money, girls, everything."
+"Exams, money, girls, everything.",
+305.233,
+307.941
 ],
 [
 292.2,
 4.52,
 1.0,
 0.7,
-"At the time, it annoyed me."
+"At the time, it annoyed me.",
+308.321,
+310.315
 ],
 [
 294.3,
 3.64,
 1.0,
 1.0,
-"Now I think he was the smartest man I ever knew."
+"Now I think he was the smartest man I ever knew.",
+311.014,
+314.911
 ],
 [
 299.4,
 4.5,
 1.0,
 0.38,
-"He had this habit."
+"He had this habit.",
+315.911,
+317.148
 ],
 [
 301.0,
 4.64,
 1.0,
 0.38,
-"Every morning, at exactly five o'clock, he'd sit outside wit"
+"Every morning, at exactly five o'clock, he'd sit outside wit",
+317.528,
+323.882
 ],
 [
 307.8,
 3.33,
 1.0,
 0.38,
-"No phone, no radio."
+"No phone, no radio.",
+324.262,
+326.105
 ],
 [
 309.7,
 2.74,
 1.0,
 0.38,
-"Just quiet."
+"Just quiet.",
+326.485,
+327.332
 ],
 [
 311.0,
 4.44,
 1.0,
 0.7,
-"I asked him once, \"Grandpa, what are you doing out here?\""
+"I asked him once, \"Grandpa, what are you doing out here?\"",
+327.712,
+331.156
 ],
 [
 314.8,
 3.16,
 1.12,
 1.0,
-"And he said, \"I'm listening to the day before it starts talk"
+"And he said, \"I'm listening to the day before it starts talk",
+331.856,
+336.859
 ],
 [
 320.7,
 4.83,
 1.0,
 0.75,
-"I didn't understand it then."
+"I didn't understand it then.",
+337.859,
+339.475
 ],
 [
 322.6,
 4.6,
 1.0,
 1.0,
-"I think I understand it a little better now."
+"I think I understand it a little better now.",
+340.225,
+343.002
 ],
 [
 326.1,
 2.22,
 1.0,
 0.38,
-"Hmm."
+"Hmm.",
+344.002,
+344.508
 ],
 [
 326.7,
 4.91,
 1.0,
 0.38,
-"Sorry, I got a bit deep there."
+"Sorry, I got a bit deep there.",
+344.888,
+346.745
 ],
 [
 328.7,
 5.15,
 1.0,
 0.38,
-"Let's lighten it up."
+"Let's lighten it up.",
+347.125,
+348.152
 ],
 [
 330.0,
 6.47,
 1.0,
 0.9,
-"Did you watch the match on Saturday?"
+"Did you watch the match on Saturday?",
+348.532,
+350.108
 ],
 [
 331.8,
 2.22,
 1.0,
 0.38,
-"Come on!"
+"Come on!",
+351.008,
+351.965
 ],
 [
 332.7,
 3.45,
 1.0,
 0.38,
-"You didn't watch it?"
+"You didn't watch it?",
+352.345,
+353.561
 ],
 [
 334.2,
 3.73,
 1.0,
 0.38,
-"It was unbelievable."
+"It was unbelievable.",
+353.941,
+355.768
 ],
 [
 336.4,
 4.83,
 1.0,
 0.38,
-"Two goals down at halftime, and everybody had given up."
+"Two goals down at halftime, and everybody had given up.",
+356.148,
+359.772
 ],
 [
 340.4,
 5.15,
 1.0,
 0.38,
-"People were leaving the stadium."
+"People were leaving the stadium.",
+360.152,
+361.628
 ],
 [
 341.8,
 3.66,
 1.0,
 0.38,
-"Then in the second half, they came back."
+"Then in the second half, they came back.",
+362.008,
+364.932
 ],
 [
 345.0,
 4.5,
 1.0,
 0.38,
-"One goal in the fifty-eighth minute, another in the seventy-"
+"One goal in the fifty-eighth minute, another in the seventy-",
+365.312,
+373.667
 ],
 [
 353.8,
 3.93,
 1.0,
 0.38,
-"I jumped so high, I nearly hit the ceiling fan."
+"I jumped so high, I nearly hit the ceiling fan.",
+374.047,
+377.701
 ],
 [
 357.7,
 5.32,
 1.0,
 0.75,
-"My neighbour knocked on my door to check if I was okay."
+"My neighbour knocked on my door to check if I was okay.",
+378.081,
+381.225
 ],
 [
 361.0,
 3.56,
 1.0,
 0.38,
-"Next time, we're watching together."
+"Next time, we're watching together.",
+381.975,
+384.609
 ],
 [
 363.6,
 3.2,
 1.0,
 0.75,
-"No excuses."
+"No excuses.",
+384.989,
+386.295
 ],
 [
 365.1,
 3.39,
 1.0,
 0.38,
-"Oh, and guess what."
+"Oh, and guess what.",
+387.045,
+388.569
 ],
 [
 366.8,
 5.24,
 1.0,
 0.38,
-"I finally started that project I kept talking about."
+"I finally started that project I kept talking about.",
+388.949,
+392.116
 ],
 [
 370.0,
 3.45,
 1.0,
 0.38,
-"The one with the videos."
+"The one with the videos.",
+392.496,
+394.352
 ],
 [
 372.5,
 1.37,
 1.0,
 0.38,
-"Yes!"
+"Yes!",
+394.732,
+395.519
 ],
 [
 373.6,
 4.76,
 1.0,
 0.38,
-"I actually did it."
+"I actually did it.",
+395.899,
+397.306
 ],
 [
 375.4,
 4.28,
 1.0,
 0.38,
-"I've posted about twelve so far."
+"I've posted about twelve so far.",
+397.686,
+399.832
 ],
 [
 377.9,
 2.94,
 1.2,
 0.38,
-"Some of them did well, some of them, let's just say, my mum "
+"Some of them did well, some of them, let's just say, my mum ",
+400.212,
+404.984
 ],
 [
 383.9,
 4.71,
 1.0,
 0.38,
-"But I'm learning."
+"But I'm learning.",
+405.364,
+406.341
 ],
 [
 385.2,
 3.28,
 1.0,
 0.38,
-"Lighting, sound, editing, all of it."
+"Lighting, sound, editing, all of it.",
+406.721,
+410.152
 ],
 [
 388.8,
 3.74,
 1.0,
 0.75,
-"It's like learning a new language."
+"It's like learning a new language.",
+410.532,
+412.728
 ],
 [
 391.2,
 2.51,
 1.42,
 0.75,
-"The hardest part wasn't the technical stuff."
+"The hardest part wasn't the technical stuff.",
+413.478,
+416.562
 ],
 [
 396.2,
 3.33,
 1.0,
 0.38,
-"It was hitting \"publish\" the first time."
+"It was hitting \"publish\" the first time.",
+417.312,
+420.109
 ],
 [
 399.4,
 4.17,
 1.0,
 0.38,
-"My finger was just hovering over the button, and my brain wa"
+"My finger was just hovering over the button, and my brain wa",
+420.489,
+426.302
 ],
 [
 405.7,
 5.88,
 1.0,
 0.38,
-"What if nobody watches?\""
+"What if nobody watches?\"",
+426.682,
+427.969
 ],
 [
 407.2,
 4.44,
 1.0,
 0.7,
-"And then I thought, \"So what?\""
+"And then I thought, \"So what?\"",
+428.349,
+430.143
 ],
 [
 409.3,
 8.93,
 1.0,
 1.0,
-"And I pressed it."
+"And I pressed it.",
+430.843,
+431.659
 ],
 [
 410.6,
 4.96,
 1.0,
 0.38,
-"What's something you've been wanting to start, but haven't y"
+"What's something you've been wanting to start, but haven't y",
+432.659,
+435.616
 ],
 [
 413.8,
 5.66,
 1.0,
 0.38,
-"Come on, everybody has one."
+"Come on, everybody has one.",
+435.996,
+437.93
 ],
 [
 415.7,
 4.44,
 1.0,
 0.75,
-"Tell me."
+"Tell me.",
+438.31,
+438.856
 ],
 [
 416.5,
 3.85,
 1.0,
 0.38,
-"Really?"
+"Really?",
+439.606,
+440.183
 ],
 [
 417.5,
 3.82,
 1.0,
 0.38,
-"That's a great idea."
+"That's a great idea.",
+440.563,
+441.93
 ],
 [
 419.1,
 5.08,
 1.0,
 0.9,
-"Why haven't you started?"
+"Why haven't you started?",
+442.31,
+443.586
 ],
 [
 420.6,
 4.4,
 1.0,
 0.7,
-"Listen to me."
+"Listen to me.",
+444.486,
+445.453
 ],
 [
 421.9,
 4.22,
 1.0,
 0.75,
-"Waiting for the perfect time is a trap."
+"Waiting for the perfect time is a trap.",
+446.153,
+448.917
 ],
 [
 424.7,
 2.68,
 1.33,
 0.75,
-"There's never a perfect time."
+"There's never a perfect time.",
+449.667,
+452.152
 ],
 [
 428.3,
 4.22,
 1.0,
 0.75,
-"There's just now, and later, and later usually turns into ne"
+"There's just now, and later, and later usually turns into ne",
+452.902,
+457.515
 ],
 [
 433.0,
 1.3,
 1.5,
 0.75,
-"Start small."
+"Start small.",
+458.265,
+459.397
 ],
 [
 434.9,
 2.46,
 1.0,
 0.75,
-"Start ugly."
+"Start ugly.",
+460.147,
+461.513
 ],
 [
 436.6,
 2.67,
 1.0,
 0.75,
-"Just start."
+"Just start.",
+462.263,
+463.07
 ],
 [
 437.7,
 4.61,
 1.0,
 1.0,
-"You can fix it as you go."
+"You can fix it as you go.",
+463.82,
+465.446
 ],
 [
 439.7,
 4.29,
 1.0,
 0.38,
-"I'll check on you next month."
+"I'll check on you next month.",
+466.446,
+467.903
 ],
 [
 441.3,
 3.41,
 1.0,
 0.38,
-"I'm serious."
+"I'm serious.",
+468.283,
+469.22
 ],
 [
 442.6,
 3.98,
 1.0,
 0.38,
-"I'll call you on the fifteenth and ask, \"So, did you start?\""
+"I'll call you on the fifteenth and ask, \"So, did you start?\"",
+469.6,
+473.413
 ],
 [
 446.9,
 5.76,
 1.0,
 0.75,
-"And you better have an answer."
+"And you better have an answer.",
+473.793,
+475.24
 ],
 [
 448.5,
 4.76,
 1.0,
 0.38,
-"Ah, I think that's the food."
+"Ah, I think that's the food.",
+475.99,
+477.654
 ],
 [
 450.2,
 5.0,
 1.0,
 0.75,
-"Hold on."
+"Hold on.",
+478.034,
+478.49
 ],
 [
 450.9,
 2.61,
 1.45,
 0.38,
-"Okay, it smells amazing."
+"Okay, it smells amazing.",
+479.24,
+481.188
 ],
 [
 454.0,
 4.79,
 1.0,
 0.75,
-"Let's eat before it gets cold."
+"Let's eat before it gets cold.",
+481.568,
+483.165
 ],
 [
 456.3,
 1.87,
 1.71,
 0.95,
-"You know, this is nice."
+"You know, this is nice.",
+483.915,
+485.857
 ],
 [
 459.3,
 2.55,
 1.25,
 0.95,
-"Just sitting, talking, no rush."
+"Just sitting, talking, no rush.",
+486.807,
+489.094
 ],
 [
 462.5,
 5.88,
 1.0,
 0.95,
-"We don't do this enough."
+"We don't do this enough.",
+490.044,
+491.201
 ],
 [
 464.1,
 5.37,
 1.0,
 0.95,
-"Everybody's always busy, always running somewhere."
+"Everybody's always busy, always running somewhere.",
+492.151,
+495.644
 ],
 [
 468.1,
 3.85,
 1.0,
 1.5,
-"But this right here, good food, good company, a real convers"
+"But this right here, good food, good company, a real convers",
+496.594,
+504.25
 ],
 [
 475.9,
 4.96,
 1.0,
 0.95,
-"Thank you for coming today."
+"Thank you for coming today.",
+505.75,
+507.256
 ],
 [
 477.8,
 3.28,
 1.0,
 0.95,
-"Really."
+"Really.",
+508.206,
+508.873
 ],
 [
 478.7,
 4.74,
 1.0,
 1.3,
-"Let's not wait another year, okay?"
+"Let's not wait another year, okay?",
+509.823,
+511.869
 ],
 [
 481.2,
 2.99,
 1.07,
 0.9,
-"Same time next month?"
+"Same time next month?",
+513.169,
+514.476
 ],
 [
 482.9,
 1.14,
 1.0,
 0.0,
-"Deal."
+"Deal.",
+515.376,
+516.312
 ]
 ]
