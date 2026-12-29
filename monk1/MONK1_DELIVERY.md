@@ -39,5 +39,5 @@ Note: the video is edited with jump cuts, so most breaths and dead air are alrea
 
 ## Compared with the Suit presenter
 The Suit avatar talks at about 180 to 186 wpm overall, about 15 to 20% faster than Monk 1's 156.
-It also keeps a fairly even pitch and doesn't slow down for the lesson lines.
+Its pitch and slow-downs were not measured in this pass.
 To match Monk 1: slow the voice to about 155 wpm, add 0.8 to 2.6 s pauses only around the conclusion, and stress one pointer word per key line.
