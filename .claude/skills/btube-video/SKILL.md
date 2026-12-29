@@ -1,0 +1,82 @@
+---
+name: btube-video
+description: Master pipeline for Ben's Btube / Abaka Sika YouTube videos. Turns a script into a finished, edited avatar video in the MAIN MONK style (Monk 1 template). It covers the front/side/voiceover shot split, Real Acent#1 voice in HeyGen, the HeyGen avatar renders (looks 76 front, 77 side), word-synced graphic cards, b-roll matched to the exact words, real source screens, the Main Monk presenter look (skin smoothness, skin colour, room colours), a story-driven soundtrack with SFX, and 1080p + 4K exports. Use this skill whenever Ben gives a script and asks to make, generate, produce, render or edit a video, avatar video, YouTube video or "a video like the car/suit one", or asks for any single stage of that process (shot list, voice, avatar renders, edit, graphics, b-roll, music, look, 4K), even if he doesn't name the skill.
+---
+
+# Btube video: script to finished video
+
+This is the whole process used for "Rich vs Freedom (the car)" and "Suit", which the owner approved. The working scripts live in the repo (`car/` is the template). This skill tells you the order, the decisions, the checkpoints and the rules. Do the work yourself and keep going between checkpoints. The owner is often away, so report progress briefly and give honest time estimates when asked.
+
+Read these before starting. They are short and they are the style law:
+- `CLAUDE.md`, `VOICE_DEFAULTS.md`: voice settings and clean-up.
+- `monk1/MAIN_MONK_DNA.md`: colours, presenter look, graphics system.
+- `monk1/MONK1_DELIVERY.md`: how he talks. Use it when reviewing the shot split.
+- `references/pipeline.md` (this skill): exact commands, file formats and timings for each stage.
+- `references/editing_rules.md` (this skill): what the owner corrected before, and the QA pass.
+
+## The stages
+
+| # | Stage | Output | Typical time (12-min video) |
+|---|---|---|---|
+| 1 | New project from template | `<folder>/` with scripts | 1 min |
+| 2 | Shot split: FRONT / FRONT close-up / SIDE / VOICEOVER | `shots.py`, `SHOT_LIST.md` | 15 min |
+| 3 | Voice: Real Acent#1, 0.5, pauses, clean-up | `voice/<Stem>_voice.wav` | 15 min |
+| 4 | Avatar renders: look 76 front + look 77 side, lip-synced to that voice | `renders/front.mp4`, `side.mp4` | HeyGen queue |
+| 5 | Word timing (Whisper + alignment) | `build/shots_timed.json` | 5 min |
+| 6 | Graphic cards, word-synced | `build/scenes.json` | 1–2 h |
+| 7 | B-roll matched to exact words | `build/broll.json`, `clips/` | 1 h |
+| 8 | Source screens (real 2026 sources, ad-free) | `assets/receipts/*.png` | 20 min |
+| 9 | Main Monk presenter look | `work/look/front_look.mp4`, `side_look.mp4` | ~4 h compute |
+| 10 | Base cut → soundtrack/SFX → composite → upload copy | `out/<Stem>_1080p_upload.mp4` | ~1 h compute |
+| 11 | 4K (when asked) | `out/<Stem>_4K.mp4` + master | ~2 h compute |
+| 12 | QA, commit, push, send | | |
+
+Stages 5–8 only need the voice, so do them while HeyGen renders. Start stage 9 the moment the renders land, because it is the longest. Run long jobs in the background with `nohup`, and check them with sleeps of about 10 minutes.
+
+## Checkpoints: stop and ask only here
+1. **After the shot split.** Show the mix table (FRONT 40–50 %, SIDE 12–20 %, VO 35–45 %) and a sample of rows. A wrong split is cheap to fix now and expensive after rendering.
+2. **Before spending HeyGen credits.** Confirm the voice settings, the looks (76 front, 77 side) and the credit cost of the two avatar renders.
+3. **Speech or render errors.** Ask before retrying, and never resubmit a create call to check progress. Poll `get_video` instead.
+
+Everything else is your call: card design, clip choice, music, framing. Make good choices, then report them.
+
+## Start a project
+```bash
+bash /home/user/Btube/.claude/skills/btube-video/scripts/new_project.sh <folder> <FileStem> "<Title>"
+```
+This copies the car pipeline (build scripts, graphics engine, voice builder, shot-list printer) with paths and names rewritten. `shots.py`, `build/scenes.py`, `build/broll.py`, `build/sources.js` and the `CUES` list in `build/music.py` are per-video. They arrive as the car's worked examples: rewrite them for the new script and keep their helper code.
+
+## The parts that need judgment
+
+**Shot split.** Use the user's exact words, every line, in order. Put numbers, statistics, lists, stories and named things on VOICEOVER so they can be shown. Use FRONT for direct address, FRONT close-up for takeaways, and SIDE for short asides and setups ("and I'm going to give it to you at the end"). The on-screen note for each VO line plans the visual: card, b-roll or source.
+
+**Graphics.** One idea per card, built from the Monk 1 object set: bubble map, clipboard checklist, list card with the active item, counters, bars, value curve, chart, calculator, phone app, stamp, icons. Every element is anchored to its spoken word. A card is never blank, even for a moment. Gold marks the one key number, red marks a loss, green marks a gain.
+
+**B-roll.** Match the exact words, not the topic. Preview every candidate as a frame grid before using it. Cut on the word. Prefer 1080p clips, and say honestly which are only 720p.
+
+**Soundtrack.** Pick one music cue per story section with `search_audio_sounds`, following the story's mood: tension, then warmth, explanation, caution, the hard part, hope, the build and the resolution. Duck it 14–20 dB under the voice. Add small sound effects only on card entrances, money reveals and stamps. Measure the levels rather than guessing.
+
+**Presenter look.** `look2.py` with the Suit measurements, on frames used in the edit only. Check a before/after face crop first. Skin should be smooth but still real, with natural deeper-brown colour. The room should be cream, amber and warm lamps, with evening blue through the blinds.
+
+## QA before every delivery
+Follow the QA pass in `references/editing_rules.md`:
+- Contact sheets of every VO shot at three points, with the spoken words printed under each, checked frame by frame.
+- Presenter spot checks.
+- Source screens at full size.
+- Measured audio levels.
+
+Fix what you find, then re-check the fixed frames in the final file.
+
+## Delivering
+- Send `out/<Stem>_1080p_upload.mp4` (under 400 MiB) with SendUserFile, plus the sized 4K copy if asked. Give the master paths and sizes when they're too big to send.
+- Commit scripts and small assets on the session branch, then push. Never commit renders, clips, `out/` or `work/`.
+- End with a short, honest summary:
+  - what the video contains (soundtrack, look, sources);
+  - what was fixed;
+  - what is still not perfect and why (720p stock, loose b-roll matches);
+  - the one thing that would improve it, such as a Pexels key for 1080p/4K stock.
+
+## When something is different
+- **New avatar, outfit or room:** the Suit look targets no longer apply. Re-measure with the Suit scripts named in `pipeline.md` §9 before running `look2.py`, or ask the owner for reference clips.
+- **Short video or a single stage:** run only the stages needed. The same rules apply.
+- **No HeyGen access in the session:** stop at the shot list and voice script. Say what's needed: the HeyGen connector and credits.

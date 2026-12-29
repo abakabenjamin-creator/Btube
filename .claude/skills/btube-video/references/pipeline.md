@@ -1,0 +1,121 @@
+# Btube video pipeline: commands and file formats
+
+Every step below was run end to end on `car/` ("Rich vs Freedom (the car)", 12:31) and `suit/`.
+`new_project.sh` copies those scripts into a new folder `P=/home/user/Btube/<folder>` with paths rewritten.
+All commands run from `$P` unless noted. Times are for a ~12-minute video on this 4-core container.
+
+## Contents
+1. Project setup
+2. Shot split (front / side / voiceover)
+3. Voice (HeyGen, Real Acent#1)
+4. Avatar renders (HeyGen, looks 76 / 77)
+5. Word timing
+6. Graphics cards (scenes.py)
+7. B-roll (broll.py, Mixkit)
+8. Source screens (sources.js)
+9. Presenter look (look2.py)
+10. Base cut, soundtrack, composite, 1080p delivery
+11. 4K
+12. Commit, push, deliver
+
+---
+
+## 1. Project setup
+```bash
+bash /home/user/Btube/.claude/skills/btube-video/scripts/new_project.sh <folder> <FileStem> "<Title>"
+```
+Save the user's script verbatim as `$P/script_raw.txt`. Add `<folder>/clips/`, `renders/`, `out/`, `work/`, `preview/`, `node_modules`, `build/*.log` and `assets/music/*.wav` to `.gitignore` (big binaries never go in git).
+
+## 2. Shot split
+Write `$P/shots.py` (format in `shots_example.py`):
+```python
+SH = [('HOOK', 'VO', 'Forty-five thousand dollars.', 'Close-up: window sticker, "$45,000" in gold'),
+      ('HOOK', 'F',  "That's what the sticker says.", ''), ...]
+```
+- Section names in caps (HOOK, STORY, numbered framework parts, CLOSE ...); they drive the music cues later.
+- Angles: `F` front wide, `FC` front close-up (takeaways), `S` side (short asides, "and I'm going to…"), `VO` voiceover (b-roll, cards, source screens).
+- The line text must be the user's exact words, in order, covering the whole script; timing aligns these words to the audio.
+- Targets from Monk 1 (`monk1/angles/angle_pattern.md`): FRONT 40–50 %, SIDE 12–20 %, VO 35–45 %, 10–15 angle changes a minute. Put every number, statistic, list and story beat on VO so it can be shown.
+
+Then `python3 make_shotlist.py > SHOT_LIST.md` prints the mix table. Show the user the table and a few sample rows before spending HeyGen credits.
+
+## 3. Voice
+Follow `VOICE_DEFAULTS.md` exactly. In short:
+- Split the script at paragraph breaks into `voice/part1.txt`, `part2.txt`… (each ≤ 5,000 characters).
+- `create_speech` for each part: voice_id `da717a882e2e40a7a6d0010f69cc8d37`, expressiveness 0.5, speed 1.0, no tags. Save audio as `voice/partN.wav` and the word timestamps as `voice/wordsN.json`.
+- `python3 voice/build.py` adds the 0.25 / 0.5 / 1.0 s pauses with room tone, repairs clicks, applies the clean-up chain and writes `voice/<Stem>_voice.wav` and `.mp3`. It prints duration and wpm; check there are no clicks and the transcript matches.
+- If a speech call errors or times out, ask the user before retrying (one automatic backoff retry only when the error says retryable).
+
+## 4. Avatar renders
+- Upload the finished voice: `create_asset_upload` → PUT the mp3 → `complete_asset_upload`, keep the `asset_id`.
+- Look IDs (same person, same room as Suit and Car):
+  - FRONT: "Benjamin Abaka -- 76", avatar_id `4e80b49a77ea4c22934e14d663407bd2`
+  - SIDE: "Benjamin Abaka -- 77", avatar_id `3f38263c37c44704921dfde280ced380`
+- `create_video_from_avatar` twice with the same `audioAssetId`: 1080p, 16:9, motion expressiveness "less", default engine. Confirm the credit cost with the user first.
+- Record ids in `$P/heygen_renders.json` (format: `car/heygen_renders.json`).
+- Poll `get_video` (never resubmit to check progress). Download to `renders/front.mp4` and `renders/side.mp4`. Both are frame-locked to the voice: timeline time = render time.
+- While renders run, do steps 5–8 (they only need the voice).
+
+## 5. Word timing
+```bash
+python3 build/transcribe.py      # faster-whisper small.en → build/words.json  [{w, s, e}]
+python3 build/timing.py          # aligns shots.py words → build/shots_timed.json  [{n, sec, ang, text, vis, t0, t1, c0, c1}]
+```
+`t0/t1` = first/last word of the shot, `c0/c1` = cut points (midpoints between shots). Whisper writes numbers as digits ("45", "$700,000"); `wt()` in scenes.py falls back to the nth digit token for number words.
+
+## 6. Graphics cards
+Rewrite `build/scenes.py` for this script (keep the helper functions at the top, replace the card list). Helpers:
+- `wt(n, 'word', nth)` word start time inside shot n; `a0(n)/a1(n)` shot audio start/end.
+- `card([...], t0, t1)` full-screen black card; `vc(n, [...])` card covering VO shot n; `ov(t0, t1, [...])` overlay on footage.
+- Elements: `T` text, `BIG`, `NUM` (counter, `fmt='money'|'plain'`, prefix/suffix), `GT` gold tag, `SRC` source line, `receipt(n, name, a, b, credit)` source screen, `listcard(n, k, a, b)` framework list with item k active, `calc`, `typed`, bars, `tline` value curve, `chart`, `map4` bubble map, `icons`, `stamp`, `app`, `cars`, `figure`, clipboard checklist.
+- Engine: `web/engine.js` (Canvas2D). New element types go in `EL.<name>`.
+- `python3 build/scenes.py` → `build/scenes.json`.
+- Check: `cd web && node ../build/render.js stills t1,t2,... <outdir>` renders PNG stills at any times. Make a labelled contact sheet of every VO shot at 20 %, 55 % and 90 % with the spoken text under it and read every frame (see editing_rules.md).
+
+## 7. B-roll
+- Search: `python3 build/mixkit.py "query one" "query two" ... > build/mixkit_searchN.txt` (scrapes Mixkit, 8 s per request, backs off on HTTP 429; cache in `assets/stock/search_cache.json`).
+- Preview candidates before choosing: download to the scratchpad, grab a frame at 2 s, make a labelled grid and look at it.
+- Plan in `build/broll.py`: `PLAN = {shot: ([clip ids], [cut words])}`; cut words split the shot so each clip changes on the word it shows.
+- `python3 build/broll.py && bash build/getclips.sh` (tries `-1080.mp4`, then `-720.mp4`).
+- HeyGen's `search_audio_sounds` is for audio only; for 1080p/4K video a Pexels API key is needed (`request_credential` for api.pexels.com, if the user wants it).
+
+## 8. Source screens
+- Entries in `build/sources.js`: name, URL, needle text. It opens the page, removes ads/fixed/sticky/video players/off-site image links, zooms 1.7, wraps the sentence with the needle in a gold highlight and screenshots 1920×1080 into `assets/receipts/<name>.png`.
+- `node build/sources.js <name> ...` then `python3 build/croprc.py <name> ...` crops to the article text so the quote fills the frame.
+- Look at every screenshot: no ads, no pop-ups, highlighted sentence readable, credit line correct.
+
+## 9. Presenter look (longest step, start as soon as renders land)
+`build/look2.py` applies the MAIN_MONK_DNA §1b look using the Suit measurements (skin targets, skin curves, texture targets, room LUTs in `suit/build/`), valid because looks 76/77 are the same person and room. Only frames used in the edit are processed.
+```bash
+mkdir -p work/look
+# 3 balanced front chunks + 1 side chunk (split by used seconds; see car/work/look/chunks.txt for the method)
+python3 build/look2.py front work/look/front_0.mp4 --chunk 0 T1 &   ... side 0 <dur> &
+# when all logs end with "done N": concat front chunks → work/look/front_look.mp4, side_0 → side_look.mp4
+```
+- Check first: `python3 build/look2.py front <outdir> 1500 1530` writes orig/full PNG stills; compare a face crop before/after.
+- Verify both outputs have exactly `duration × 25` frames (`ffprobe -count_packets`).
+- ~1.5 s per processed frame per process; ~14,000 frames took ~4 h with 4 processes. Tell the user the estimate.
+- If a different avatar or room is ever used, the Suit targets do not apply: re-measure with `suit/build/refmatch.py`, `skincurves.py`, `bandmatch.py`, `roomlut.py`.
+
+## 10. Base cut, soundtrack, composite
+```bash
+python3 build/base.py        # per-shot encodes from work/look/*_look.mp4 + clips → work/base.mp4 (~25 min)
+python3 build/music.py       # music cues per section + SFX, ducked under voice → work/mix.wav (+ work/bed.wav for checks)
+bash build/composite.sh      # 4 parallel parts: engine PNG frames over base, + work/mix.wav → out/<Stem>_1080p.mp4 (~20 min)
+ffmpeg -v error -y -i out/<Stem>_1080p.mp4 -c:v libx264 -preset slow -crf 21 -c:a copy -movflags +faststart out/<Stem>_1080p_upload.mp4
+```
+- base.py framing: F gets a 6 % eased push on every other shot ≥ 6 s; FC = 1.3× crop centred on the face; S = 1.2× anchored left so he sits right of centre; last shot 8 % push; b-roll 6 % push + warm grade; black under cards.
+- music.py: edit `CUES` (section → track, gain) for the new sections. Find tracks with `search_audio_sounds` (type music: one mood per section; type sound_effects: whoosh, cash register, stamp/impact), download into `assets/music/`. Measure the voice-to-music gap with `work/bed.wav`; target 14–20 dB under the voice.
+- The upload copy must be under 400 MiB to send with SendUserFile (CRF 21 gave 254–300 MB for 12.5 min).
+
+## 11. 4K
+```bash
+MB=385 bash build/finish4k.sh   # SCALE=2 native-4K graphics over Lanczos-upscaled base (~35 min),
+                                # master out/<Stem>_4K_master.mp4 (H.264 CRF 16, -14 LUFS, ~2.3 GB)
+                                # + out/<Stem>_4K.mp4 HEVC two-pass sized to MB (~90 min)
+```
+Send the sized copy; tell the user the master path and size (too large to send).
+
+## 12. Commit, push, deliver
+- Commit scripts, shot list, scenes, receipts, small assets on the session's development branch; push with retries. Never commit renders, clips, out/ or work/.
+- Send the upload copy (and 4K copy) with SendUserFile, `display: attach`.
