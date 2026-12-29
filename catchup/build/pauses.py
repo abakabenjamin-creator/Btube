@@ -16,10 +16,27 @@ y,sr=sf.read(B+'build/orig_dry.wav'); y=y if y.ndim==1 else y.mean(1)
 for t in toks:
     for kk in ('s','e','gs','ge'): t[kk]*=G
 h=sr//100; e=20*np.log10(np.sqrt(np.convolve(y**2,np.ones(h)/h,'same')[::h])+1e-9)
-q=np.where(e<np.percentile(e,8))[0]; tone=np.concatenate([y[f*h:(f+1)*h] for f in q])[:sr*3]
-sil=lambda d: np.resize(tone,int(d*G*sr)).copy()           # pre-stretch length, so after the 1.06 stretch it is exactly d
-def fade(x,ms=8):
-    k=min(len(x)//2,int(sr*ms/1000)); w=np.linspace(0,1,k); x=x.copy(); x[:k]*=w; x[-k:]*=w[::-1]; return x
+# seamless room tone: noise shaped to the spectrum and level of the quietest frames (no splices -> no clicks)
+import scipy.signal as ss
+q=np.where(e<np.percentile(e,8))[0]; qa=np.concatenate([y[f*h:(f+1)*h] for f in q])
+fr,P=ss.welch(qa,sr,nperseg=2048); fir=ss.firwin2(1025,fr/(sr/2),np.sqrt(P/P.max()))
+rng=np.random.default_rng(7); nz=ss.lfilter(fir,1,rng.standard_normal(sr*60)); nz*=np.sqrt((qa**2).mean()/(nz**2).mean())
+_pos=[0]
+def sil(d):                                                # pre-stretch length, so after the 1.06 stretch it is exactly d
+    n=int(d*G*sr); a=_pos[0]%(len(nz)-n-1); _pos[0]+=n+977; return nz[a:a+n].copy()
+# repair the few sample-level clicks already in the HeyGen take (cubic interpolation over 1 ms)
+d2=np.abs(np.diff(y,2)); w5=int(sr*0.005); loc=np.sqrt(np.convolve(d2**2,np.ones(w5)/w5,'same'))+1e-6
+for i in np.where((d2>8*loc)&(d2>0.002))[0]:
+    a,b=i-24,i+26
+    if a>4 and b<len(y)-4:
+        xs=np.r_[a-4:a,b:b+4]; y[a:b]=np.polyval(np.polyfit(xs-a,y[xs],3),np.arange(a,b)-a)
+fade=lambda x: x
+def ola(parts,ms=20):                                      # equal-power 20 ms crossfades at every join
+    k=int(sr*ms/1000); outp=parts[0].copy(); th=np.linspace(0,np.pi/2,k)
+    for p in parts[1:]:
+        if len(p)<2*k or len(outp)<2*k: outp=np.concatenate([outp,p]); continue
+        outp[-k:]=outp[-k:]*np.cos(th)+p[:k]*np.sin(th); outp=np.concatenate([outp,p[k:]])
+    return outp
 def end_gap(i):
     s=KS[i]; nxt=KS[i+1] if i+1<len(KS) else None; t=s['txt']
     if nxt is None: return 0
@@ -32,16 +49,16 @@ for i,s in enumerate(KS):
     for j,ti in enumerate(ids[:-1]):
         g0,g1=toks[ti]['ge'],toks[ids[j+1]]['gs']
         if g1-g0>0.12:
-            pieces.append(fade(y[max(0,int((a-0.02)*sr)):int((g0+0.03)*sr)]))
+            pieces.append(y[max(0,int((a-0.04)*sr)):int((g0+0.05)*sr)])
             comma=re.search(r'[,;:—-]["”]?$',toks[ti]['t']) is not None
             pieces.append(sil(min(max(g1-g0,0.15),0.3)/G if comma else min(g1-g0,0.15)/G)); a=g1
-    pieces.append(fade(y[max(0,int((a-0.02)*sr)):int((toks[ids[-1]]['ge']+0.04)*sr)]))
+    pieces.append(y[max(0,int((a-0.04)*sr)):int((toks[ids[-1]]['ge']+0.06)*sr)])
     t0=sum(len(o) for o in out)/sr/G
-    out.append(np.concatenate(pieces)); g=end_gap(i); out.append(sil(g))
+    out.append(ola(pieces)); g=end_gap(i); out.append(sil(g+0.04))
     log.append(dict(txt=s['txt'],gap_after=g,t=round(t0,2)))
 out.append(sil(0.8))
-z=np.concatenate(out); sf.write(T+'pre.wav',z,sr)
-subprocess.run(['ffmpeg','-v','error','-y','-i',T+'pre.wav','-af',f'rubberband=tempo={G}:pitchq=quality:transients=mixed:detector=soft:window=short:phase=independent:formant=preserved,loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000',B+'Catchup_RawVoice_final.wav'],check=True)
+z=ola(out); sf.write(T+'pre.wav',z,sr)
+subprocess.run(['ffmpeg','-v','error','-y','-i',T+'pre.wav','-af',f'rubberband=tempo={G}:pitchq=quality:transients=mixed:detector=soft:window=short:phase=independent:formant=preserved,highpass=f=70,afftdn=nr=6:nf=-62:tn=1,deesser=i=0.25:m=0.5:f=0.5,loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000',B+'Catchup_RawVoice_final.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',B+'Catchup_RawVoice_final.wav','-b:a','192k',B+'Catchup_RawVoice_final.mp3'],check=True)
 json.dump(log,open(B+'build/pauses_log.json','w'),indent=0)
 from collections import Counter

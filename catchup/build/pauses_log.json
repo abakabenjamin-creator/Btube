@@ -7,821 +7,821 @@
 {
 "txt": "Come in, come in.",
 "gap_after": 0.5,
-"t": 1.59
+"t": 1.65
 },
 {
 "txt": "Sit anywhere you like.",
 "gap_after": 0.5,
-"t": 3.19
+"t": 3.33
 },
 {
 "txt": "Honestly, it's so good to see you.",
 "gap_after": 0.5,
-"t": 5.09
+"t": 5.31
 },
 {
 "txt": "How long has it been?",
 "gap_after": 0.5,
-"t": 7.68
+"t": 7.97
 },
 {
 "txt": "Six months?",
 "gap_after": 0.5,
-"t": 9.17
+"t": 9.54
 },
 {
 "txt": "No, wait, it's closer to a year now, isn't it?",
 "gap_after": 0.5,
-"t": 10.37
+"t": 10.82
 },
 {
 "txt": "Time just disappears.",
 "gap_after": 1.0,
-"t": 13.49
+"t": 14.02
 },
 {
 "txt": "So, how have you been?",
 "gap_after": 0.5,
-"t": 15.7
+"t": 16.3
 },
 {
 "txt": "Really, I mean it.",
 "gap_after": 0.5,
-"t": 17.51
+"t": 18.19
 },
 {
 "txt": "The real one.",
 "gap_after": 1.0,
-"t": 19.29
+"t": 20.05
 },
 {
 "txt": "Okay, I'll go first, since you're giving me that look.",
 "gap_after": 0.5,
-"t": 21.41
+"t": 22.25
 },
 {
 "txt": "This year has been a lot.",
 "gap_after": 0.5,
-"t": 26.5
+"t": 27.41
 },
 {
 "txt": "Good, mostly, but a lot.",
 "gap_after": 0.5,
-"t": 28.55
+"t": 29.54
 },
 {
 "txt": "You know how you plan one thing, and then life says, \"Nice plan.",
 "gap_after": 0.5,
-"t": 30.86
+"t": 31.93
 },
 {
 "txt": "Here's something completely different\"?",
 "gap_after": 0.5,
-"t": 35.94
+"t": 37.08
 },
 {
 "txt": "That was basically my whole year.",
 "gap_after": 1.0,
-"t": 38.33
+"t": 39.56
 },
 {
 "txt": "Let me tell you about March.",
 "gap_after": 0.5,
-"t": 41.55
+"t": 42.85
 },
 {
 "txt": "I woke up one Tuesday morning, around six thirty, and I thought, \"Today is going to be easy.\"",
 "gap_after": 0.5,
-"t": 43.48
+"t": 44.86
 },
 {
 "txt": "Big mistake.",
 "gap_after": 0.5,
-"t": 49.7
+"t": 51.16
 },
 {
 "txt": "First, the power went off.",
 "gap_after": 0.5,
-"t": 51.32
+"t": 52.86
 },
 {
 "txt": "Then my phone was on two percent.",
 "gap_after": 0.5,
-"t": 53.29
+"t": 54.9
 },
 {
 "txt": "Then I realized I had a meeting at eight, across town, and there was traffic everywhere.",
 "gap_after": 0.5,
-"t": 56.43
+"t": 58.12
 },
 {
 "txt": "I'm talking bumper to bumper, nobody moving, horns going like a brass band.",
 "gap_after": 0.5,
-"t": 62.52
+"t": 64.29
 },
 {
 "txt": "I sat in that car for an hour and forty minutes.",
 "gap_after": 0.5,
-"t": 68.78
+"t": 70.63
 },
 {
 "txt": "An hour and forty minutes!",
 "gap_after": 0.5,
-"t": 72.52
+"t": 74.44
 },
 {
 "txt": "I could have walked there faster, I promise you.",
 "gap_after": 1.0,
-"t": 74.97
+"t": 76.97
 },
 {
 "txt": "And when I finally arrived?",
 "gap_after": 0.5,
-"t": 78.75
+"t": 80.83
 },
 {
 "txt": "The meeting had been moved to Thursday.",
 "gap_after": 0.5,
-"t": 80.78
+"t": 82.94
 },
 {
 "txt": "Nobody told me.",
 "gap_after": 0.5,
-"t": 83.31
+"t": 85.54
 },
 {
 "txt": "I just stood there in the reception, sweating, holding my laptop bag, and the lady at the front desk smiled at me and said, \"Would you like some water?\"",
 "gap_after": 0.5,
-"t": 85.02
+"t": 87.33
 },
 {
 "txt": "I said, \"Yes, please.",
 "gap_after": 0.5,
-"t": 94.02
+"t": 96.41
 },
 {
 "txt": "Maybe two.\"",
 "gap_after": 1.0,
-"t": 96.48
+"t": 98.95
 },
 {
 "txt": "But you know what?",
 "gap_after": 0.5,
-"t": 98.25
+"t": 100.8
 },
 {
 "txt": "I laughed about it later.",
 "gap_after": 1.0,
-"t": 99.49
+"t": 102.11
 },
 {
 "txt": "Most of the stuff that feels like a disaster in the moment turns into a funny story by the weekend.",
 "gap_after": 1.0,
-"t": 101.9
+"t": 104.6
 },
 {
 "txt": "Anyway, enough about my traffic problems.",
 "gap_after": 0.5,
-"t": 109.6
+"t": 112.38
 },
 {
 "txt": "What about you?",
 "gap_after": 0.5,
-"t": 112.18
+"t": 115.04
 },
 {
 "txt": "Are you still at the same place?",
 "gap_after": 0.5,
-"t": 113.29
+"t": 116.22
 },
 {
 "txt": "Still working with that manager who sends emails at midnight?",
 "gap_after": 1.0,
-"t": 115.13
+"t": 118.14
 },
 {
 "txt": "No way.",
 "gap_after": 0.5,
-"t": 118.89
+"t": 121.98
 },
 {
 "txt": "You left?",
 "gap_after": 0.5,
-"t": 120.34
+"t": 123.5
 },
 {
 "txt": "When?",
 "gap_after": 0.5,
-"t": 121.76
+"t": 125.01
 },
 {
 "txt": "Wow.",
 "gap_after": 0.5,
-"t": 122.86
+"t": 126.18
 },
 {
 "txt": "Good for you.",
 "gap_after": 0.5,
-"t": 124.06
+"t": 127.46
 },
 {
 "txt": "A lot of people complain for years and never actually move.",
 "gap_after": 0.5,
-"t": 125.49
+"t": 128.97
 },
 {
 "txt": "So what are you doing now?",
 "gap_after": 1.0,
-"t": 129.62
+"t": 133.18
 },
 {
 "txt": "That sounds exciting.",
 "gap_after": 0.5,
-"t": 132.11
+"t": 135.74
 },
 {
 "txt": "Is it hard?",
 "gap_after": 0.5,
-"t": 133.97
+"t": 137.68
 },
 {
 "txt": "I imagine the first few weeks are rough.",
 "gap_after": 0.5,
-"t": 135.25
+"t": 139.04
 },
 {
 "txt": "New people, new systems, new everything.",
 "gap_after": 0.5,
-"t": 138.08
+"t": 141.94
 },
 {
 "txt": "You don't even know where the good coffee is yet.",
 "gap_after": 1.0,
-"t": 141.6
+"t": 145.55
 },
 {
 "txt": "I remember when I started something new a few years back.",
 "gap_after": 0.5,
-"t": 144.67
+"t": 148.69
 },
 {
 "txt": "The first week, I said yes to everything, because I didn't want to look lost.",
 "gap_after": 0.5,
-"t": 148.1
+"t": 152.2
 },
 {
 "txt": "Someone would ask, \"Have you seen the quarterly report?\"",
 "gap_after": 0.5,
-"t": 153.12
+"t": 157.29
 },
 {
 "txt": "and I'd say, \"Oh, yes, of course.\"",
 "gap_after": 0.5,
-"t": 157.1
+"t": 161.36
 },
 {
 "txt": "I had not seen the quarterly report.",
 "gap_after": 0.5,
-"t": 160.3
+"t": 164.63
 },
 {
 "txt": "I didn't even know there was a quarterly report.",
 "gap_after": 1.0,
-"t": 162.66
+"t": 167.07
 },
 {
 "txt": "People actually respect that more.",
 "gap_after": 1.0,
-"t": 166.31
+"t": 170.8
 },
 {
 "txt": "Oh, before I forget, how's your family?",
 "gap_after": 0.5,
-"t": 169.5
+"t": 174.06
 },
 {
 "txt": "Your mum, is she doing better?",
 "gap_after": 0.5,
-"t": 172.75
+"t": 177.4
 },
 {
 "txt": "I heard she wasn't well for a while.",
 "gap_after": 1.0,
-"t": 175.15
+"t": 179.87
 },
 {
 "txt": "I'm really glad to hear that.",
 "gap_after": 0.5,
-"t": 177.97
+"t": 182.77
 },
 {
 "txt": "Please greet her for me.",
 "gap_after": 0.5,
-"t": 180.75
+"t": 185.63
 },
 {
 "txt": "Tell her I still remember that soup she made the last time I visited.",
 "gap_after": 0.5,
-"t": 182.77
+"t": 187.72
 },
 {
 "txt": "I've tried to make it myself three times, and three times it was a failure.",
 "gap_after": 1.0,
-"t": 187.42
+"t": 192.45
 },
 {
 "txt": "Something is missing, and I think the missing ingredient is her.",
 "gap_after": 1.0,
-"t": 192.88
+"t": 197.99
 },
 {
 "txt": "Speaking of food, are you hungry?",
 "gap_after": 0.5,
-"t": 197.84
+"t": 203.03
 },
 {
 "txt": "I can make something.",
 "gap_after": 0.5,
-"t": 200.13
+"t": 205.4
 },
 {
 "txt": "I've got rice, I've got some chicken, there's plantain in the kitchen too.",
 "gap_after": 0.5,
-"t": 201.58
+"t": 206.92
 },
 {
 "txt": "Or we can just order something.",
 "gap_after": 0.5,
-"t": 206.95
+"t": 212.37
 },
 {
 "txt": "What do you feel like?",
 "gap_after": 0.5,
-"t": 209.14
+"t": 214.64
 },
 {
 "txt": "Something spicy?",
 "gap_after": 0.5,
-"t": 211.23
+"t": 216.8
 },
 {
 "txt": "Something light?",
 "gap_after": 1.0,
-"t": 212.92
+"t": 218.58
 },
 {
 "txt": "Okay, let's order.",
 "gap_after": 0.5,
-"t": 214.92
+"t": 220.65
 },
 {
 "txt": "I'm not cooking today.",
 "gap_after": 0.5,
-"t": 217.59
+"t": 223.4
 },
 {
 "txt": "I'm being honest with you.",
 "gap_after": 1.0,
-"t": 219.17
+"t": 225.06
 },
 {
 "txt": "So, while we wait, can I ask you something?",
 "gap_after": 0.5,
-"t": 221.36
+"t": 227.32
 },
 {
 "txt": "Do you ever feel like everybody else has their life figured out except you?",
 "gap_after": 0.5,
-"t": 224.71
+"t": 230.75
 },
 {
 "txt": "Because sometimes I scroll on my phone, and it's all success, success, success.",
 "gap_after": 0.5,
-"t": 229.72
+"t": 235.84
 },
 {
 "txt": "New car.",
 "gap_after": 0.5,
-"t": 236.27
+"t": 242.47
 },
 {
 "txt": "New house.",
 "gap_after": 0.5,
-"t": 237.64
+"t": 243.91
 },
 {
 "txt": "Vacation in Dubai.",
 "gap_after": 0.5,
-"t": 238.98
+"t": 245.34
 },
 {
 "txt": "Another person just got engaged.",
 "gap_after": 0.5,
-"t": 240.63
+"t": 247.06
 },
 {
 "txt": "And I'm sitting there in my old T-shirt, eating crackers, thinking, \"Am I behind?\"",
 "gap_after": 1.0,
-"t": 243.56
+"t": 250.07
 },
 {
 "txt": "Nobody posts, \"Today I cried in the bathroom at work,\" or \"I checked my bank account and closed the app immediately.\"",
 "gap_after": 1.0,
-"t": 250.18
+"t": 256.77
 },
 {
 "txt": "We only see the highlights.",
 "gap_after": 1.0,
-"t": 259.54
+"t": 266.21
 },
 {
 "txt": "What I've been trying to do is focus on my own lane.",
 "gap_after": 0.5,
-"t": 261.98
+"t": 268.72
 },
 {
 "txt": "If I'm a little bit better than I was last month, that's a win.",
 "gap_after": 1.0,
-"t": 265.81
+"t": 272.63
 },
 {
 "txt": "It's not exciting, but it adds up.",
 "gap_after": 1.0,
-"t": 270.64
+"t": 277.54
 },
 {
 "txt": "You know who taught me that?",
 "gap_after": 0.5,
-"t": 273.95
+"t": 280.93
 },
 {
 "txt": "My grandfather.",
 "gap_after": 0.5,
-"t": 275.54
+"t": 282.59
 },
 {
 "txt": "He'd say it every time I was impatient about anything.",
 "gap_after": 0.5,
-"t": 277.01
+"t": 284.15
 },
 {
 "txt": "Exams, money, girls, everything.",
 "gap_after": 0.5,
-"t": 281.36
+"t": 288.57
 },
 {
 "txt": "At the time, it annoyed me.",
 "gap_after": 1.0,
-"t": 285.13
+"t": 292.42
 },
 {
 "txt": "Now I think he was the smartest man I ever knew.",
 "gap_after": 1.0,
-"t": 288.06
+"t": 295.42
 },
 {
 "txt": "He had this habit.",
 "gap_after": 0.5,
-"t": 292.95
+"t": 300.39
 },
 {
 "txt": "Every morning, at exactly five o'clock, he'd sit outside with his tea and just watch the street wake up.",
 "gap_after": 0.5,
-"t": 294.69
+"t": 302.21
 },
 {
 "txt": "No phone, no radio.",
 "gap_after": 0.5,
-"t": 301.59
+"t": 309.18
 },
 {
 "txt": "Just quiet.",
 "gap_after": 0.5,
-"t": 303.86
+"t": 311.53
 },
 {
 "txt": "I asked him once, \"Grandpa, what are you doing out here?\"",
 "gap_after": 1.0,
-"t": 305.21
+"t": 312.96
 },
 {
 "txt": "And he said, \"I'm listening to the day before it starts talking.\"",
 "gap_after": 1.0,
-"t": 309.64
+"t": 317.47
 },
 {
 "txt": "I didn't understand it then.",
 "gap_after": 1.0,
-"t": 316.28
+"t": 324.19
 },
 {
 "txt": "I think I understand it a little better now.",
 "gap_after": 1.0,
-"t": 318.89
+"t": 326.88
 },
 {
 "txt": "Hmm.",
 "gap_after": 0.5,
-"t": 322.67
+"t": 330.73
 },
 {
 "txt": "Sorry, I got a bit deep there.",
 "gap_after": 0.5,
-"t": 323.68
+"t": 331.82
 },
 {
 "txt": "Let's lighten it up.",
 "gap_after": 0.5,
-"t": 326.03
+"t": 334.25
 },
 {
 "txt": "Did you watch the match on Saturday?",
 "gap_after": 1.0,
-"t": 327.56
+"t": 335.86
 },
 {
 "txt": "Come on!",
 "gap_after": 0.5,
-"t": 330.14
+"t": 338.51
 },
 {
 "txt": "You didn't watch it?",
 "gap_after": 0.5,
-"t": 331.59
+"t": 340.05
 },
 {
 "txt": "It was unbelievable.",
 "gap_after": 0.5,
-"t": 333.31
+"t": 341.84
 },
 {
 "txt": "Two goals down at halftime, and everybody had given up.",
 "gap_after": 0.5,
-"t": 335.64
+"t": 344.24
 },
 {
 "txt": "People were leaving the stadium.",
 "gap_after": 0.5,
-"t": 339.75
+"t": 348.44
 },
 {
 "txt": "Then in the second half, they came back.",
 "gap_after": 0.5,
-"t": 341.73
+"t": 350.49
 },
 {
 "txt": "One goal in the fifty-eighth minute, another in the seventy-fourth, and then, in the last minute of extra time, the winner!",
 "gap_after": 0.5,
-"t": 345.11
+"t": 353.95
 },
 {
 "txt": "I jumped so high, I nearly hit the ceiling fan.",
 "gap_after": 0.5,
-"t": 354.1
+"t": 363.01
 },
 {
 "txt": "My neighbour knocked on my door to check if I was okay.",
 "gap_after": 1.0,
-"t": 358.23
+"t": 367.23
 },
 {
 "txt": "Next time, we're watching together.",
 "gap_after": 0.5,
-"t": 362.37
+"t": 371.45
 },
 {
 "txt": "No excuses.",
 "gap_after": 1.0,
-"t": 365.44
+"t": 374.59
 },
 {
 "txt": "Oh, and guess what.",
 "gap_after": 0.5,
-"t": 367.74
+"t": 376.97
 },
 {
 "txt": "I finally started that project I kept talking about.",
 "gap_after": 0.5,
-"t": 369.72
+"t": 379.03
 },
 {
 "txt": "The one with the videos.",
 "gap_after": 0.5,
-"t": 373.38
+"t": 382.77
 },
 {
 "txt": "Yes!",
 "gap_after": 0.5,
-"t": 375.74
+"t": 385.2
 },
 {
 "txt": "I actually did it.",
 "gap_after": 0.5,
-"t": 377.03
+"t": 386.57
 },
 {
 "txt": "I've posted about twelve so far.",
 "gap_after": 0.5,
-"t": 378.93
+"t": 388.55
 },
 {
 "txt": "Some of them did well, some of them, let's just say, my mum watched them.",
 "gap_after": 0.5,
-"t": 381.58
+"t": 391.28
 },
 {
 "txt": "But I'm learning.",
 "gap_after": 0.5,
-"t": 387.81
+"t": 397.58
 },
 {
 "txt": "Lighting, sound, editing, all of it.",
 "gap_after": 0.5,
-"t": 389.28
+"t": 399.14
 },
 {
 "txt": "It's like learning a new language.",
 "gap_after": 1.0,
-"t": 393.09
+"t": 403.02
 },
 {
 "txt": "It was hitting \"publish\" the first time.",
 "gap_after": 0.5,
-"t": 396.28
+"t": 406.29
 },
 {
 "txt": "My finger was just hovering over the button, and my brain was saying, \"What if people laugh?",
 "gap_after": 0.5,
-"t": 399.58
+"t": 409.66
 },
 {
 "txt": "What if nobody watches?\"",
 "gap_after": 0.5,
-"t": 405.94
+"t": 416.1
 },
 {
 "txt": "And then I thought, \"So what?\"",
 "gap_after": 1.0,
-"t": 407.72
+"t": 417.96
 },
 {
 "txt": "And I pressed it.",
 "gap_after": 1.0,
-"t": 410.56
+"t": 420.88
 },
 {
 "txt": "What's something you've been wanting to start, but haven't yet?",
 "gap_after": 0.5,
-"t": 412.38
+"t": 422.77
 },
 {
 "txt": "Come on, everybody has one.",
 "gap_after": 0.5,
-"t": 415.83
+"t": 426.31
 },
 {
 "txt": "Tell me.",
 "gap_after": 1.0,
-"t": 418.17
+"t": 428.72
 },
 {
 "txt": "Really?",
 "gap_after": 0.5,
-"t": 419.71
+"t": 430.34
 },
 {
 "txt": "That's a great idea.",
 "gap_after": 0.5,
-"t": 420.79
+"t": 431.5
 },
 {
 "txt": "Why haven't you started?",
 "gap_after": 1.0,
-"t": 422.66
+"t": 433.44
 },
 {
 "txt": "Listen to me.",
 "gap_after": 1.0,
-"t": 424.93
+"t": 435.8
 },
 {
 "txt": "Waiting for the perfect time is a trap.",
 "gap_after": 1.0,
-"t": 426.9
+"t": 437.84
 },
 {
 "txt": "There's just now, and later, and later usually turns into never.",
 "gap_after": 1.0,
-"t": 430.67
+"t": 441.68
 },
 {
 "txt": "Start small.",
 "gap_after": 1.0,
-"t": 436.18
+"t": 447.28
 },
 {
 "txt": "Start ugly.",
 "gap_after": 1.0,
-"t": 438.88
+"t": 450.05
 },
 {
 "txt": "Just start.",
 "gap_after": 1.0,
-"t": 441.24
+"t": 452.49
 },
 {
 "txt": "You can fix it as you go.",
 "gap_after": 1.0,
-"t": 443.05
+"t": 454.38
 },
 {
 "txt": "I'll check on you next month.",
 "gap_after": 0.5,
-"t": 445.68
+"t": 457.08
 },
 {
 "txt": "I'm serious.",
 "gap_after": 0.5,
-"t": 447.63
+"t": 459.12
 },
 {
 "txt": "I'll call you on the fifteenth and ask, \"So, did you start?\"",
 "gap_after": 0.5,
-"t": 449.07
+"t": 460.63
 },
 {
 "txt": "And you better have an answer.",
 "gap_after": 1.0,
-"t": 453.43
+"t": 465.07
 },
 {
 "txt": "Ah, I think that's the food.",
 "gap_after": 0.5,
-"t": 455.87
+"t": 467.59
 },
 {
 "txt": "Hold on.",
 "gap_after": 1.0,
-"t": 457.96
+"t": 469.75
 },
 {
 "txt": "Okay, it smells amazing.",
 "gap_after": 0.5,
-"t": 459.41
+"t": 471.29
 },
 {
 "txt": "Let's eat before it gets cold.",
 "gap_after": 1.0,
-"t": 462.73
+"t": 474.68
 },
 {
 "txt": "You know, this is nice.",
 "gap_after": 1.0,
-"t": 465.33
+"t": 477.35
 },
 {
 "txt": "Just sitting, talking, no rush.",
 "gap_after": 1.0,
-"t": 469.27
+"t": 481.38
 },
 {
 "txt": "We don't do this enough.",
 "gap_after": 1.0,
-"t": 473.14
+"t": 485.32
 },
 {
 "txt": "Everybody's always busy, always running somewhere.",
 "gap_after": 1.0,
-"t": 475.29
+"t": 487.55
 },
 {
 "txt": "But this right here, good food, good company, a real conversation, this is what life is about.",
 "gap_after": 1.5,
-"t": 479.75
+"t": 492.09
 },
 {
 "txt": "Thank you for coming today.",
 "gap_after": 1.0,
-"t": 488.69
+"t": 501.1
 },
 {
 "txt": "Really.",
 "gap_after": 1.0,
-"t": 491.2
+"t": 503.69
 },
 {
 "txt": "Let's not wait another year, okay?",
 "gap_after": 1.5,
-"t": 492.86
+"t": 505.43
 },
 {
 "txt": "Same time next month?",
 "gap_after": 1.0,
-"t": 496.41
+"t": 509.06
 },
 {
 "txt": "Deal.",
 "gap_after": 0,
-"t": 498.81
+"t": 511.53
 }
 ]
