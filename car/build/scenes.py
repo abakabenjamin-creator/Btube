@@ -136,6 +136,10 @@ vc(112, [T('$767', a0(112), 430, 560, 130, fam=POP, color=RED), T('+', a0(112) +
          T('=', a0(112) + 0.8, 1120, 555, 100), T('$1,534', wt(112, 'fifteen'), 1440, 560, 150, fam=POP, color=RED), T('every month · just car payments', wt(112, 'month'), 960, 760, 54, color=WHITE)])
 ov(wt(131, 'when'), a1(131), [GT('Loan paid off  ✓', wt(131, 'last'), 960, 900, 60)])
 receipt(159, 'sp500', a0(159), a1(159), 'The Motley Fool · S&P 500 average real return 1928–2025: 6.64% a year')
+# ---------- WHAT TO DO: Monk 1 clipboard checklist
+vc(138, [dict(type='clipboard', at=a0(138), x=560, y=110, w=800, h=880, title='BEFORE YOU SIGN',
+              lines=[dict(s='1. Your own mechanic', at=a0(138) + 0.1), dict(s='2. Insurance price', at=wt(138, 'insurance'), color='#D3161C'),
+                     dict(s='3. Total, not monthly', at=wt(138, 'not'))])])
 # ---------- REVEAL
 ov(wt(152, 'sixty'), a1(152), [GT('65', wt(152, 'sixty'), 960, 880, 110)])
 gy2 = [36000 * 1.07 ** k for k in range(0, 38, 3)]; gy2 = [g / gy2[-1] * 280000 for g in gy2]
