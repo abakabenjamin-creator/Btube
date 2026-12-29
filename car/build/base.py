@@ -23,7 +23,7 @@ for o in SH:
         segs.append(dict(kind=o['ang'], t0=a, t1=b, move=mv))
 d = f'{ROOT}/work/base'; os.makedirs(d, exist_ok=True); lst = []
 enc = ['-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-an']
-LOOK = 'eq=contrast=1.04:saturation=1.0:gamma=0.98'   # presenter: gentle contrast, keep skin natural
+LOOK = 'null'  # Main Monk look already in the footage;   # presenter: gentle contrast, keep skin natural
 GRADE = 'eq=contrast=1.07:saturation=0.95:brightness=-0.03,colorbalance=rs=-0.02:bs=0.03:rh=0.05:gh=0.015:bh=-0.04'
 f_prev = 0
 for i, s in enumerate(segs):
@@ -40,7 +40,7 @@ for i, s in enumerate(segs):
               f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',{GRADE}")
         cmd = ['-stream_loop', '-1', '-ss', '0.3', '-i', f"{ROOT}/clips/{s['id']}.mp4"]
     else:
-        src = f"{ROOT}/renders/{'side' if s['kind'] == 'S' else 'front'}.mp4"
+        src = f"{ROOT}/work/look/{'side' if s['kind'] == 'S' else 'front'}_look.mp4"   # Main Monk presenter look (look2.py)
         u = f"clip(t/{D:.3f}\\,0\\,1)"; e = f"(3*pow({u}\\,2)-2*pow({u}\\,3))"
         if s['kind'] == 'FC': Z, cx, cy = '1.3', 940, 280
         elif s['kind'] == 'F' and s['move'] == 'in': Z, cx, cy = f"(1+0.06*{e})", 940, 330
