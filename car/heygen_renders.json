@@ -1,0 +1,7 @@
+{
+  "audio_asset_id": "0fdabaec2f154e7f9d5cc7780adc5339",
+  "audio_file": "car/voice/RichFreedom_Car_voice.mp3",
+  "front": {"look": "Benjamin Abaka -- 76", "avatar_id": "4e80b49a77ea4c22934e14d663407bd2", "video_id": "f52dd6e9e44d4c87b3660014bc2386b0"},
+  "side":  {"look": "Benjamin Abaka -- 77", "avatar_id": "3f38263c37c44704921dfde280ced380", "video_id": "6ac64970acc02898b6df05524a8d8dba"},
+  "settings": {"engine": "Avatar 6 Turbo (default)", "resolution": "1080p", "aspect": "16:9", "motion_expressiveness": "less"}
+}
