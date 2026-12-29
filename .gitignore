@@ -25,3 +25,5 @@ catchup/real1/*.mp3
 catchup/real1b/*.wav
 catchup/real1b/*.mp3
 __pycache__/
+car/voice/*.wav
+car/voice/*.mp3
