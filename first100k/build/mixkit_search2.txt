@@ -40,3 +40,31 @@
 40186 | person picking groceries from a car
 40174 | woman picking groceries from her car
 40177 | woman with face mask walking with groceries
+## supermarket (24)
+49137 | young woman looking for discounts at the supermarket
+49350 | man chooses products from supermarket refrigerators
+25438 | browsing items in a supermarket
+49349 | girl chooses products from the supermarket refrigerators
+14991 | adding food to a shopping cart
+33476 | woman buying tomatoes in the market
+49289 | young dad choosing and buying diapers at the supermmarket
+40176 | woman picking up groceries after shopping
+4452 | tokyos busy outdoor market
+32465 | fruit store in a market
+48129 | overview of the variety of vegetables in a supermarket
+40186 | person picking groceries from a car
+40175 | woman taking her shopping bags from a car
+40174 | woman picking groceries from her car
+4178 | big bazaar timelapse
+40177 | woman with face mask walking with groceries
+48128 | variety of vegetables and fruits on a supermarket shelves
+31969 | fruits with price tags in the supermarket trays
+5154 | person disinfecting a bridge
+32472 | raw fresh meat in a supermarket
+33513 | pregnant woman buying fresh oranges at the market
+49343 | young man is looking for ping pong equipment at the
+49358 | girl looking for a bread toaster in the supermarket
+31959 | chopped pieces of cheese in the counter
+## shopping list (0)
+## smartphone repair (0)
+## fixing phone (0)
