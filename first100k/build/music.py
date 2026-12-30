@@ -1,0 +1,54 @@
+"""Soundtrack: one music cue per story section (crossfaded), ducked under the voice,
+plus SFX: soft whoosh on every card entrance, cash chime on the big money reveals, stamp on PAID OFF.
+Writes work/mix.wav (voice + music + sfx)."""
+import json, subprocess
+C = '/home/user/Btube/first100k/'; M = C + 'assets/music/'
+S = json.load(open(C + 'build/shots_timed.json')); D = S[-1]['c1']
+sec = []
+for o in S:
+    if not sec or o['sec'] != sec[-1][0]: sec.append([o['sec'], o['c0']])
+start = {k: t for k, t in sec}
+# section -> cue, gain (dB, before ducking). Mood follows the story.
+CUES = [('HOOK', 'hook', 8), ('STORY', 'story', -2), ('1 PAYMENT', 'explain1', -3), ('2 INTEREST', 'explain2', -4),
+        ('3 INSURANCE', 'explain1', -3), ('4 VALUE', 'caution', 2), ('OBJECTION', 'explain2', -5), ('MATH', 'explain2', -4),
+        ('HOUSEHOLD', 'household', -3), ('WHAT TO DO', 'hope', -3), ('REVEAL', 'reveal', -2), ('CLOSE', 'close', -1)]
+XF = 1.5
+ins, fl = [], []
+for i, (k, cue, g) in enumerate(CUES):
+    t0 = start[k]; t1 = start[CUES[i + 1][0]] if i + 1 < len(CUES) else D
+    a = max(0, t0 - XF / 2); b = min(D, t1 + XF / 2); L = b - a
+    ins += ['-stream_loop', '-1', '-i', M + cue + '.wav']; j = len(ins) // 4 - 1
+    fo = 4.0 if i == len(CUES) - 1 else XF
+    fl.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{L:.3f},asetpts=PTS-STARTPTS,'
+              f'volume={g}dB,afade=t=in:d={XF}:curve=qsin,afade=t=out:st={L - fo:.3f}:d={fo}:curve=qsin,adelay={int(a * 1000)}:all=1[m{i}]')
+n = len(CUES)
+fl.append(''.join(f'[m{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0,atrim=0:{D:.3f},volume=-9dB[mus]')
+# SFX
+sc = json.load(open(C + 'build/scenes.json'))
+def wt(n, w):
+    o = next(x for x in S if x['n'] == n); W = json.load(open(C + 'build/words.json'))
+    return next(x['s'] for x in W if x['s'] >= o['t0'] - 0.1 and x['w'].strip().lower().startswith(w))
+hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']]
+for n, w in [(1, '45'), (44, '55'), (61, 'add'), (101, '30'), (157, '280'), (163, 'seven')]:
+    hits.append((wt(n, w) - 0.05, 'cash', -17))
+hits.append((wt(99, 'paid'), 'stamp', -12))
+base = len(ins) // 4
+for f in ('whoosh', 'cash', 'stamp'): ins += ['-i', M + f'sfx_{f}.mp3']
+fx = {'whoosh': base, 'cash': base + 1, 'stamp': base + 2}
+cnt = {k: sum(1 for h in hits if h[1] == k) for k in fx}
+for k, j in fx.items(): fl.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,asplit={cnt[k]}' + ''.join(f'[{k}{q}]' for q in range(cnt[k])))
+used = {k: 0 for k in fx}; tags = []
+for i, (t, k, g) in enumerate(hits):
+    q = used[k]; used[k] += 1
+    fl.append(f'[{k}{q}]volume={g}dB,adelay={int(max(0, t) * 1000)}:all=1[h{i}]'); tags.append(f'[h{i}]')
+fl.append(''.join(tags) + f'amix=inputs={len(tags)}:normalize=0,atrim=0:{D:.3f}[sfx]')
+# voice, sidechain-duck the music under it
+v = len(ins) // 2  # placeholder (index computed below)
+ins += ['-i', C + 'voice/First100K_voice.wav']; vi = base + 3
+fl.append(f'[{vi}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][vk]')
+fl.append('[mus][vk]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=450:makeup=1[duck]')
+fl.append('[duck]asplit=2[duck1][duckm]')
+fl.append('[v][duck1][sfx]amix=inputs=3:normalize=0,alimiter=limit=0.95[out]')
+cmd = ['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', '-c:a', 'pcm_s16le', C + 'work/mix.wav', '-map', '[duckm]', '-ac', '1', '-ar', '16000', C + 'work/bed.wav']
+subprocess.run(cmd, check=True)
+print('mix ok', len(hits), 'sfx')

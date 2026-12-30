@@ -36,3 +36,14 @@ car/build/transcribe.log
 car/work/
 car/build/*.log
 car/assets/music/*.wav
+first100k/voice/*.wav
+first100k/voice/*.mp3
+first100k/preview/
+first100k/node_modules
+first100k/clips/
+first100k/renders/
+first100k/out/
+first100k/build/transcribe.log
+first100k/work/
+first100k/build/*.log
+first100k/assets/music/*.wav
