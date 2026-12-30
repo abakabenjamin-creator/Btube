@@ -201,7 +201,8 @@ for n, o in S.items():
 # subscribe + bell prompt (~2 min in, on a front presenter shot) and the disclaimer (early, over the opening)
 BELL = round(a0(36) + 0.5, 2)
 DISCLAIMER = dict(t0=round(a0(2) + 0.2, 2), t1=round(a0(2) + 7.2, 2), str='Disclaimer: this video is for education and entertainment only and is not financial advice. The numbers are examples, returns are not guaranteed, and past results do not predict future ones. Do your own research or talk to a licensed financial professional before you invest.')
+ENDCARD = dict(t0=round(S[max(S)]['c1'], 2), dur=8.0)   # owner's Subscribe or Follow card, full screen, after the last line
 json.dump(dict(duration=S[max(S)]['c1'], images=images, cards=sorted(cards, key=lambda c: c['t0']), overlays=overlays, captions=[], thoughts=thoughts, fadeout=None,
-               bell=BELL, disclaimer=DISCLAIMER),
+               bell=BELL, disclaimer=DISCLAIMER, endcard=ENDCARD),
           open(f'{ROOT}/build/scenes.json', 'w'))
 print(len(cards), 'cards', len(overlays), 'overlays')

@@ -4,6 +4,7 @@ Writes work/mix.wav (voice + music + sfx)."""
 import json, subprocess
 C = '/home/user/Btube/first100k/'; M = C + 'assets/music/'
 S = json.load(open(C + 'build/shots_timed.json')); D = S[-1]['c1']
+EC = json.load(open(C + 'build/scenes.json')).get('endcard'); D += EC['dur'] if EC else 0   # music plays out under the end card
 sec = []
 for o in S:
     if not sec or o['sec'] != sec[-1][0]: sec.append([o['sec'], o['c0']])
@@ -28,7 +29,7 @@ sc = json.load(open(C + 'build/scenes.json'))
 def wt(n, w):
     o = next(x for x in S if x['n'] == n); W = json.load(open(C + 'build/words.json'))
     return next(x['s'] for x in W if x['s'] >= o['t0'] - 0.1 and x['w'].strip().lower().startswith(w))
-hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']]
+hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']] + ([(EC['t0'], 'whoosh', -13)] if EC else [])
 for n, w in [(3, 'thirty'), (72, 'crosses'), (116, 'two'), (136, 'six')]:
     hits.append((wt(n, w) - 0.05, 'cash', -17))
 hits.append((wt(72, 'eleven'), 'stamp', -12))   # the 100k is reached
@@ -49,7 +50,7 @@ fl.append(''.join(tags) + f'amix=inputs={len(tags)}:normalize=0,atrim=0:{D:.3f}[
 v = len(ins) // 2  # placeholder (index computed below)
 import os; VB = C + 'voice/First100K_voice_bleeped.wav'   # bleeped voice only exists when the script has curse words (censor.py)
 ins += ['-i', VB if os.path.exists(VB) else C + 'voice/First100K_voice.wav']; vi = base + len(names)
-fl.append(f'[{vi}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][vk]')
+fl.append(f'[{vi}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={D:.3f},asplit=2[v][vk]')
 fl.append('[mus][vk]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=450:makeup=1[duck]')
 fl.append('[duck]asplit=2[duck1][duckm]')
 fl.append('[v][duck1][sfx]amix=inputs=3:normalize=0,alimiter=limit=0.95[out]')

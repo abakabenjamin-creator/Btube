@@ -432,28 +432,18 @@ function drawBrand(a) {
   // subscribe + bell prompt (S.bell = start time): hand cursor taps Subscribe, then the bell, ~4.4 s, then back to normal
   const u = S && S.bell != null ? (typeof T_NOW === 'number' ? T_NOW : 0) - S.bell : -1, on = u >= 0 && u < 4.6;
   const grow = on ? ease(prog(u, 0, 0.45)) * (1 - ease(prog(u, 4.0, 0.5))) : 0, k = 1 + 0.4 * grow, subd = on && u >= 1.05 && u < 4.25;
-  // owner's channel badge (16:9 version of his "Subscribe or Follow / @Abakasika" card), always on screen, top-right
-  const bw = 372, bh = 112, bx0 = 1880 - bw, by0 = 30;
+  const bx0 = 1640, by0 = 40, bw = 244, bh = 62;
   g.save(); g.translate(bx0 + bw, by0); g.scale(k, k); g.translate(-(bx0 + bw), -by0);
   const tap1 = on ? Math.max(0, 1 - Math.abs(u - 1.05) / 0.12) : 0; const pk = 1 - 0.07 * tap1;
   g.save(); g.translate(bx0 + bw / 2, by0 + bh / 2); g.scale(pk, pk); g.translate(-(bx0 + bw / 2), -(by0 + bh / 2));
-  const bx = bx0, by = by0;
-  g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 22; g.shadowOffsetY = 6; rr(bx, by, bw, bh, 22);
-  if (subd) g.fillStyle = '#3A3A3E'; else { const gr = g.createLinearGradient(0, by, 0, by + bh); gr.addColorStop(0, '#F5150F'); gr.addColorStop(1, '#C40B08'); g.fillStyle = gr; }
-  g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.25)'; g.stroke();
-  const tsh = () => { g.shadowColor = 'rgba(70,0,0,0.75)'; g.shadowBlur = 6; g.shadowOffsetX = 2; g.shadowOffsetY = 3; };
-  const tsoff = () => { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0; };
-  g.letterSpacing = '0px'; g.font = 'italic 700 31px "Poppins", sans-serif'; g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
-  tsh(); g.fillText(subd ? 'Subscribed  ✓' : 'Subscribe or Follow', bx + bw / 2, by + 44); tsoff();
-  // YouTube logo + handle
-  font(44, 800, 'pop'); const hw = g.measureText('@Abakasika').width, lw = 58, lh = 41, gap = 12, x0 = bx + (bw - (lw + gap + hw)) / 2, ly = by + 56;
-  g.shadowColor = 'rgba(60,0,0,0.7)'; g.shadowBlur = 8; g.shadowOffsetY = 3; rr(x0, ly, lw, lh, 11); g.fillStyle = subd ? '#FF0000' : '#E00B07'; g.fill(); tsoff();
-  g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.stroke();
-  g.beginPath(); g.moveTo(x0 + 23, ly + 11); g.lineTo(x0 + 23, ly + 30); g.lineTo(x0 + 39, ly + 20.5); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill();
-  g.textAlign = 'left'; tsh(); g.fillText('@Abakasika', x0 + lw + gap, ly + 36); tsoff();
+  const bx = bx0, by = by0; rr(bx, by, bw, bh, bh / 2); g.fillStyle = subd ? '#3A3A3E' : C.red; g.fill();
+  if (subd) { font(32, 700, 'inter'); g.fillStyle = 'rgba(255,255,255,0.9)'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('Subscribed', bx + bw / 2, by + bh / 2 + 1); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+  else { rr(bx + 20, by + 16, 42, 30, 9); g.fillStyle = '#FFFFFF'; g.fill();
+    g.beginPath(); g.moveTo(bx + 36, by + 23); g.lineTo(bx + 36, by + 39); g.lineTo(bx + 50, by + 31); g.closePath(); g.fillStyle = C.red; g.fill();
+    font(34, 700, 'inter'); g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.fillText('Subscribe', bx + 74, by + bh / 2 + 1); g.textBaseline = 'alphabetic'; }
   g.restore();
   if (on) {   // bell button left of Subscribe
-    const bp = ease(prog(u, 1.3, 0.3)) * (1 - ease(prog(u, 4.0, 0.35))), cx = bx0 - 50, cy = by0 + bh / 2;
+    const bp = ease(prog(u, 1.3, 0.3)) * (1 - ease(prog(u, 4.0, 0.35))), cx = bx0 - 48, cy = by0 + bh / 2;
     if (bp > 0) { const ring = u >= 2.35, tap2 = Math.max(0, 1 - Math.abs(u - 2.35) / 0.12);
       g.save(); g.globalAlpha = a * bp; g.translate(cx, cy); g.scale(bp * (1 - 0.08 * tap2), bp * (1 - 0.08 * tap2));
       g.beginPath(); g.arc(0, 0, 31, 0, 7); g.fillStyle = ring ? C.white : '#3A3A3E'; g.fill();
@@ -467,9 +457,8 @@ function drawBrand(a) {
       g.restore(); }
     // hand cursor: glides in, taps Subscribe (1.05 s), moves to the bell, taps it (2.35 s), leaves
     const P = (t0, d) => ease(prog(u, t0, d));
-    const tx = bx0 + bw * 0.62, ty = by0 + bh * 0.55;
-    let x = 1500 + (tx - 1500) * P(0.35, 0.6), y = 360 + (ty - 360) * P(0.35, 0.6);
-    x += (cx + 6 - tx) * P(1.55, 0.6); y += (cy + 12 - ty) * P(1.55, 0.6);
+    let x = 1500 + (bx0 + 150 - 1500) * P(0.35, 0.6), y = 330 + (by0 + 44 - 330) * P(0.35, 0.6);
+    x += (cx + 6 - (bx0 + 150)) * P(1.55, 0.6); y += (cy + 12 - (by0 + 44)) * P(1.55, 0.6);
     x += 260 * P(3.1, 0.6); y += 380 * P(3.1, 0.6);
     const ca = Math.min(ease(prog(u, 0.3, 0.25)), 1 - ease(prog(u, 3.2, 0.45)));
     if (ca > 0) { const press = Math.max(tap1, Math.max(0, 1 - Math.abs(u - 2.35) / 0.12));
@@ -515,8 +504,33 @@ function composite(card, t) {
   }
   g.drawImage(oc, 0, 0, W, H); g.restore();
 }
+// End card (owner's "Subscribe or Follow / @Abakasika" card, 16:9): full screen after the last line, S.endcard = {t0, dur}
+function drawEndcard(t) {
+  const E = S.endcard, u = t - E.t0, p = ease(prog(u, 0, 0.6)), z = 1.0 + 0.035 * Math.min(1, u / E.dur);
+  const rg = g.createRadialGradient(W / 2, H * 0.48, 80, W / 2, H * 0.5, 1150); rg.addColorStop(0, '#FA1208'); rg.addColorStop(0.6, '#E00C06'); rg.addColorStop(1, '#8E0603');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  const sh = (b, y) => { g.shadowColor = 'rgba(60,0,0,0.75)'; g.shadowBlur = b; g.shadowOffsetX = y * 0.6; g.shadowOffsetY = y; };
+  const off = () => { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0; };
+  g.letterSpacing = '0px'; g.textBaseline = 'alphabetic';
+  // line 1 rises in
+  g.globalAlpha = p; g.font = 'italic 700 96px "Poppins", sans-serif'; g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
+  sh(14, 7); g.fillText('Subscribe or Follow', W / 2, 470 + (1 - p) * 40); off();
+  // line 2: YouTube logo + handle, a beat later
+  const q = ease(prog(u, 0.35, 0.6)); g.globalAlpha = q;
+  g.font = '800 128px "Poppins", sans-serif'; const hw = g.measureText('@Abakasika').width, lw = 172, lh = 120, gap = 34, x0 = (W - (lw + gap + hw)) / 2, ly = 520 + (1 - q) * 40;
+  sh(22, 9); rr(x0, ly, lw, lh, 30); g.fillStyle = '#E80C07'; g.fill(); off();
+  g.lineWidth = 4; g.strokeStyle = 'rgba(120,0,0,0.6)'; g.stroke();
+  const pp = 1 + 0.06 * Math.max(0, Math.sin((u - 1.2) * 4)) * (u > 1.2 && u < 2.0 ? 1 : 0);
+  g.save(); g.translate(x0 + lw / 2, ly + lh / 2); g.scale(pp, pp);
+  g.beginPath(); g.moveTo(-18, -30); g.lineTo(-18, 30); g.lineTo(34, 0); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); g.restore();
+  g.textAlign = 'left'; g.fillStyle = '#FFFFFF'; sh(18, 9); g.fillText('@Abakasika', x0 + lw + gap, ly + 104); off();
+  g.restore(); g.globalAlpha = 1; g.textAlign = 'left';
+  if (u < 0.5) { g.globalAlpha = 1 - ease(prog(u, 0, 0.5)); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+}
 function drawAt(t) {
   T_NOW = t;
+  if (S.endcard && t >= S.endcard.t0) { G0.setTransform(SC, 0, 0, SC, 0, 0); g = G0; g.clearRect(0, 0, W, H); drawEndcard(t); return; }
   G0.setTransform(SC, 0, 0, SC, 0, 0); OG.setTransform(SC, 0, 0, SC, 0, 0);
   g.clearRect(0, 0, W, H);
   const card = cardAt(t);

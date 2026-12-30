@@ -11,6 +11,12 @@ for i in $(seq 0 $((N-1))); do
 done
 wait
 for i in $(seq 0 $((N-1))); do echo "file '$PWD/work/comp/part_$i.mp4'"; done > work/comp/list.txt
+# end card (owner's Subscribe or Follow card), full screen after the last line
+EC=$(python3 -c "import json;e=json.load(open('build/scenes.json')).get('endcard');print(f\"{e['t0']} {e['t0']+e['dur']}\" if e else '')")
+if [ -n "$EC" ]; then set -- $EC
+  node build/render.js pipe $1 $2 25 2> work/comp/render_end.log | ffmpeg -v error -y -f lavfi -i color=black:s=1920x1080:r=25 -f image2pipe -framerate 25 -i - \
+    -filter_complex "[0:v][1:v]overlay=format=auto:shortest=1,format=yuv420p" -c:v libx264 -preset medium -crf 17 -r 25 -an work/comp/part_end.mp4
+  echo "file '$PWD/work/comp/part_end.mp4'" >> work/comp/list.txt; fi
 ffmpeg -v error -y -f concat -safe 0 -i work/comp/list.txt -c copy work/comp/video.mp4
 ffmpeg -v error -y -i work/comp/video.mp4 -i work/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest out/First100K_1080p.mp4
 ls -la out
