@@ -195,3 +195,130 @@
 12148 | dentist getting ready for work
 4754 | playful boy in consultation with the dentist
 12143 | dental cleaning to patient
+## refrigerator (15)
+40518 | pov inside a fridge
+21338 | refrigerator full of fruits and vegetables
+10337 | storing a pot in a fridge viewed from the inside
+8830 | timelapse of man putting groceries in fridge
+47254 | boy and sister open the refrigerator to take two oranges
+4930 | cans and bottles in a fridge detail view
+49349 | girl chooses products from the supermarket refrigerators
+49350 | man chooses products from supermarket refrigerators
+47255 | teenager opens refrigerator to get a bar of butter
+40525 | inside view of a fridge when a man takes a
+21818 | opening a store refrigerator door
+8829 | timelapse of man taking groceries from fridge
+4589 | young woman preparing a smoothie in a kitchen
+545 | woman setting the table
+901 | green juice in blender
+## sticky note (7)
+9124 | creative woman writing ideas on sticky notes for marketing project
+8813 | young team brainstorms ideas with sticky notes
+5607 | cowoworkers look through ideas on sticky notes
+50112 | student hand takes a stiky note to paste it on
+100313 | person working on a laptop in a colorful room
+101538 | hand using mouse and typing
+100325 | person talking on a phone looking concerned
+## coupons (0)
+## scissors cutting paper (0)
+## barber (24)
+43242 | close up of a barber working
+43241 | barber begins to cut the hair of his client
+40127 | barber outlining a mans hair with a machine
+43243 | close up of a man getting a haircut
+43244 | barber spraying his clients hair
+363 | barber pole
+43240 | barber putting on cape for haircut
+40128 | barber passing the cutting machine over the neck of a
+271 | barber equipment
+43233 | barber showing the haircut to his client
+40122 | outlining a mans beard in a barbershop
+43225 | a man getting a beard trim
+43222 | barber cutting the hair of a bearded man
+47576 | man relaxing in a chair at the barbers
+43232 | barber cutting hair with scissors and comb
+43231 | hairdressing equipment
+357 | barber cutting hair
+43235 | barber combing his male client
+43238 | barber combing his clients hair
+40123 | barber cleaning a clients beard
+43236 | male barber chairs
+40126 | hairdresser and his client during a haircut
+43227 | barber cutting a mans beard
+43223 | barber working in his barbershop with a client
+## cleaning house (24)
+43392 | woman dancing happily when cleaning her house
+43373 | cleaning the house dancing with music
+43376 | young woman cleaning her house happily
+8722 | mother and daughter cleaning their house
+43393 | woman dancing while cleaning her house
+43380 | girl cleaning her house while dancing happily
+21380 | woman cleaning her house in detail
+43377 | young woman cleaning her house dancing happily
+8723 | hi five between mother and daughter for cleaning their house
+43379 | woman cleaning her house dancing happy
+43369 | woman cleaning her house dancing
+8730 | happy mother and daughter cleaning their house
+6072 | father and son cleaning their house
+8731 | cleaning the room together between mother and daughter
+101053 | young woman dancing while cleaning
+101069 | woman singing while cleaning
+8728 | mom and daughter sweeping the stairs at home
+43378 | young woman dancing while watering her plants
+101055 | woman singing for an imaginary audience while cleaning
+43368 | woman dancing while watering her plants
+21451 | robot house cleaner working
+23181 | a tired woman cleaning the home
+45120 | child helps to do the housework by mopping
+101303 | man cleaning and jamming at home
+## phone repair (0)
+## sewing machine (24)
+45527 | slow motion of a sewing machine stiching an item of
+34239 | man sewing a garment on a sewing machine
+32429 | close up of the needle of a sewing machine at
+11697 | stitching using a sewing machine
+35365 | person changing the thread of a sewing machine
+35387 | sewing machine for industrial use
+12527 | industrial sewing machine
+11700 | threading a sewing machine needle
+32532 | sewing machine in slow motion
+12520 | working with a sewing machine
+48150 | man using a sewing machine to mend an item of
+15081 | woman using a sewing machine at home
+12020 | machine sewing fabric
+32432 | close up of a sewing machine needle emotion
+32375 | sewing machine needle in slow motion
+14950 | stitching a wallet using a sewing machine
+32428 | sewing machine needle working in slow motion
+11701 | sewing machine in use
+5627 | using a sewing machine
+13147 | young woman working on a sewing machine
+11703 | sewing machine in america
+11702 | preparing a sewing machine
+11696 | sewing using a machine seen in detail
+35882 | hands of a man sewing on a machine
+## sewing (24)
+45527 | slow motion of a sewing machine stiching an item of
+32452 | close up of a person sewing a face mask
+12525 | person sewing a shirt on machine
+11696 | sewing using a machine seen in detail
+11697 | stitching using a sewing machine
+45750 | fashion designer designing a new fashion piece
+12528 | hands of a tailor working
+13948 | sewing pants in industrial machine
+11698 | cutting fabric ready for sewing
+13945 | sewing threads on white background
+35365 | person changing the thread of a sewing machine
+32433 | needle sewing in slow motion
+12524 | top view of a tailors hand sewing a shirt
+34239 | man sewing a garment on a sewing machine
+32429 | close up of the needle of a sewing machine at
+12522 | hands of a tailor sewing a dress
+35387 | sewing machine for industrial use
+12527 | industrial sewing machine
+11700 | threading a sewing machine needle
+48151 | tailor making adjustments on a clothing item
+32532 | sewing machine in slow motion
+35388 | measuring tape in a sewing workshop
+12520 | working with a sewing machine
+48152 | fashion designer cutting a pattern for a dress
