@@ -1,10 +1,10 @@
 """Bleep words in the voice (owner's request: we must not hear the word).
 voice/First100K_voice.wav -> voice/First100K_voice_bleeped.wav.  usage: censor.py [sound] [out]
-sounds: kuu (voiced 'kuuuu', owner's choice), kuulow, beep (classic TV 1 kHz), cuckoo (cuckoo-clock 'cu-ckoo'), hoot (deep owl/dove 'hooo'), coo (soft round 'coooo'), quack.
+sounds: tv (real TV censorship beep, Mixkit #1083, owner's choice), kuu (voiced 'kuuuu'), kuulow, beep (classic TV 1 kHz), cuckoo (cuckoo-clock 'cu-ckoo'), hoot (deep owl/dove 'hooo'), coo (soft round 'coooo'), quack.
 Spans are measured from the waveform, not Whisper."""
 import sys, numpy as np, soundfile as sf
 ROOT = '/home/user/Btube/first100k/'
-SOUND = sys.argv[1] if len(sys.argv) > 1 else 'kuu'
+SOUND = sys.argv[1] if len(sys.argv) > 1 else 'tv'
 OUT = sys.argv[2] if len(sys.argv) > 2 else ROOT + 'voice/First100K_voice_bleeped.wav'
 SPANS = [(390.86, 391.31)]          # "bitch" (Munger quote, shot 97): 'bi-' starts 390.88, '-tch' ends 391.28
 y, sr = sf.read(ROOT + 'voice/First100K_voice.wav'); mono = y.ndim == 1
@@ -39,6 +39,9 @@ def make(n):
         v /= np.max(np.abs(v)) + 1e-9; burst /= np.max(np.abs(burst)) + 1e-9
         v[:k] += 1.0 * burst
         return v
+    if SOUND == 'tv':   # real TV censorship beep (Mixkit #1083, free licence), steady middle cut to the word
+        q, qs = sf.read(ROOT + 'assets/sfx/dl/1083.wav'); q = q if q.ndim == 1 else q.mean(1)
+        seg = q[int(1.0 * qs):int(1.0 * qs) + n]; return seg * env(t, 0.004, 0.008)
     if SOUND == 'quack':
         q, qs = sf.read(ROOT + 'assets/sfx/quack.wav'); q = q if q.ndim == 1 else q.mean(1)
         s = np.zeros(n); k = min(n, len(q)); s[:k] = q[:k]; s2 = np.zeros(n); off = int(0.22 * sr); k2 = min(n - off, len(q)); s2[off:off + k2] = q[:k2]
@@ -47,7 +50,7 @@ def make(n):
 for a, b in SPANS:
     pad = 0.04; i0, i1 = int((a - pad) * sr), int((b + pad) * sr); n = i1 - i0
     g = np.ones(n); f = int(0.015 * sr); g[:f] = np.linspace(1, 0, f); g[f:-f] = 0; g[-f:] = np.linspace(0, 1, f)
-    s = make(n); lvl = np.sqrt(np.mean(x[int((a - 1.5) * sr):int((b + 1.5) * sr)] ** 2)) * (1.1 if SOUND == 'beep' else 1.6)
+    s = make(n); lvl = np.sqrt(np.mean(x[int((a - 1.5) * sr):int((b + 1.5) * sr)] ** 2)) * (1.1 if SOUND in ('beep', 'tv') else 1.6)
     s = s / (np.max(np.abs(s)) + 1e-9) * lvl * np.sqrt(2)
     if mono: out[i0:i1] = out[i0:i1] * g + s
     else: out[i0:i1] = out[i0:i1] * g[:, None] + s[:, None]
