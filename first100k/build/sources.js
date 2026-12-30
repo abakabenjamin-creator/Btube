@@ -3,15 +3,10 @@ const { chromium } = require('playwright');
 const OUT = '/home/user/Btube/first100k/assets/receipts/';
 const ONLY = process.argv.slice(2);
 const SRC0 = [
-  ['loan',      'https://www.repairerdrivennews.com/2026/10/13/reports-show-record-high-vehicle-financing-trends-and-steady-sales-in-resilient-market/', ['44,664']],
-  ['term84',    'https://www.repairerdrivennews.com/2026/10/13/reports-show-record-high-vehicle-financing-trends-and-steady-sales-in-resilient-market/', ['25.5%']],
-  ['usedapr',   'https://www.click2houston.com/news/local/2026/10/19/new-car-payments-hit-record-787-a-month-as-buyers-take-on-longer-loans-report-finds/', ['10.6', '7.0', '7%']],
-  ['insurance', 'https://www.lendingtree.com/car-insurance/how-much-does-car-insurance-cost/', ['$188/mo for full coverage']],
-  ['aaa',       'https://mwg.aaa.com/news/press-release/september-15-2026', ['12,863']],
-  ['aaadep',    'https://mwg.aaa.com/news/press-release/september-15-2026', ['4,422']],
-  ['insurify',  'https://insurify.com/report/auto-insurance/2020/', ['2,144']],
-  ['sp500',     'https://www.fool.com/research/sp-500-annual-returns/', ['6.64%']],
-  ['negeq',     'https://www.carpro.com/blog/edmunds-car-buyers-are-getting-deeper-upside-down?hs_amp=true', ['29.1', '7,107']],
+  ['vanguard',  'https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguards-twenty-fifth-how-america-saves-reveals-quiet-retirement-revolution-061626.html', ['44,115', 'median']],
+  ['vanguard2', 'https://fortune.com/2026/06/17/how-much-money-do-you-need-to-retire-vanguard/', ['44,115']],
+  ['sp500',     'https://www.fool.com/research/sp-500-annual-returns/', ['9.92%', '6.64%']],
+  ['sp500b',    'https://www.fool.com/research/average-stock-market-return/', ['6.64%', '9.92%']],
 ];
 const SRC = ONLY.length ? SRC0.filter(x => ONLY.includes(x[0])) : SRC0;
 (async () => {

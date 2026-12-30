@@ -105,6 +105,7 @@ vc(33, [T('THE ACCOUNT AFTER 4 YEARS', a0(33), 960, 330, 46, color=DIM),
         dict(type='split', at=a0(33), x=260, y=450, w=1400, h=180, fs=64, segs=[dict(v=24000, color=YOU, label='$24,000', sub='their own money', at=a0(33)), dict(v=3540, color=GROW, label='', sub='growth', at=a0(33) + 0.6)]),
         T('Their own money, looking back at them', wt(33, 'them'), 960, 860, 54)])
 vc(35, [T('END OF YEAR 6', a0(35), 960, 400, 50, color=DIM), NUM(a0(35) + 0.3, 44500, y=640, size=230, color=GOLD, dur=round(dg(35, 1) - a0(35) + 0.2, 2)), T('each', dg(35, 1) + 0.4, 960, 760, 50)])
+receipt(37, 'vanguard', a0(37), a1(37), 'Vanguard How America Saves 2026 via Fortune · median 401(k) balance $44,115 · ~5 million participants')
 vc(43, [T('6 years  →  $44,000', a0(43), 960, 380, 80, fam=POP), T('$100,000  →  ?', wt(43, 'seven') - 0.6, 960, 560, 80, fam=POP),
         GT('7 or 8 more years?', wt(43, 'seven'), 960, 760, 76), T('That sounds like forever', a1(43) - 1.2, 960, 920, 48, color=DIM)])
 # ---------- RICH STOPS
@@ -148,6 +149,12 @@ vc(92, [T('YOUR NUMBER', a0(92), 1320, 380, 50, color=DIM), T('monthly  ×  170'
         calc(620, 540, typed('200', d, d + 0.4) + [(d + 0.6, '×')] + typed('170', d + 0.8, d + 1.2) + [(wt(92, 'thirty') - 0.15, '=')], a0(92), 0.95, GOLD),
         GT('$34,000', wt(92, 'thirty'), 1320, 700, 100)])
 # ---------- MUNGER
+MG = f'file://{ROOT}/assets/munger.jpg'; images.append(MG); q0 = wt(97, 'first')
+vc(97, [dict(type='photo', src=MG, fit='full', cx=620, at=a0(97), dur=a1(97) - a0(97), credit='Photo: Nick Webb · CC BY 2.0'),
+        dict(type='shade', at=a0(97)),
+        dict(type='namepill', at=round(a0(97) + 0.2, 2), x=90, y=900, name='Charlie Munger', role='Berkshire Hathaway', color=GOLD),
+        dict(type='para', at=round(q0, 2), x=1080, y=470, size=78, maxw=760, left=True, str='“The first *$100,000* is a {b****,} but you gotta do it.”'),
+        dict(type='rule', at=round(q0, 2), x=1280, y=720, w=400)])
 vc(103, [T('$100,000', a0(103), 540, 560, 120, fam=POP), T('in the 1990s', a0(103) + 0.2, 540, 680, 50, color=DIM), T('≈', wt(103, 'more'), 960, 560, 110, color=DIM),
          T('$200,000', wt(103, 'two'), 1380, 560, 120, fam=POP, color=GOLD), T('today', wt(103, 'two') + 0.3, 1380, 680, 50, color=WHITE)])
 # ---------- THE OTHER WAY
@@ -174,6 +181,7 @@ vc(136, hbars([dict(label='$500 / month', at=a0(136), segs=[dict(v=133, color=RE
                dict(label='$1,000 / month', at=wt(136, 'six'), segs=[dict(v=80, color=GREEN)], valueStr='6 yrs 8 mo', vcolor=GOLD)], 133, 430, 260, 'THE FIRST $100,000 TAKES', a0(136)))
 vc(143, [T('6 YEARS  ×  12 MONTHS', a0(143), 960, 380, 50, color=DIM), NUM(a0(143) + 0.3, 72, y=640, size=260, color=GOLD, dur=round(wt(143, 'seventy') + 0.3 - a0(143), 2), fmt='plain'),
          T('chances to say no', wt(143, 'seventy') + 0.5, 960, 780, 66)])
+receipt(147, 'sp500', a0(147), a1(147), 'The Motley Fool · S&P 500 1928–2025: 9.92% a year · 6.64% after inflation')
 # ---------- CLOSE
 y151 = [bal_at(500, k) for k in range(16)]
 vc(151, [T('THE FIRST PART LOOKS LIKE THIS FOR EVERYBODY', a0(151), 960, 170, 42, color=DIM),
