@@ -432,18 +432,28 @@ function drawBrand(a) {
   // subscribe + bell prompt (S.bell = start time): hand cursor taps Subscribe, then the bell, ~4.4 s, then back to normal
   const u = S && S.bell != null ? (typeof T_NOW === 'number' ? T_NOW : 0) - S.bell : -1, on = u >= 0 && u < 4.6;
   const grow = on ? ease(prog(u, 0, 0.45)) * (1 - ease(prog(u, 4.0, 0.5))) : 0, k = 1 + 0.4 * grow, subd = on && u >= 1.05 && u < 4.25;
-  const bx0 = 1640, by0 = 40, bw = 244, bh = 62;
+  // owner's channel badge (16:9 version of his "Subscribe or Follow / @Abakasika" card), always on screen, top-right
+  const bw = 372, bh = 112, bx0 = 1880 - bw, by0 = 30;
   g.save(); g.translate(bx0 + bw, by0); g.scale(k, k); g.translate(-(bx0 + bw), -by0);
   const tap1 = on ? Math.max(0, 1 - Math.abs(u - 1.05) / 0.12) : 0; const pk = 1 - 0.07 * tap1;
   g.save(); g.translate(bx0 + bw / 2, by0 + bh / 2); g.scale(pk, pk); g.translate(-(bx0 + bw / 2), -(by0 + bh / 2));
-  const bx = bx0, by = by0; rr(bx, by, bw, bh, bh / 2); g.fillStyle = subd ? '#3A3A3E' : C.red; g.fill();
-  if (subd) { font(32, 700, 'inter'); g.fillStyle = 'rgba(255,255,255,0.9)'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('Subscribed', bx + bw / 2, by + bh / 2 + 1); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
-  else { rr(bx + 20, by + 16, 42, 30, 9); g.fillStyle = '#FFFFFF'; g.fill();
-    g.beginPath(); g.moveTo(bx + 36, by + 23); g.lineTo(bx + 36, by + 39); g.lineTo(bx + 50, by + 31); g.closePath(); g.fillStyle = C.red; g.fill();
-    font(34, 700, 'inter'); g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.fillText('Subscribe', bx + 74, by + bh / 2 + 1); g.textBaseline = 'alphabetic'; }
+  const bx = bx0, by = by0;
+  g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 22; g.shadowOffsetY = 6; rr(bx, by, bw, bh, 22);
+  if (subd) g.fillStyle = '#3A3A3E'; else { const gr = g.createLinearGradient(0, by, 0, by + bh); gr.addColorStop(0, '#F5150F'); gr.addColorStop(1, '#C40B08'); g.fillStyle = gr; }
+  g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.25)'; g.stroke();
+  const tsh = () => { g.shadowColor = 'rgba(70,0,0,0.75)'; g.shadowBlur = 6; g.shadowOffsetX = 2; g.shadowOffsetY = 3; };
+  const tsoff = () => { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0; };
+  g.letterSpacing = '0px'; g.font = 'italic 700 31px "Poppins", sans-serif'; g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
+  tsh(); g.fillText(subd ? 'Subscribed  ✓' : 'Subscribe or Follow', bx + bw / 2, by + 44); tsoff();
+  // YouTube logo + handle
+  font(44, 800, 'pop'); const hw = g.measureText('@Abakasika').width, lw = 58, lh = 41, gap = 12, x0 = bx + (bw - (lw + gap + hw)) / 2, ly = by + 56;
+  g.shadowColor = 'rgba(60,0,0,0.7)'; g.shadowBlur = 8; g.shadowOffsetY = 3; rr(x0, ly, lw, lh, 11); g.fillStyle = subd ? '#FF0000' : '#E00B07'; g.fill(); tsoff();
+  g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.stroke();
+  g.beginPath(); g.moveTo(x0 + 23, ly + 11); g.lineTo(x0 + 23, ly + 30); g.lineTo(x0 + 39, ly + 20.5); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill();
+  g.textAlign = 'left'; tsh(); g.fillText('@Abakasika', x0 + lw + gap, ly + 36); tsoff();
   g.restore();
   if (on) {   // bell button left of Subscribe
-    const bp = ease(prog(u, 1.3, 0.3)) * (1 - ease(prog(u, 4.0, 0.35))), cx = bx0 - 48, cy = by0 + bh / 2;
+    const bp = ease(prog(u, 1.3, 0.3)) * (1 - ease(prog(u, 4.0, 0.35))), cx = bx0 - 50, cy = by0 + bh / 2;
     if (bp > 0) { const ring = u >= 2.35, tap2 = Math.max(0, 1 - Math.abs(u - 2.35) / 0.12);
       g.save(); g.globalAlpha = a * bp; g.translate(cx, cy); g.scale(bp * (1 - 0.08 * tap2), bp * (1 - 0.08 * tap2));
       g.beginPath(); g.arc(0, 0, 31, 0, 7); g.fillStyle = ring ? C.white : '#3A3A3E'; g.fill();
@@ -457,8 +467,9 @@ function drawBrand(a) {
       g.restore(); }
     // hand cursor: glides in, taps Subscribe (1.05 s), moves to the bell, taps it (2.35 s), leaves
     const P = (t0, d) => ease(prog(u, t0, d));
-    let x = 1500 + (bx0 + 150 - 1500) * P(0.35, 0.6), y = 330 + (by0 + 44 - 330) * P(0.35, 0.6);
-    x += (cx + 6 - (bx0 + 150)) * P(1.55, 0.6); y += (cy + 12 - (by0 + 44)) * P(1.55, 0.6);
+    const tx = bx0 + bw * 0.62, ty = by0 + bh * 0.55;
+    let x = 1500 + (tx - 1500) * P(0.35, 0.6), y = 360 + (ty - 360) * P(0.35, 0.6);
+    x += (cx + 6 - tx) * P(1.55, 0.6); y += (cy + 12 - ty) * P(1.55, 0.6);
     x += 260 * P(3.1, 0.6); y += 380 * P(3.1, 0.6);
     const ca = Math.min(ease(prog(u, 0.3, 0.25)), 1 - ease(prog(u, 3.2, 0.45)));
     if (ca > 0) { const press = Math.max(tap1, Math.max(0, 1 - Math.abs(u - 2.35) / 0.12));
