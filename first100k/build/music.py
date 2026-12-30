@@ -9,9 +9,9 @@ for o in S:
     if not sec or o['sec'] != sec[-1][0]: sec.append([o['sec'], o['c0']])
 start = {k: t for k, t in sec}
 # section -> cue, gain (dB, before ducking). Mood follows the story.
-CUES = [('HOOK', 'hook', 8), ('STORY', 'story', -2), ('1 PAYMENT', 'explain1', -3), ('2 INTEREST', 'explain2', -4),
-        ('3 INSURANCE', 'explain1', -3), ('4 VALUE', 'caution', 2), ('OBJECTION', 'explain2', -5), ('MATH', 'explain2', -4),
-        ('HOUSEHOLD', 'household', -3), ('WHAT TO DO', 'hope', -3), ('REVEAL', 'reveal', -2), ('CLOSE', 'close', -1)]
+CUES = [('HOOK', 'hook', 4), ('STORY', 'story', -2), ('THE EARLY YEARS', 'grind', 1), ('RICH STOPS', 'stops', 3),
+        ('YEAR ELEVEN', 'turn', 2), ('THE SECOND 100K', 'build', -3), ('YOUR NUMBER', 'explain1', -3), ('MUNGER', 'munger', -1),
+        ('THE OTHER WAY', 'caution', 0), ('GET THERE FASTER', 'hustle', -6), ('THE FINE PRINT', 'explain2', -1), ('CLOSE', 'close', -5)]
 XF = 1.5
 ins, fl = [], []
 for i, (k, cue, g) in enumerate(CUES):
@@ -29,9 +29,9 @@ def wt(n, w):
     o = next(x for x in S if x['n'] == n); W = json.load(open(C + 'build/words.json'))
     return next(x['s'] for x in W if x['s'] >= o['t0'] - 0.1 and x['w'].strip().lower().startswith(w))
 hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']]
-for n, w in [(1, '45'), (44, '55'), (61, 'add'), (101, '30'), (157, '280'), (163, 'seven')]:
+for n, w in [(3, 'thirty'), (72, 'crosses'), (116, 'two'), (136, 'six')]:
     hits.append((wt(n, w) - 0.05, 'cash', -17))
-hits.append((wt(99, 'paid'), 'stamp', -12))
+hits.append((wt(72, 'eleven'), 'stamp', -12))   # the 100k is reached
 base = len(ins) // 4
 for f in ('whoosh', 'cash', 'stamp'): ins += ['-i', M + f'sfx_{f}.mp3']
 fx = {'whoosh': base, 'cash': base + 1, 'stamp': base + 2}
