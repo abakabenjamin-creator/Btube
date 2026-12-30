@@ -1,11 +1,11 @@
 ---
 name: btube-video
-description: Master pipeline for Ben's Btube / Abaka Sika YouTube videos. Turns a script into a finished, edited avatar video in the MAIN MONK style (Monk 1 template). It covers the front/side/voiceover shot split, Real Acent#1 voice in HeyGen, the HeyGen avatar renders (looks 76 front, 77 side), word-synced graphic cards, b-roll matched to the exact words, real source screens, the Main Monk presenter look (skin smoothness, skin colour, room colours), a story-driven soundtrack with SFX, and 1080p + 4K exports. Use this skill whenever Ben gives a script and asks to make, generate, produce, render or edit a video, avatar video, YouTube video or "a video like the car/suit one", or asks for any single stage of that process (shot list, voice, avatar renders, edit, graphics, b-roll, music, look, 4K), even if he doesn't name the skill.
+description: Master pipeline for Ben's Btube / Abaka Sika YouTube videos. Turns a script into a finished, edited avatar video in the MAIN MONK style (Monk 1 template). It covers the front/side/voiceover shot split, Real Acent#1 voice in HeyGen, the HeyGen avatar renders (looks 76 front, 77 side), word-synced graphic cards, b-roll matched to the exact words, real source screens, the locked presenter look (Main Monk skin smoothness + True wisdom room and skin colour), TV censor beep on swear words, a story-driven soundtrack with SFX, and 1080p + 4K exports. Use this skill whenever Ben gives a script and asks to make, generate, produce, render or edit a video, avatar video, YouTube video or "a video like the car/suit/100k one", or asks for any single stage of that process (shot list, voice, avatar renders, edit, graphics, b-roll, music, look, 4K), even if he doesn't name the skill.
 ---
 
 # Btube video: script to finished video
 
-This is the whole process used for "Rich vs Freedom (the car)" and "Suit", which the owner approved. The working scripts live in the repo (`car/` is the template). This skill tells you the order, the decisions, the checkpoints and the rules. Do the work yourself and keep going between checkpoints. The owner is often away, so report progress briefly and give honest time estimates when asked.
+This is the whole process used for "Rich vs Freedom (the car)", "Suit" and "The First $100,000". The owner called the final First $100,000 cut "the best one" and asked that it be kept as his editing DNA, so **`first100k/` is the template** and its finished file (`first100k/out/First100K_1080p_upload.mp4`) is the reference every new video should match. This skill tells you the order, the decisions, the checkpoints and the rules. Do the work yourself and keep going between checkpoints. The owner is often away, so report progress briefly and give honest time estimates when asked.
 
 Read these before starting. They are short and they are the style law:
 - `CLAUDE.md`, `VOICE_DEFAULTS.md`: voice settings and clean-up.
@@ -13,6 +13,14 @@ Read these before starting. They are short and they are the style law:
 - `monk1/MONK1_DELIVERY.md`: how he talks. Use it when reviewing the shot split.
 - `references/pipeline.md` (this skill): exact commands, file formats and timings for each stage.
 - `references/editing_rules.md` (this skill): what the owner corrected before, and the QA pass.
+
+## LOCKED EDITING DNA (owner: "keep this always as my editing DNA")
+Every new video copies The First $100,000 exactly, unless the owner asks for a change:
+- **Presenter look = look4** (`build/look4.py`, run by `build/look_run.sh`): skin **smoothness** from the Main Monk look (band smoothing scaled to face size, real pore texture kept, colour blotches evened) on top of the **True wisdom** room colour and skin tone (`build/tw_look.json`, fitted to the owner's "True wisdom.mp4" reference). No sharpening, no grain. Side camera gets its own measured shift so both cameras match. Never fall back to look2 (too orange, over-sharpened room) or look3 alone (skin not smooth enough).
+- **Graphics, b-roll, sources, music, SFX, mix levels, loudness**: exactly as in `first100k/build/` (scenes.py, broll.py, music.py) and `references/editing_rules.md`.
+- **Swear words**: bleeped with the TV censor beep (Mixkit #1083, bundled in `assets/`) via `build/censor.py`, and starred on screen (`b****`). Music mixes `voice/<Stem>_voice_bleeped.wav`.
+- **Renders**: per angle only, same script = reuse (rules below).
+- Before delivery, compare a few frames of the new video side by side with the reference file above: same skin, same room colour, same card style.
 
 ## The stages
 
@@ -26,7 +34,7 @@ Read these before starting. They are short and they are the style law:
 | 6 | Graphic cards, word-synced | `build/scenes.json` | 1–2 h |
 | 7 | B-roll matched to exact words | `build/broll.json`, `clips/` | 1 h |
 | 8 | Source screens (real 2026 sources, ad-free) | `assets/receipts/*.png` | 20 min |
-| 9 | Main Monk presenter look | `work/look/front_look.mp4`, `side_look.mp4` | ~4 h compute |
+| 9 | Locked presenter look (look4) | `work/look/front_look.mp4`, `side_look.mp4` | ~2.5 h compute |
 | 10 | Base cut → soundtrack/SFX → composite → upload copy | `out/<Stem>_1080p_upload.mp4` | ~1 h compute |
 | 11 | 4K (when asked) | `out/<Stem>_4K.mp4` + master | ~2 h compute |
 | 12 | QA, commit, push, send | | |
@@ -70,7 +78,7 @@ This copies the car pipeline (build scripts, graphics engine, voice builder, sho
 
 **Soundtrack.** Pick one music cue per story section with `search_audio_sounds`, following the story's mood: tension, then warmth, explanation, caution, the hard part, hope, the build and the resolution. Duck it 14–20 dB under the voice. Add small sound effects only on card entrances, money reveals and stamps. Measure the levels rather than guessing.
 
-**Presenter look.** `look2.py` with the Suit measurements, on frames used in the edit only. Check a before/after face crop first. Skin should be smooth but still real, with natural deeper-brown colour. The room should be cream, amber and warm lamps, with evening blue through the blinds.
+**Presenter look.** Always look4 (locked DNA). Check stills first (`python3 build/look4.py front work/l4 --stills 60,200`, raw vs new), then `nohup bash build/look_run.sh &`. Skin smooth but real (pores stay), natural brown tone, room colours like True wisdom: warm wood, cream lamps, soft daylight in the blinds.
 
 ## QA before every delivery
 Follow the QA pass in `references/editing_rules.md`:
@@ -91,6 +99,7 @@ Fix what you find, then re-check the fixed frames in the final file.
   - the one thing that would improve it, such as a Pexels key for 1080p/4K stock.
 
 ## When something is different
-- **New avatar, outfit or room:** the Suit look targets no longer apply. Re-measure with the Suit scripts named in `pipeline.md` §9 before running `look2.py`, or ask the owner for reference clips.
+- **New avatar, outfit or room:** `tw_look.json` (colour fit) and the Suit texture targets no longer apply. Re-fit with `build/tw_fit.py` / `tw_fit_side.py` against an owner reference clip (ask for one), keep the look4 method, and show stills before the full run.
+- **Swear word in the script:** set `SPANS` in `build/censor.py` from `build/words.json`, run it, star the word on any card.
 - **Short video or a single stage:** run only the stages needed. The same rules apply.
 - **No HeyGen access in the session:** stop at the shot list and voice script. Say what's needed: the HeyGen connector and credits.

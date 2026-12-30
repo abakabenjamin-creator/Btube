@@ -1,6 +1,6 @@
 # Editing rules (learned the hard way)
 
-These come from the owner's corrections across Five Rules, River, Simon & Solomon, Rich vs Freedom, Get Ahead, Suit and Car. Each rule says why, so you can judge cases it doesn't name. The style source of truth is `monk1/MAIN_MONK_DNA.md`; if it and this file ever disagree, follow the DNA file and update this one.
+These come from the owner's corrections across Five Rules, River, Simon & Solomon, Rich vs Freedom, Get Ahead, Suit, Car and The First $100,000 (the locked reference). Each rule says why, so you can judge cases it doesn't name. The style source of truth is `monk1/MAIN_MONK_DNA.md`; if it and this file ever disagree, follow the DNA file and update this one.
 
 ## Contents
 - Words and timing
@@ -38,7 +38,7 @@ These come from the owner's corrections across Five Rules, River, Simon & Solomo
 - Crop to the article so the highlighted sentence fills the frame; highlight only the sentence with the number.
 
 ## Presenter
-- Main Monk look on both cameras before any graphics (DNA §1b, `look2.py`): skin smoothness matched band by band to the owner's real-camera close-up, natural deeper-brown skin colour (never lighter or orange; the copper version was "too light"), room colours from the owner's room photo (cream wall, beige curtains, amber wood, warm lamps, evening blue in the blinds), fine grain, no sharpening. Glasses, eyes, brows, beard never touched.
+- **Locked look (look4) on both cameras before any graphics:** Main Monk skin smoothness (band by band, pores kept) on the True wisdom room colour and skin tone. The owner compared three versions of The First $100,000 (Main Monk look2, True wisdom look3, this hybrid) and picked the hybrid as "the best one". look2 alone was too orange with an over-sharpened room; look3 alone had less smooth skin. No sharpening, no grain. Glasses, eyes, brows, lips, beard never touched.
 - He must read as a real person, not artwork: pores and texture stay, nothing plastic or painted.
 - Side view starts already framed (no zoom after the cut); front push-ins are slow and eased.
 - Presenter audio is never the render's own track (it sounds hollow); the voice track is the clean HeyGen voice.
@@ -47,6 +47,7 @@ These come from the owner's corrections across Five Rules, River, Simon & Solomo
 - Voice: `VOICE_DEFAULTS.md` (Real Acent#1, 0.5, speed 1.0, no tags, HeyGen-guideline pauses, clean-up). Never speed up or stretch the voice in the edit.
 - Music follows the story, one cue per section with 1.5 s crossfades: tension under the hook, warm and curious for the story setup, steady minimal for explanations, cautionary for losses, somber for the hard part, hopeful for "what to do", building for the reveal, resolved for the close.
 - Music sits 14–20 dB under the voice (sidechain duck) and can rise a little at the close. Measure it with `work/bed.wav`; don't guess (the first car mix was 25 dB down and inaudible).
+- Swear words get the TV censor beep (Mixkit #1083, steady middle of the tone, a hair longer than the word), never cartoon sounds: the owner rejected coo, beep, cuckoo, hoot, quack and "kuu". Star the word on screen (`b****`).
 - SFX are small: a soft whoosh on card entrances, a cash chime on the big money reveals, a stamp hit on PAID OFF. Nothing on every word.
 - Deliver at -16 LUFS for the 1080p mix as built, -14 LUFS for the 4K master (YouTube level).
 

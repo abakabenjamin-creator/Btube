@@ -1,6 +1,6 @@
 # Btube video pipeline: commands and file formats
 
-Every step below was run end to end on `car/` ("Rich vs Freedom (the car)", 12:31) and `suit/`.
+Every step below was run end to end on `car/`, `suit/` and `first100k/` ("The First $100,000", 10:46, the locked template that `new_project.sh` copies).
 `new_project.sh` copies those scripts into a new folder `P=/home/user/Btube/<folder>` with paths rewritten.
 All commands run from `$P` unless noted. Times are for a ~12-minute video on this 4-core container.
 
@@ -13,7 +13,7 @@ All commands run from `$P` unless noted. Times are for a ~12-minute video on thi
 6. Graphics cards (scenes.py)
 7. B-roll (broll.py, Mixkit)
 8. Source screens (sources.js)
-9. Presenter look (look2.py)
+9. Presenter look (look4, locked)
 10. Base cut, soundtrack, composite, 1080p delivery
 11. 4K
 12. Commit, push, deliver
@@ -96,18 +96,16 @@ Rewrite `build/scenes.py` for this script (keep the helper functions at the top,
 - `node build/sources.js <name> ...` then `python3 build/croprc.py <name> ...` crops to the article text so the quote fills the frame.
 - Look at every screenshot: no ads, no pop-ups, highlighted sentence readable, credit line correct.
 
-## 9. Presenter look (longest step, start as soon as renders land)
-`build/look2.py` applies the MAIN_MONK_DNA §1b look using the Suit measurements (skin targets, skin curves, texture targets, room LUTs in `suit/build/`), valid because looks 76/77 are the same person and room. Only frames used in the edit are processed.
+## 9. Presenter look: look4, LOCKED (longest step, start as soon as renders land)
+`build/look4.py` = Main Monk skin smoothness (look2's face block, Suit texture targets in `suit/build/`, `skinlib.py`) on the True wisdom colour fit (`build/tw_look.json`: 10-term RGB polynomial for the front room, Lab room/skin shift for the side). Only frames used in the edit are processed; unused frames pass through.
 ```bash
-mkdir -p work/look
-# 3 balanced front chunks + 1 side chunk (split by used seconds; see car/work/look/chunks.txt for the method)
-python3 build/look2.py front work/look/front_0.mp4 --chunk 0 T1 &   ... side 0 <dur> &
-# when all logs end with "done N": concat front chunks → work/look/front_look.mp4, side_0 → side_look.mp4
+python3 build/look4.py front work/l4 --stills 60,200,400     # raw_/new_ PNGs: check a face crop first
+nohup bash build/look_run.sh > work/look_run.log 2>&1 &       # 3 front chunks (balanced by used seconds) + side, joined
 ```
-- Check first: `python3 build/look2.py front <outdir> 1500 1530` writes orig/full PNG stills; compare a face crop before/after.
-- Verify both outputs have exactly `duration × 25` frames (`ffprobe -count_packets`).
-- ~1.5 s per processed frame per process; ~14,000 frames took ~4 h with 4 processes. Tell the user the estimate.
-- If a different avatar or room is ever used, the Suit targets do not apply: re-measure with `suit/build/refmatch.py`, `skincurves.py`, `bandmatch.py`, `roomlut.py`.
+- `look_run.sh` drops the one duplicate frame `ffmpeg -ss` puts at the start of front chunks 2 and 3 and stops if the joined frame count differs from `renders/front.mp4`.
+- Speed: a 10.8-min video (6 min front used) took ~2.5 h on 4 cores. Tell the user the estimate; it uses no HeyGen credits (say "processing", not "rendering").
+- Older looks stay for reference only: `look2.py` (Main Monk, Suit room LUT) and `look3.py` (True wisdom only).
+- Different avatar or room: re-fit `tw_look.json` with `tw_fit.py` + `tw_fit_side.py` against an owner reference clip.
 
 ## 10. Base cut, soundtrack, composite
 ```bash
