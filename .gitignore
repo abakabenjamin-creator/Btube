@@ -48,3 +48,5 @@ first100k/work/
 first100k/build/*.log
 first100k/assets/music/*.wav
 first100k/assets/dl_*/
+first100k/assets/sfx/
+first100k/voice/bleep_*.mp3
