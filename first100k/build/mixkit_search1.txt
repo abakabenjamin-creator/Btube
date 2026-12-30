@@ -126,3 +126,72 @@
 5924 | father and son watching sport
 6706 | young teens watching sport
 ## pushing car (0)
+## car broken down (19)
+24328 | a man calling car insurance for a broken car
+13180 | mechanic holding a repair tool with a broken car in
+33329 | stranded on the road with a smoking broken car
+28106 | flashing lights on a broken car
+24329 | man talking with helpline about broken car
+24864 | man looking at a map by his broken car
+24696 | man waits by his broken car
+48743 | man leaning over a brokendown car engine
+47968 | woman talking on the phone stressed next to a broken down
+33464 | man frustrated with his broken down car on a road
+48742 | man resting on a broken down car
+33324 | man opening the hood of his broken down car
+36004 | girls on the side of a road with broken down
+30238 | woman hitchhiking with her broken down car
+48741 | man broken down on the side of the road
+14990 | broken down at the roadside
+24802 | angry man trying to fix his car
+12952 | girls argue over hood of broken down automobile
+48198 | stressed woman inside her car
+## car driving road (23)
+2022 | cars driving by on road
+20039 | car driving through the road in the mountains
+7993 | car driving through mountain roads
+7999 | car driving over wild roads
+47838 | off road car driving through mud
+605 | man in hard hat flying drone on side of the
+28777 | car driving on an empty road in the countryside
+28781 | rally car driving through a dirt road in the forest
+32408 | lonely car driving on a snowy road
+8099 | car driving down a winding road
+7920 | car driving down a curving road
+7915 | car driving down an empty road
+7990 | car driving down a dirt road
+7996 | car driving off the main road
+28784 | aerial view of cars driving through a desert road
+40689 | street of a city with cars at night
+8059 | car driving alone down an empty road
+9879 | car driving through a narrow mountain road
+48488 | aerial footage of car driving on an empty dirt road
+29476 | cars driving along a snow covered street
+1585 | cars drive on a two way street at night
+1602 | cars driving under a tree
+614 | drone flying over a street
+## dentist (24)
+6609 | dentist choosing a drill
+9027 | dental nurse explains teeth x ray on tablet
+39480 | dentists office while he he works
+12295 | dentist hands cleaning teeth before surgery
+8975 | dentist shows woman proper teeth brushing
+12150 | explaining how to brush your teeth
+8874 | dentist uses mirror to check patient teeth
+6586 | female dentist examining teeth
+12297 | dental surgery close up
+13165 | a little boy having treatment with the dentist
+12139 | dentist and his assistant working with a patient
+4766 | clinic staff at a hospital reception
+12141 | patient arriving at dental office
+12140 | checking dental x rays
+12146 | dentist checking teeth
+12137 | dentist explaining a denture to his patient
+12147 | checking dental x ray
+12138 | dentist finishing a consultation
+4774 | young man in consultation with the dentist
+12144 | dentist cleaning teeth
+12149 | dentists in office
+12148 | dentist getting ready for work
+4754 | playful boy in consultation with the dentist
+12143 | dental cleaning to patient
