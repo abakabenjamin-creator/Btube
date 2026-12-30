@@ -21,9 +21,12 @@ for i, s in enumerate(SH):
     out.append(dict(n=i + 1, sec=s[0], ang=s[1], text=s[2], vis=s[3],
                     t0=W[first[i]]['s'] if i in first else None, t1=W[last[i]]['e'] if i in last else None))
 # fill gaps; make shots contiguous (each starts where the previous one ends)
+# a shot with no matched word (e.g. all numbers, which Whisper writes as digits) fills the gap between its neighbours
 for i, o in enumerate(out):
-    if o['t0'] is None: o['t0'] = out[i - 1]['t1']
-    if o['t1'] is None: o['t1'] = o['t0'] + 0.5
+    if o['t0'] is None: o['t0'] = out[i - 1]['t1'] + 0.05 if i else max(0.0, W[0]['s'] - 0.05)
+    if o['t1'] is None:
+        nxt = next((x['t0'] for x in out[i + 1:] if x['t0'] is not None), None)
+        o['t1'] = max(o['t0'] + 0.3, nxt - 0.05) if nxt is not None else o['t0'] + 0.5
 for i in range(1, len(out)): out[i]['t0'] = max(out[i - 1]['t1'], min(out[i]['t0'], out[i]['t0']))
 cut = [0.0] + [(out[i - 1]['t1'] + out[i]['t0']) / 2 for i in range(1, len(out))] + [W[-1]['e'] + 0.6]
 for i, o in enumerate(out): o['c0'], o['c1'] = round(cut[i], 3), round(cut[i + 1], 3)

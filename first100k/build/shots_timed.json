@@ -5,10 +5,10 @@
   "ang": "VO",
   "text": "Sixty-six thousand, five hundred dollars.",
   "vis": "Black card: \"$66,500\" counts up in gold",
-  "t0": 645.78,
-  "t1": 646.28,
+  "t0": 0.0,
+  "t1": 3.21,
   "c0": 0.0,
-  "c1": 646.28
+  "c1": 3.235
  },
  {
   "n": 2,
@@ -16,9 +16,9 @@
   "ang": "F",
   "text": "That's how much of your own money it takes to get to your first hundred thousand.",
   "vis": "",
-  "t0": 646.28,
+  "t0": 3.26,
   "t1": 6.9,
-  "c0": 646.28,
+  "c0": 3.235,
   "c1": 7.31
  },
  {
