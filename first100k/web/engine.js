@@ -682,6 +682,7 @@ EL.clipboard = function (e, t) {
   e.lines.forEach((l, k) => { if (t < l.at) return; const ly = y + 330 + k * 170, n = Math.floor(clamp((t - l.at) / 0.6) * l.s.length);
     font(44, 700); g.fillStyle = l.color || '#111111'; g.fillText(l.s.slice(0, n), x + 90, ly);
     g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 90, ly + 56, w - 180, 3);
+    if (l.strike != null && t >= l.strike) { const k = ease(prog(t, l.strike, 0.35)); g.fillStyle = C.red; g.fillRect(x + 84, ly - 16, (g.measureText(l.s).width + 12) * k, 7); }
     if (n >= l.s.length && l.blank) { const q = ease(prog(t, l.at + 0.6, 0.3)); g.globalAlpha = q * p * fadeOut(e, t); font(44, 600); g.fillStyle = C.red; g.fillText('$ ______', x + 90, ly + 48 + 0); g.globalAlpha = p * fadeOut(e, t); } });
   g.restore(); g.globalAlpha = 1;
 };
@@ -725,14 +726,14 @@ EL.app = function (e, t) {
   const p = ease(prog(t, e.at, 0.45)); if (p <= 0) return; const w = 520, h = 980, x = e.x - w / 2, y = 50 + (1 - p) * 60;
   g.globalAlpha = p * fadeOut(e, t); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 50; rr(x, y, w, h, 60); g.fillStyle = '#0E0F12'; g.fill(); shadowOff();
   g.lineWidth = 5; g.strokeStyle = '#34353a'; g.stroke();
-  font(30, 600); g.fillStyle = C.dim; g.fillText('Recurring investment', x + 50, y + 130);
-  font(84, 800, 'pop'); g.fillStyle = C.white; g.fillText('$415', x + 50, y + 230); font(34, 600); g.fillStyle = C.dim; g.fillText('every month', x + 50, y + 280);
-  const rows = [['Into', e.fund || 'S&P 500 index fund'], ['Starts', 'This month'], ['Lasts', '6 years']];
+  font(30, 600); g.fillStyle = C.dim; g.fillText(e.title || 'Recurring investment', x + 50, y + 130);
+  font(84, 800, 'pop'); g.fillStyle = C.white; g.fillText(e.amt || '$415', x + 50, y + 230); font(34, 600); g.fillStyle = C.dim; g.fillText(e.sub || 'every month', x + 50, y + 280);
+  const rows = e.rows || [['Into', e.fund || 'S&P 500 index fund'], ['Starts', 'This month'], ['Lasts', '6 years']];
   rows.forEach((r, i) => { const q = ease(prog(t, e.at + 0.5 + 0.35 * i, 0.35)); if (q <= 0) return; const yy = y + 380 + i * 110; g.globalAlpha = q * p * fadeOut(e, t);
     rr(x + 40, yy - 60, w - 80, 90, 22); g.fillStyle = '#1A1B20'; g.fill(); font(30, 600); g.fillStyle = C.dim; g.fillText(r[0], x + 70, yy - 5);
     font(32, 800); g.fillStyle = i === 0 ? C.yellow : C.white; g.textAlign = 'right'; g.fillText(r[1], x + w - 70, yy - 5); g.textAlign = 'left'; });
   const q = ease(prog(t, e.at + 1.6, 0.4)); g.globalAlpha = q * p * fadeOut(e, t);
-  rr(x + 40, y + h - 170, w - 80, 100, 50); g.fillStyle = C.green; g.fill(); font(38, 800); g.fillStyle = C.white; g.textAlign = 'center'; g.fillText('Confirm', x + w / 2, y + h - 107); g.textAlign = 'left';
+  rr(x + 40, y + h - 170, w - 80, 100, 50); g.fillStyle = e.btnColor || C.green; g.fill(); font(38, 800); g.fillStyle = C.white; g.textAlign = 'center'; g.fillText(e.btn || 'Confirm', x + w / 2, y + h - 107); g.textAlign = 'left';
   g.globalAlpha = 1;
 };
 // Car icon (side view), red or white
@@ -770,4 +771,56 @@ drawThought = function (th, t) {
   if (t < th.t0 || t >= th.t1) return; const a = ease(prog(t, th.t0, 0.25)) * (1 - ease(prog(t, th.t1 - 0.14, 0.14)));
   const gr = g.createLinearGradient(0, 0, 900, 0); gr.addColorStop(0, 'rgba(10,10,10,0.55)'); gr.addColorStop(1, 'rgba(10,10,10,0)');
   g.globalAlpha = a; g.fillStyle = gr; g.fillRect(0, 0, 900, H); g.globalAlpha = 1; _drawThought(th, t);
+};
+
+// Balance screen of an investing app: balance, then a growth line that lands on its word
+EL.appbal = function (e, t) {
+  const p = ease(prog(t, e.at, 0.45)); if (p <= 0) return; const w = 520, h = 980, x = e.x - w / 2, y = 50 + (1 - p) * 60;
+  g.globalAlpha = p * fadeOut(e, t); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 50; rr(x, y, w, h, 60); g.fillStyle = '#0E0F12'; g.fill(); shadowOff();
+  g.lineWidth = 5; g.strokeStyle = '#34353a'; g.stroke();
+  font(30, 600); g.fillStyle = C.dim; g.fillText(e.title || 'Your account', x + 50, y + 130);
+  font(80, 800, 'pop'); g.fillStyle = C.white; g.fillText(e.bal, x + 50, y + 230);
+  font(30, 600); g.fillStyle = C.dim; g.fillText(e.balSub || '', x + 50, y + 280);
+  (e.rows || []).forEach((r, i) => { const q = ease(prog(t, r.at ?? e.at + 0.4 + 0.3 * i, 0.35)); if (q <= 0) return; const yy = y + 380 + i * 110; g.globalAlpha = q * p * fadeOut(e, t);
+    rr(x + 40, yy - 60, w - 80, 90, 22); g.fillStyle = r.hi ? 'rgba(255,210,31,0.16)' : '#1A1B20'; g.fill(); font(30, 600); g.fillStyle = C.dim; g.fillText(r.k, x + 70, yy - 5);
+    font(r.hi ? 40 : 32, 800, r.hi ? 'pop' : undefined); g.fillStyle = r.color || C.white; g.textAlign = 'right'; g.fillText(r.v, x + w - 70, yy - 5); g.textAlign = 'left'; });
+  if (e.big) { const q = ease(prog(t, e.big.at, 0.35)); if (q > 0) { g.globalAlpha = q * p * fadeOut(e, t); const k = 0.8 + 0.2 * q;
+      g.save(); g.translate(x + w / 2, y + h - 150); g.scale(k, k); font(e.big.size || 96, 900, 'pop'); g.fillStyle = e.big.color || C.yellow; g.textAlign = 'center'; g.fillText(e.big.s, 0, 0); g.restore();
+      font(30, 600); g.fillStyle = C.dim; g.textAlign = 'center'; g.fillText(e.big.sub || '', x + w / 2, y + h - 90); g.textAlign = 'left'; } }
+  g.globalAlpha = 1;
+};
+// Vertical bars per year with an optional reference line (e.g. the $6,000 deposit): bars [{label, v, at, color, vlabel}]
+EL.vbars = function (e, t) {
+  if (t < e.at) return; const n = e.bars.length, bw = e.w / n * 0.62, Y = v => e.y + e.h - e.h * v / e.max;
+  g.globalAlpha = ease(prog(t, e.at, 0.4)) * fadeOut(e, t);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(e.x, e.y + e.h, e.w, 3);
+  if (e.ref && t >= (e.ref.at ?? e.at)) { const q = ease(prog(t, e.ref.at ?? e.at, 0.6)); g.strokeStyle = e.ref.color || C.red; g.lineWidth = 6; g.setLineDash([22, 14]);
+    g.beginPath(); g.moveTo(e.x, Y(e.ref.v)); g.lineTo(e.x + e.w * q, Y(e.ref.v)); g.stroke(); g.setLineDash([]);
+    font(34, 800); g.fillStyle = e.ref.color || C.red; g.textAlign = 'right'; g.fillText(e.ref.label, e.x + e.w, Y(e.ref.v) - 22); g.textAlign = 'left'; }
+  e.bars.forEach((b, i) => { if (t < b.at) return; const q = easeIO(prog(t, b.at, 0.6)); const cx = e.x + e.w * (i + 0.5) / n, bh = (e.y + e.h - Y(b.v)) * q;
+    rr(cx - bw / 2, e.y + e.h - bh, bw, Math.max(bh, 2), Math.min(16, bw / 4)); g.fillStyle = b.color || C.green; g.fill();
+    font(30, 600); g.fillStyle = C.dim; g.textAlign = 'center'; g.fillText(b.label, cx, e.y + e.h + 46);
+    if (q > 0.6) { font(b.vsize || 40, 800, 'pop'); g.fillStyle = b.vcolor || C.white; g.fillText(b.vlabel, cx, e.y + e.h - bh - 20); }
+    g.textAlign = 'left'; });
+  g.globalAlpha = 1;
+};
+// Calendar pages: years flip by quickly, the last one stops (gold)
+EL.calflip = function (e, t) {
+  const p = ease(prog(t, e.at, 0.35)); if (p <= 0) return; const w = 520, h = 560, x = e.x - w / 2, y = e.y - h / 2;
+  const k = Math.min(e.labels.length - 1, Math.floor(Math.max(0, t - e.at) / (e.step || 0.22))); const last = k === e.labels.length - 1;
+  g.globalAlpha = p * fadeOut(e, t); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 50; rr(x, y, w, h, 34); g.fillStyle = '#F7F5F0'; g.fill(); shadowOff();
+  rr(x, y, w, 150, 34); g.fillStyle = last ? C.yellow : C.red; g.fill(); g.fillRect(x, y + 110, w, 40);
+  g.fillStyle = '#1B1B1E'; for (const dx of [130, w - 130]) { rr(x + dx - 14, y - 34, 28, 80, 14); g.fill(); }
+  font(48, 800); g.fillStyle = last ? C.black : C.white; g.textAlign = 'center'; g.fillText('YEAR', x + w / 2, y + 96);
+  font(250, 900, 'pop'); g.fillStyle = last ? C.black : '#111111'; g.fillText(e.labels[k], x + w / 2, y + 430); g.textAlign = 'left'; g.globalAlpha = 1;
+};
+// One horizontal bar split into two parts that grow on their words: segs [{v, color, label, sub, at}]
+EL.split = function (e, t) {
+  if (t < e.at) return; const tot = e.total || e.segs.reduce((a, s) => a + s.v, 0); let x = e.x; g.globalAlpha = ease(prog(t, e.at, 0.4)) * fadeOut(e, t);
+  rr(e.x, e.y, e.w, e.h, 20); g.fillStyle = C.faint; g.fill();
+  for (const s of e.segs) { const w = e.w * s.v / tot, q = easeIO(prog(t, s.at, 0.7)); if (t >= s.at) { rr(x + 3, e.y, Math.max(2, (w - 6) * q), e.h, 18); g.fillStyle = s.color; g.fill();
+      if (q > 0.6) { font(e.fs || 64, 900, 'pop'); g.textAlign = 'center'; g.fillStyle = s.tcolor || C.white; g.fillText(s.label, x + w / 2, e.y + e.h / 2 + 22);
+        font(34, 700); g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillText(s.sub || '', x + w / 2, e.y + e.h + 56); g.textAlign = 'left'; } }
+    x += w; }
+  g.globalAlpha = 1;
 };
