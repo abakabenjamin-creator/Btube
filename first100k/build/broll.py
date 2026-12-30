@@ -3,29 +3,17 @@ import json, sys
 sys.path.insert(0, '/home/user/Btube/first100k/build')
 from scenes import S, wt, a0, a1
 PLAN = {   # shot: ([clip ids], [cut words between them])
-    8:   ([3527, 33324], ['same']),                       # parked side by side -> hood up, car dead
-    11:  ([24409, 47832, 23048], ['leather', 'big']),     # dealership -> leather seats -> big screen
-    12:  ([22916], []),                                   # the clean used car
-    14:  ([44554, 23476], ['everybody']),                 # pulls in at work -> everybody photographing it
-    25:  ([38492, 17416], ['seven']),                     # paper across the table -> pen on the contract
-    40:  ([14850, 24907, 42039, 42367], ['pack', 'sit', 'doing']),   # alarm, lunch, traffic, for the car
-    85:  ([11195, 24970], ['behind']),                    # same traffic -> school bus
-    87:  ([32408, 13270], ['needed']),                    # hood up -> mechanic underneath
-    106: ([45706, 9607], ['moving']),                     # checking the app -> line barely moving
-    111: ([35223, 44541], ['nobody']),                    # new car arrives -> second new car
-    114: ([15831, 24064], ['trying']),                    # couple and the bills -> laptop at night
-    116: ([35244, 47833], ['very']),                      # shiny cars, very clean
-    118: ([17051, 241], ['another']),                     # one signature -> another signature
-    124: ([49817, 47832], ['you']),                       # parked far away -> spotless back seat
-    125: ([47159, 49064], []),                            # a French fry -> under the seat
-    131: ([2675, 52455], ['when']),                      # dashboard miles -> keeps driving, loan paid
-    137: ([4716, 15056], ["you'll"]),                     # own mechanic -> checks what the seller forgot
-    143: ([11697, 50635, 47588], ['camera', 'pressure']),  # sewing machine / camera / pressure washer
-    144: ([48714, 46755, 4533], ['good', 'more']),        # first customer, handshake, busier
-    148: ([38501, 24456], ['gives']),                      # the years go by -> keys handed over
-    150: ([49817], []),                                   # an empty spot
-    152: ([33969], []),                                   # both sixty-five
-    165: ([4832, 10451], ['your']),                      # leaving work early -> daughter calling
+    10: ([29959], []),                       # whatever you've put away so far: man checking his phone
+    17: ([46755], []),                       # they even shake hands on it
+    49: ([3110, 26091], ['couch']),          # a good basement, little lights -> the couch
+    50: ([24339], []),                       # Freedom came over to watch the game
+    55: ([47363, 33464], ['behind']),        # a car won't start (key) -> you're behind it
+    57: ([28777], []),                       # then it starts to roll
+    70: ([12141], []),                       # probably at the dentist
+    93: ([50112, 47254], ['fridge']),        # write it on a paper -> put it on the fridge
+    100: ([49137], []),                      # buy all your food with coupons: looking for discounts
+    131: ([357, 21380, 29994], ['clean', 'fix']),   # cut hair -> clean houses -> fix phones (repair bench, loose)
+    132: ([34239], []),                      # I sew
 }
 out = []
 for n, (ids, cuts) in PLAN.items():
