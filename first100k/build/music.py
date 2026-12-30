@@ -44,7 +44,8 @@ for i, (t, k, g) in enumerate(hits):
 fl.append(''.join(tags) + f'amix=inputs={len(tags)}:normalize=0,atrim=0:{D:.3f}[sfx]')
 # voice, sidechain-duck the music under it
 v = len(ins) // 2  # placeholder (index computed below)
-ins += ['-i', C + 'voice/First100K_voice_bleeped.wav']; vi = base + 3
+import os; VB = C + 'voice/First100K_voice_bleeped.wav'   # bleeped voice only exists when the script has curse words (censor.py)
+ins += ['-i', VB if os.path.exists(VB) else C + 'voice/First100K_voice.wav']; vi = base + 3
 fl.append(f'[{vi}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][vk]')
 fl.append('[mus][vk]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=450:makeup=1[duck]')
 fl.append('[duck]asplit=2[duck1][duckm]')

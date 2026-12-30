@@ -47,7 +47,7 @@ These come from the owner's corrections across Five Rules, River, Simon & Solomo
 - Voice: `VOICE_DEFAULTS.md` (Real Acent#1, 0.5, speed 1.0, no tags, HeyGen-guideline pauses, clean-up). Never speed up or stretch the voice in the edit.
 - Music follows the story, one cue per section with 1.5 s crossfades: tension under the hook, warm and curious for the story setup, steady minimal for explanations, cautionary for losses, somber for the hard part, hopeful for "what to do", building for the reveal, resolved for the close.
 - Music sits 14–20 dB under the voice (sidechain duck) and can rise a little at the close. Measure it with `work/bed.wav`; don't guess (the first car mix was 25 dB down and inaudible).
-- Swear words get the TV censor beep (Mixkit #1083, steady middle of the tone, a hair longer than the word), never cartoon sounds: the owner rejected coo, beep, cuckoo, hoot, quack and "kuu". Star the word on screen (`b****`).
+- Beep only videos whose script has curse words; no curse words = no beep at all. Those words get the TV censor beep (Mixkit #1083, steady middle of the tone, a hair longer than the word), never cartoon sounds: the owner rejected coo, beep, cuckoo, hoot, quack and "kuu". Star the word on screen (`b****`).
 - SFX are small: a soft whoosh on card entrances, a cash chime on the big money reveals, a stamp hit on PAID OFF. Nothing on every word.
 - Deliver at -16 LUFS for the 1080p mix as built, -14 LUFS for the 4K master (YouTube level).
 

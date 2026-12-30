@@ -7,6 +7,10 @@ ROOT = '/home/user/Btube/first100k/'
 SOUND = sys.argv[1] if len(sys.argv) > 1 else 'tv'
 OUT = sys.argv[2] if len(sys.argv) > 2 else ROOT + 'voice/First100K_voice_bleeped.wav'
 SPANS = [(390.86, 391.31)]          # "bitch" (Munger quote, shot 97): 'bi-' starts 390.88, '-tch' ends 391.28
+import os
+if not SPANS:   # only videos with curse words get a beep: no spans -> no bleeped file, music.py uses the clean voice
+    if os.path.exists(OUT): os.remove(OUT)
+    print('no curse words: no beep'); sys.exit()
 y, sr = sf.read(ROOT + 'voice/First100K_voice.wav'); mono = y.ndim == 1
 x = y if mono else y.mean(1); out = y.copy()
 def env(t, a=0.01, r=0.03): return np.minimum(1, t / a) * np.minimum(1, (t[-1] - t) / r)

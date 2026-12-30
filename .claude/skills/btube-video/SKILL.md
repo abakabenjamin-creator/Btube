@@ -1,6 +1,6 @@
 ---
 name: btube-video
-description: Master pipeline for Ben's Btube / Abaka Sika YouTube videos. Turns a script into a finished, edited avatar video in the MAIN MONK style (Monk 1 template). It covers the front/side/voiceover shot split, Real Acent#1 voice in HeyGen, the HeyGen avatar renders (looks 76 front, 77 side), word-synced graphic cards, b-roll matched to the exact words, real source screens, the locked presenter look (Main Monk skin smoothness + True wisdom room and skin colour), TV censor beep on swear words, a story-driven soundtrack with SFX, and 1080p + 4K exports. Use this skill whenever Ben gives a script and asks to make, generate, produce, render or edit a video, avatar video, YouTube video or "a video like the car/suit/100k one", or asks for any single stage of that process (shot list, voice, avatar renders, edit, graphics, b-roll, music, look, 4K), even if he doesn't name the skill.
+description: Master pipeline for Ben's Btube / Abaka Sika YouTube videos. Turns a script into a finished, edited avatar video in the MAIN MONK style (Monk 1 template). It covers the front/side/voiceover shot split, Real Acent#1 voice in HeyGen, the HeyGen avatar renders (looks 76 front, 77 side), word-synced graphic cards, b-roll matched to the exact words, real source screens, the locked presenter look (Main Monk skin smoothness + True wisdom room and skin colour), TV censor beep only when the script has curse words, a story-driven soundtrack with SFX, and 1080p + 4K exports. Use this skill whenever Ben gives a script and asks to make, generate, produce, render or edit a video, avatar video, YouTube video or "a video like the car/suit/100k one", or asks for any single stage of that process (shot list, voice, avatar renders, edit, graphics, b-roll, music, look, 4K), even if he doesn't name the skill.
 ---
 
 # Btube video: script to finished video
@@ -18,8 +18,8 @@ Read these before starting. They are short and they are the style law:
 Every new video copies The First $100,000 exactly, unless the owner asks for a change:
 - **Presenter look = look4** (`build/look4.py`, run by `build/look_run.sh`): skin **smoothness** from the Main Monk look (band smoothing scaled to face size, real pore texture kept, colour blotches evened) on top of the **True wisdom** room colour and skin tone (`build/tw_look.json`, fitted to the owner's "True wisdom.mp4" reference). No sharpening, no grain. Side camera gets its own measured shift so both cameras match. Never fall back to look2 (too orange, over-sharpened room) or look3 alone (skin not smooth enough).
 - **Graphics, b-roll, sources, music, SFX, mix levels, loudness**: exactly as in `first100k/build/` (scenes.py, broll.py, music.py) and `references/editing_rules.md`.
-- **Swear words**: bleeped with the TV censor beep (Mixkit #1083, bundled in `assets/`) via `build/censor.py`, and starred on screen (`b****`). Music mixes `voice/<Stem>_voice_bleeped.wav`.
-- **Renders**: per angle only, same script = reuse (rules below).
+- **Beep ONLY when the script has curse words.** Most videos have none: then there is no beep anywhere, `SPANS` in `build/censor.py` stays empty and `music.py` uses the clean voice. When the script does curse, bleep each word with the TV censor beep (Mixkit #1083, bundled in `assets/`) and star it on screen (`b****`); `music.py` then picks up `voice/<Stem>_voice_bleeped.wav`.
+- **Renders**: FRONT render = the front-view script alone; SIDE render = the side-view script alone. Never the full script on either angle. Same script = reuse (rules below).
 - Before delivery, compare a few frames of the new video side by side with the reference file above: same skin, same room colour, same card style.
 
 ## The stages
@@ -42,7 +42,7 @@ Every new video copies The First $100,000 exactly, unless the owner asks for a c
 Stages 6–8 only need the voice and timing, so do them while HeyGen renders. Start stage 9 the moment the renders land, because it is the longest. Run long jobs in the background with `nohup`, and check them with sleeps of about 10 minutes.
 
 ## RULE: never render the full script on an avatar angle
-The owner's standing rule. Each angle is rendered from its own separate script/audio containing **only that angle's lines**:
+The owner's standing rule, repeated by him more than once, so never forget it: **side render = side-view script alone, front render = front-view script alone.** Each angle is rendered from its own separate script/audio containing **only that angle's lines**:
 - FRONT render (look 76) = FRONT + FRONT close-up lines only → `python3 build/angle_cut.py front` → `voice/front_cut.mp3`
 - SIDE render (look 77) = SIDE lines only → `python3 build/angle_cut.py side` → `voice/side_cut.mp3`
 - VOICEOVER lines are rendered on **no** angle (cards, b-roll and source screens cover them).
@@ -100,6 +100,6 @@ Fix what you find, then re-check the fixed frames in the final file.
 
 ## When something is different
 - **New avatar, outfit or room:** `tw_look.json` (colour fit) and the Suit texture targets no longer apply. Re-fit with `build/tw_fit.py` / `tw_fit_side.py` against an owner reference clip (ask for one), keep the look4 method, and show stills before the full run.
-- **Swear word in the script:** set `SPANS` in `build/censor.py` from `build/words.json`, run it, star the word on any card.
+- **Curse word in the script (and only then):** set `SPANS` in `build/censor.py` from `build/words.json`, run it, star the word on any card.
 - **Short video or a single stage:** run only the stages needed. The same rules apply.
 - **No HeyGen access in the session:** stop at the shot list and voice script. Say what's needed: the HeyGen connector and credits.
