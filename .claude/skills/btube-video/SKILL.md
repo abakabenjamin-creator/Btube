@@ -43,6 +43,9 @@ Never upload the full voice to `create_video_from_avatar`, never render the full
 and composite run unchanged. Rendering full length on both angles paid for ~437 credits on The First $100,000; the per-angle
 way costs about 125 + 48 ≈ 175 credits for the same finished video (~20 credits per rendered minute).
 If the owner says not to render, render nothing (HeyGen or local) until told.
+**Same script = reuse the existing renders.** If the script (or the part being changed) has already been rendered on HeyGen,
+never render it again: re-edit from the existing `renders/*.mp4` (re-grade, re-cut, new graphics, new music). Only lines that
+are new or reworded may be rendered, and only on the angle that uses them. A new look, colour or edit never needs a new HeyGen render.
 
 ## Checkpoints: stop and ask only here
 1. **After the shot split.** Show the mix table (FRONT 40–50 %, SIDE 12–20 %, VO 35–45 %) and a sample of rows. A wrong split is cheap to fix now and expensive after rendering.
