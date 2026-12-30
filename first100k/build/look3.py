@@ -13,7 +13,16 @@ TW = json.load(open(R + 'build/tw_look.json')); C = np.array(TW['poly'], np.floa
 FINE, MID = 4.07 / 5.49, 1.0                    # reference / raw skin texture: fine band smoothed, mid band kept
 DA, DB, KL, DL = -1.2, 0.6, 26.7 / 27.9, 1.8           # skin chroma (colour fit adds a little red), tonal contrast + small lift to the reference
 src = R + 'renders/' + cam + '.mp4'; W, H, fps = 1920, 1080, 25.0
+SIDE = cam == 'side'
+if SIDE:   # side camera: warmth/brightness shift measured against the reference room + skin (tw_fit_side.py), contrast kept
+    J = TW['side']; RS = np.array([3.0, J['bg_ref'][0][1] - J['bg_src'][0][1], J['bg_ref'][0][2] - J['bg_src'][0][2]], np.float32)
+    sk = np.array(J['skin_ref'][0]) - np.array(J['skin_src'][0]) - RS
+    FINE, KL = 1.0, 1.0; DL, DA, DB = float(sk[0]), float(sk[1]), float(sk[2])   # side skin already as smooth as the reference
+    print('side room shift', np.round(RS, 1), 'skin shift', np.round(sk, 1), flush=True)
 def colour(f):
+    if SIDE:
+        lab = cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32) + RS
+        return cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
     x = f.reshape(-1, 3).astype(np.float32) / 255.0; r, g, b = x[:, 0], x[:, 1], x[:, 2]
     F = np.stack([r, g, b, r * r, g * g, b * b, r * g, g * b, r * b, np.ones_like(r)], 1)
     return np.clip(F @ C * 255.0, 0, 255).reshape(f.shape).astype(np.float32)
@@ -38,7 +47,7 @@ def look(f, ts):
     s1, s2 = 2 * fw / 280, 8 * fw / 280
     b1 = cv2.GaussianBlur(L, (0, 0), s1); b2 = cv2.GaussianBlur(L, (0, 0), s2)
     Ls = b2 + (b1 - b2) * MID + (L - b1) * FINE
-    mu = 108.4; Ls = mu + (Ls - mu) * KL + DL
+    mu = 108.4 if not SIDE else float(TW['side']['skin_src'][0][0]); Ls = mu + (Ls - mu) * KL + DL
     out = lab.copy(); out[..., 0] = Ls; out[..., 1] += DA; out[..., 2] += DB
     a = S[..., None]; lab = lab * (1 - a) + out * a
     return cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
