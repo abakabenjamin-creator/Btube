@@ -43,6 +43,8 @@ These come from the owner's corrections across Five Rules, River, Simon & Solomo
 - Side view starts already framed (no zoom after the cut); front push-ins are slow and eased.
 - Presenter audio is never the render's own track (it sounds hollow); the voice track is the clean HeyGen voice.
 
+- Subscribe + bell prompt once, ~2 min in, on a front shot; disclaimer bar on the first front shot (bottom-left, never over the ABAKA SIKA wordmark). Both are required in every video.
+
 ## Sound
 - Voice: `VOICE_DEFAULTS.md` (Real Acent#1, 0.5, speed 1.0, no tags, HeyGen-guideline pauses, clean-up). Never speed up or stretch the voice in the edit.
 - Music follows the story, one cue per section with 1.5 s crossfades: tension under the hook, warm and curious for the story setup, steady minimal for explanations, cautionary for losses, somber for the hard part, hopeful for "what to do", building for the reveal, resolved for the close.

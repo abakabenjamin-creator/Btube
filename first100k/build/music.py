@@ -32,9 +32,12 @@ hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']]
 for n, w in [(3, 'thirty'), (72, 'crosses'), (116, 'two'), (136, 'six')]:
     hits.append((wt(n, w) - 0.05, 'cash', -17))
 hits.append((wt(72, 'eleven'), 'stamp', -12))   # the 100k is reached
+if sc.get('bell') is not None:   # subscribe + bell prompt: click on Subscribe, click + ding on the bell (Mixkit #1113, #933)
+    b = sc['bell']; hits += [(b + 1.05, 'click', -10), (b + 2.35, 'click', -10), (b + 2.38, 'bell', -14)]
 base = len(ins) // 4
-for f in ('whoosh', 'cash', 'stamp'): ins += ['-i', M + f'sfx_{f}.mp3']
-fx = {'whoosh': base, 'cash': base + 1, 'stamp': base + 2}
+names = [f for f in ('whoosh', 'cash', 'stamp', 'click', 'bell') if any(h[1] == f for h in hits)]
+for f in names: ins += ['-i', M + f'sfx_{f}.mp3']
+fx = {f: base + i for i, f in enumerate(names)}
 cnt = {k: sum(1 for h in hits if h[1] == k) for k in fx}
 for k, j in fx.items(): fl.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,asplit={cnt[k]}' + ''.join(f'[{k}{q}]' for q in range(cnt[k])))
 used = {k: 0 for k in fx}; tags = []
@@ -45,7 +48,7 @@ fl.append(''.join(tags) + f'amix=inputs={len(tags)}:normalize=0,atrim=0:{D:.3f}[
 # voice, sidechain-duck the music under it
 v = len(ins) // 2  # placeholder (index computed below)
 import os; VB = C + 'voice/First100K_voice_bleeped.wav'   # bleeped voice only exists when the script has curse words (censor.py)
-ins += ['-i', VB if os.path.exists(VB) else C + 'voice/First100K_voice.wav']; vi = base + 3
+ins += ['-i', VB if os.path.exists(VB) else C + 'voice/First100K_voice.wav']; vi = base + len(names)
 fl.append(f'[{vi}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][vk]')
 fl.append('[mus][vk]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=450:makeup=1[duck]')
 fl.append('[duck]asplit=2[duck1][duckm]')

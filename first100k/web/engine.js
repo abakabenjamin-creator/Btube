@@ -429,13 +429,58 @@ function drawSide(sd, t) {
 // Channel furniture (reference): Subscribe button top-right, ABAKA SIKA wordmark bottom-right
 function drawBrand(a) {
   g.globalAlpha = a; SHADOW = true;
-  const bx = 1640, by = 40, bw = 244, bh = 62; rr(bx, by, bw, bh, bh / 2); g.fillStyle = C.red; g.fill();
-  rr(bx + 20, by + 16, 42, 30, 9); g.fillStyle = '#FFFFFF'; g.fill();
-  g.beginPath(); g.moveTo(bx + 36, by + 23); g.lineTo(bx + 36, by + 39); g.lineTo(bx + 50, by + 31); g.closePath(); g.fillStyle = C.red; g.fill();
-  font(34, 700, 'inter'); g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.fillText('Subscribe', bx + 74, by + bh / 2 + 1); g.textBaseline = 'alphabetic';
-  font(46, 800, 'inter'); g.textAlign = 'right'; shadowOn(0.8); g.fillText('ABAKA', 1872, 990); g.fillText('SIKA', 1872, 1036); shadowOff(); g.textAlign = 'left';
+  // subscribe + bell prompt (S.bell = start time): hand cursor taps Subscribe, then the bell, ~4.4 s, then back to normal
+  const u = S && S.bell != null ? (typeof T_NOW === 'number' ? T_NOW : 0) - S.bell : -1, on = u >= 0 && u < 4.6;
+  const grow = on ? ease(prog(u, 0, 0.45)) * (1 - ease(prog(u, 4.0, 0.5))) : 0, k = 1 + 0.4 * grow, subd = on && u >= 1.05 && u < 4.25;
+  const bx0 = 1640, by0 = 40, bw = 244, bh = 62;
+  g.save(); g.translate(bx0 + bw, by0); g.scale(k, k); g.translate(-(bx0 + bw), -by0);
+  const tap1 = on ? Math.max(0, 1 - Math.abs(u - 1.05) / 0.12) : 0; const pk = 1 - 0.07 * tap1;
+  g.save(); g.translate(bx0 + bw / 2, by0 + bh / 2); g.scale(pk, pk); g.translate(-(bx0 + bw / 2), -(by0 + bh / 2));
+  const bx = bx0, by = by0; rr(bx, by, bw, bh, bh / 2); g.fillStyle = subd ? '#3A3A3E' : C.red; g.fill();
+  if (subd) { font(32, 700, 'inter'); g.fillStyle = 'rgba(255,255,255,0.9)'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('Subscribed', bx + bw / 2, by + bh / 2 + 1); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+  else { rr(bx + 20, by + 16, 42, 30, 9); g.fillStyle = '#FFFFFF'; g.fill();
+    g.beginPath(); g.moveTo(bx + 36, by + 23); g.lineTo(bx + 36, by + 39); g.lineTo(bx + 50, by + 31); g.closePath(); g.fillStyle = C.red; g.fill();
+    font(34, 700, 'inter'); g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.fillText('Subscribe', bx + 74, by + bh / 2 + 1); g.textBaseline = 'alphabetic'; }
+  g.restore();
+  if (on) {   // bell button left of Subscribe
+    const bp = ease(prog(u, 1.3, 0.3)) * (1 - ease(prog(u, 4.0, 0.35))), cx = bx0 - 48, cy = by0 + bh / 2;
+    if (bp > 0) { const ring = u >= 2.35, tap2 = Math.max(0, 1 - Math.abs(u - 2.35) / 0.12);
+      g.save(); g.globalAlpha = a * bp; g.translate(cx, cy); g.scale(bp * (1 - 0.08 * tap2), bp * (1 - 0.08 * tap2));
+      g.beginPath(); g.arc(0, 0, 31, 0, 7); g.fillStyle = ring ? C.white : '#3A3A3E'; g.fill();
+      const wig = ring ? Math.sin((u - 2.35) * 34) * 0.42 * Math.max(0, 1 - (u - 2.35) / 1.1) : 0; g.rotate(wig);
+      g.fillStyle = ring ? C.black : C.white; g.beginPath();
+      g.moveTo(-14, 9); g.quadraticCurveTo(-12, 4, -12, -2); g.arc(0, -3, 12, Math.PI, 0); g.lineTo(12, -2); g.quadraticCurveTo(12, 4, 14, 9); g.closePath(); g.fill();
+      g.beginPath(); g.arc(0, 12, 4.2, 0, 7); g.fill(); g.beginPath(); g.arc(0, -16, 3, 0, 7); g.fill(); g.rotate(-wig);
+      if (ring && u < 3.6) { const r = (u - 2.35) / 1.25; g.globalAlpha = a * bp * (1 - r); g.strokeStyle = C.yellow; g.lineWidth = 4; g.lineCap = 'round';
+        for (const sd of [-1, 1]) for (const ang of [-0.5, 0, 0.5]) { const c = Math.cos(ang) * sd, s2 = Math.sin(ang); const r0 = 40 + 14 * r;
+          g.beginPath(); g.moveTo(c * r0, s2 * r0); g.lineTo(c * (r0 + 12), s2 * (r0 + 12)); g.stroke(); } }
+      g.restore(); }
+    // hand cursor: glides in, taps Subscribe (1.05 s), moves to the bell, taps it (2.35 s), leaves
+    const P = (t0, d) => ease(prog(u, t0, d));
+    let x = 1500 + (bx0 + 150 - 1500) * P(0.35, 0.6), y = 330 + (by0 + 44 - 330) * P(0.35, 0.6);
+    x += (cx + 6 - (bx0 + 150)) * P(1.55, 0.6); y += (cy + 12 - (by0 + 44)) * P(1.55, 0.6);
+    x += 260 * P(3.1, 0.6); y += 380 * P(3.1, 0.6);
+    const ca = Math.min(ease(prog(u, 0.3, 0.25)), 1 - ease(prog(u, 3.2, 0.45)));
+    if (ca > 0) { const press = Math.max(tap1, Math.max(0, 1 - Math.abs(u - 2.35) / 0.12));
+      if (press > 0) { g.globalAlpha = a * 0.5 * press; g.beginPath(); g.arc(x, y, 34 * (1.6 - press), 0, 7); g.fillStyle = C.white; g.fill(); }
+      g.save(); g.globalAlpha = a * ca; g.translate(x, y); g.scale(1.5 * (1 - 0.12 * press), 1.5 * (1 - 0.12 * press)); g.rotate(-0.18);
+      g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 34); g.lineTo(8, 26); g.lineTo(14, 39); g.lineTo(20, 36); g.lineTo(14, 24); g.lineTo(25, 24); g.closePath();
+      g.fillStyle = C.white; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 2.4; g.strokeStyle = C.black; g.lineJoin = 'round'; g.stroke(); g.restore(); }
+  }
+  g.restore(); g.globalAlpha = a;
+  font(46, 800, 'inter'); g.fillStyle = '#FFFFFF'; g.textAlign = 'right'; shadowOn(0.8); g.fillText('ABAKA', 1872, 990); g.fillText('SIKA', 1872, 1036); shadowOff(); g.textAlign = 'left';
+  // disclaimer (S.disclaimer = {t0, t1, str}): small frosted bar bottom-left, clear of the wordmark
+  const D = S && S.disclaimer, tn = typeof T_NOW === 'number' ? T_NOW : 0;
+  if (D && tn >= D.t0 - 0.1 && tn < D.t1 + 0.5) { const q = ease(prog(tn, D.t0, 0.4)) * (1 - ease(prog(tn, D.t1, 0.4)));
+    font(25, 600, 'inter'); const words = D.str.split(' '), lines = []; let ln = '';
+    for (const w of words) { const tr = ln ? ln + ' ' + w : w; if (g.measureText(tr).width > 1180 && ln) { lines.push(ln); ln = w; } else ln = tr; } lines.push(ln);
+    const h = 30 + 34 * lines.length, x = 60, y = 1040 - h + (1 - q) * 20;
+    g.globalAlpha = a * q; rr(x, y, 1240, h, 18); g.fillStyle = 'rgba(10,10,10,0.62)'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.22)'; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.92)'; lines.forEach((l, i) => g.fillText(l, x + 30, y + 40 + 34 * i)); }
   g.globalAlpha = 1;
 }
+let T_NOW = 0;
 // ---------- scene runner
 let S = null; const IMG = {}; let CLEAR = false; let SC = 1;
 // render scale: layout stays in 1920x1080 units, pixels are drawn at SC x (SC=2 -> native 3840x2160)
@@ -460,6 +505,7 @@ function composite(card, t) {
   g.drawImage(oc, 0, 0, W, H); g.restore();
 }
 function drawAt(t) {
+  T_NOW = t;
   G0.setTransform(SC, 0, 0, SC, 0, 0); OG.setTransform(SC, 0, 0, SC, 0, 0);
   g.clearRect(0, 0, W, H);
   const card = cardAt(t);
