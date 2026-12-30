@@ -68,3 +68,51 @@
 ## shopping list (0)
 ## smartphone repair (0)
 ## fixing phone (0)
+## electronics repair (5)
+101091 | motherboard being fixed
+101083 | motherboard repair in action
+101078 | conductive pens making contact with a motherboard
+101093 | conductive pen approaching a chipset
+101096 | pcb repair with conductive pen
+## fridge (15)
+40518 | pov inside a fridge
+8830 | timelapse of man putting groceries in fridge
+21338 | refrigerator full of fruits and vegetables
+49349 | girl chooses products from the supermarket refrigerators
+49350 | man chooses products from supermarket refrigerators
+47254 | boy and sister open the refrigerator to take two oranges
+47255 | teenager opens refrigerator to get a bar of butter
+10337 | storing a pot in a fridge viewed from the inside
+40525 | inside view of a fridge when a man takes a
+4930 | cans and bottles in a fridge detail view
+21818 | opening a store refrigerator door
+8829 | timelapse of man taking groceries from fridge
+4589 | young woman preparing a smoothie in a kitchen
+545 | woman setting the table
+901 | green juice in blender
+## basement (1)
+47087 | cellar basement with jars of preserves
+## cozy living room (11)
+52235 | a middle age mother helps her little daughter with paper
+52243 | a mother and her daughter bonding and hugging in the
+51377 | mom and daughter having a bonding time while creating christmas
+9612 | green screen television in the living room
+51373 | a young woman sitting on the couch oversees the creative
+51349 | mother and daughter working on creative christmas cards using red
+42901 | young woman stretching her body in her living room
+51329 | santa claus joyfully reads a letter on the couch
+51362 | a happy young mother and her daughter take a selfie
+51371 | a little girl with a santa red hat is personalizing
+51352 | a young mother supervises the creative christmas card making process
+## car starting (11)
+47914 | starting the car for a driving test
+47363 | close up of a man starting a car with keys
+40036 | young woman starting a jeep
+9231 | couple starting a romance trip
+33604 | mature woman starting her test drive
+101416 | couple kissing in vintage car
+25571 | girl approaching skating down the middle of the street
+101415 | couple sharing a moment of quiet support
+101409 | couple sharing a sweet moment
+34548 | girl gently skating in a parking lot
+34554 | girl skating slowly in a parking lot
