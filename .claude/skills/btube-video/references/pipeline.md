@@ -46,22 +46,34 @@ Follow `VOICE_DEFAULTS.md` exactly. In short:
 - `python3 voice/build.py` adds the 0.25 / 0.5 / 1.0 s pauses with room tone, repairs clicks, applies the clean-up chain and writes `voice/<Stem>_voice.wav` and `.mp3`. It prints duration and wpm; check there are no clicks and the transcript matches.
 - If a speech call errors or times out, ask the user before retrying (one automatic backoff retry only when the error says retryable).
 
-## 4. Avatar renders
-- Upload the finished voice: `create_asset_upload` → PUT the mp3 → `complete_asset_upload`, keep the `asset_id`.
-- Look IDs (same person, same room as Suit and Car):
-  - FRONT: "Benjamin Abaka -- 76", avatar_id `4e80b49a77ea4c22934e14d663407bd2`
-  - SIDE: "Benjamin Abaka -- 77", avatar_id `3f38263c37c44704921dfde280ced380`
-- `create_video_from_avatar` twice with the same `audioAssetId`: 1080p, 16:9, motion expressiveness "less", default engine. Confirm the credit cost with the user first.
-- Record ids in `$P/heygen_renders.json` (format: `car/heygen_renders.json`).
-- Poll `get_video` (never resubmit to check progress). Download to `renders/front.mp4` and `renders/side.mp4`. Both are frame-locked to the voice: timeline time = render time.
-- While renders run, do steps 5–8 (they only need the voice).
-
-## 5. Word timing
+## 4. Word timing (before the renders: the per-angle cut needs it)
 ```bash
 python3 build/transcribe.py      # faster-whisper small.en → build/words.json  [{w, s, e}]
 python3 build/timing.py          # aligns shots.py words → build/shots_timed.json  [{n, sec, ang, text, vis, t0, t1, c0, c1}]
 ```
 `t0/t1` = first/last word of the shot, `c0/c1` = cut points (midpoints between shots). Whisper writes numbers as digits ("45", "$700,000"); `wt()` in scenes.py falls back to the nth digit token for number words.
+
+## 5. Avatar renders: one short audio per angle (RULE: never the full script on an angle)
+- Cut the voice per angle (needs `build/shots_timed.json`):
+  ```bash
+  python3 build/angle_cut.py front   # FRONT + close-up lines -> voice/front_cut.mp3, build/front_map.json
+  python3 build/angle_cut.py side    # SIDE lines only        -> voice/side_cut.mp3,  build/side_map.json
+  ```
+  Each prints its render length and credit estimate (~20 credits per rendered minute). VO lines go on neither.
+- Upload each cut: `create_asset_upload` → PUT the mp3 → `complete_asset_upload`, keep both `asset_id`s.
+- Look IDs (same person, same room as Suit and Car):
+  - FRONT: "Benjamin Abaka -- 76", avatar_id `4e80b49a77ea4c22934e14d663407bd2` ← `front_cut.mp3`
+  - SIDE: "Benjamin Abaka -- 77", avatar_id `3f38263c37c44704921dfde280ced380` ← `side_cut.mp3`
+- `create_video_from_avatar` once per angle with that angle's `audioAssetId`: 1080p, 16:9, motion expressiveness "less", default engine.
+  Never the full voice. Confirm the credit cost with the user first.
+- Record ids in `$P/heygen_renders.json` (format: `car/heygen_renders.json`).
+- Poll `get_video` (never resubmit to check progress). Download to `renders/front_cut.mp4` and `renders/side_cut.mp4`, then
+  ```bash
+  python3 build/angle_expand.py front   # -> renders/front.mp4 on the full timeline (black where front isn't used)
+  python3 build/angle_expand.py side    # -> renders/side.mp4
+  ```
+  Check the printed frame count equals duration × 25. From here timeline time = render time, as before.
+- While renders run, do steps 6–8.
 
 ## 6. Graphics cards
 Rewrite `build/scenes.py` for this script (keep the helper functions at the top, replace the card list). Helpers:

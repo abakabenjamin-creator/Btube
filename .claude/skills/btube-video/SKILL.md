@@ -21,8 +21,8 @@ Read these before starting. They are short and they are the style law:
 | 1 | New project from template | `<folder>/` with scripts | 1 min |
 | 2 | Shot split: FRONT / FRONT close-up / SIDE / VOICEOVER | `shots.py`, `SHOT_LIST.md` | 15 min |
 | 3 | Voice: Real Acent#1, 0.5, pauses, clean-up | `voice/<Stem>_voice.wav` | 15 min |
-| 4 | Avatar renders: look 76 front + look 77 side, lip-synced to that voice | `renders/front.mp4`, `side.mp4` | HeyGen queue |
-| 5 | Word timing (Whisper + alignment) | `build/shots_timed.json` | 5 min |
+| 4 | Word timing (Whisper + alignment) | `build/shots_timed.json` | 5 min |
+| 5 | Avatar renders, **one short audio per angle**: look 76 from `voice/front_cut.mp3` (FRONT + close-up lines only), look 77 from `voice/side_cut.mp3` (SIDE lines only); expand back to the timeline | `renders/front.mp4`, `side.mp4` | HeyGen queue |
 | 6 | Graphic cards, word-synced | `build/scenes.json` | 1–2 h |
 | 7 | B-roll matched to exact words | `build/broll.json`, `clips/` | 1 h |
 | 8 | Source screens (real 2026 sources, ad-free) | `assets/receipts/*.png` | 20 min |
@@ -31,11 +31,22 @@ Read these before starting. They are short and they are the style law:
 | 11 | 4K (when asked) | `out/<Stem>_4K.mp4` + master | ~2 h compute |
 | 12 | QA, commit, push, send | | |
 
-Stages 5–8 only need the voice, so do them while HeyGen renders. Start stage 9 the moment the renders land, because it is the longest. Run long jobs in the background with `nohup`, and check them with sleeps of about 10 minutes.
+Stages 6–8 only need the voice and timing, so do them while HeyGen renders. Start stage 9 the moment the renders land, because it is the longest. Run long jobs in the background with `nohup`, and check them with sleeps of about 10 minutes.
+
+## RULE: never render the full script on an avatar angle
+The owner's standing rule. Each angle is rendered from its own separate script/audio containing **only that angle's lines**:
+- FRONT render (look 76) = FRONT + FRONT close-up lines only → `python3 build/angle_cut.py front` → `voice/front_cut.mp3`
+- SIDE render (look 77) = SIDE lines only → `python3 build/angle_cut.py side` → `voice/side_cut.mp3`
+- VOICEOVER lines are rendered on **no** angle (cards, b-roll and source screens cover them).
+Never upload the full voice to `create_video_from_avatar`, never render the full video twice. After the renders land,
+`python3 build/angle_expand.py front` and `... side` put each short render back on the full timeline, so the look, base cut
+and composite run unchanged. Rendering full length on both angles paid for ~437 credits on The First $100,000; the per-angle
+way costs about 125 + 48 ≈ 175 credits for the same finished video (~20 credits per rendered minute).
+If the owner says not to render, render nothing (HeyGen or local) until told.
 
 ## Checkpoints: stop and ask only here
 1. **After the shot split.** Show the mix table (FRONT 40–50 %, SIDE 12–20 %, VO 35–45 %) and a sample of rows. A wrong split is cheap to fix now and expensive after rendering.
-2. **Before spending HeyGen credits.** Confirm the voice settings, the looks (76 front, 77 side) and the credit cost of the two avatar renders.
+2. **Before spending HeyGen credits.** Confirm the voice settings, the looks (76 front, 77 side) and the credit cost of the two short per-angle renders (minutes printed by `angle_cut.py`).
 3. **Speech or render errors.** Ask before retrying, and never resubmit a create call to check progress. Poll `get_video` instead.
 
 Everything else is your call: card design, clip choice, music, framing. Make good choices, then report them.
