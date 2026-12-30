@@ -1,10 +1,10 @@
 """Bleep words in the voice (owner's request: we must not hear the word).
 voice/First100K_voice.wav -> voice/First100K_voice_bleeped.wav.  usage: censor.py [sound] [out]
-sounds: beep (classic TV 1 kHz), cuckoo (cuckoo-clock 'cu-ckoo'), hoot (deep owl/dove 'hooo'), coo (soft round 'coooo'), quack.
+sounds: kuu (voiced 'kuuuu', owner's choice), kuulow, beep (classic TV 1 kHz), cuckoo (cuckoo-clock 'cu-ckoo'), hoot (deep owl/dove 'hooo'), coo (soft round 'coooo'), quack.
 Spans are measured from the waveform, not Whisper."""
 import sys, numpy as np, soundfile as sf
 ROOT = '/home/user/Btube/first100k/'
-SOUND = sys.argv[1] if len(sys.argv) > 1 else 'beep'
+SOUND = sys.argv[1] if len(sys.argv) > 1 else 'kuu'
 OUT = sys.argv[2] if len(sys.argv) > 2 else ROOT + 'voice/First100K_voice_bleeped.wav'
 SPANS = [(390.86, 391.31)]          # "bitch" (Munger quote, shot 97): 'bi-' starts 390.88, '-tch' ends 391.28
 y, sr = sf.read(ROOT + 'voice/First100K_voice.wav'); mono = y.ndim == 1
@@ -23,6 +23,22 @@ def make(n):
         t1 = t[:m]; s[:m] = tone(np.full(m, 784.0), t1, (1, .35, .1)) * env(t1, .008, .05)
         t2 = t[:n - m - g]; s[m + g:] = tone(np.full(n - m - g, 622.0), t2, (1, .35, .1)) * env(t2, .008, .08)
         return s
+    if SOUND.startswith('kuu'):   # voiced 'k' + long 'uuu': glottal pulse train through /u/ formants (F1 310, F2 870, F3 2250 Hz)
+        import scipy.signal as ss
+        f0s = {'kuu': 210.0, 'kuulow': 135.0}[SOUND]
+        f0 = f0s * (1.06 - 0.12 * t / T) * (1 + 0.02 * np.sin(2 * np.pi * 5.5 * t))
+        ph = np.cumsum(f0 / sr); src = np.diff(np.floor(ph), prepend=0.0)   # one impulse per glottal cycle
+        src = ss.lfilter([1], [1, -0.97], src)                                # glottal tilt
+        v = np.zeros(n)
+        for fc, bw, gain in ((310, 70, 1.0), (870, 110, 0.45), (2250, 170, 0.12)):
+            r = np.exp(-np.pi * bw / sr); th = 2 * np.pi * fc / sr
+            v += gain * ss.lfilter([1 - r], [1, -2 * r * np.cos(th), r * r], src)
+        v *= np.minimum(1, np.maximum(0, (t - 0.045) / 0.035)) * np.minimum(1, (T - t) / 0.09)
+        k = int(0.05 * sr); burst = np.random.default_rng(1).normal(0, 1, k) * np.exp(-np.arange(k) / (0.012 * sr))
+        burst = ss.lfilter(*ss.butter(2, [1800, 5000], 'band', fs=sr), burst)
+        v /= np.max(np.abs(v)) + 1e-9; burst /= np.max(np.abs(burst)) + 1e-9
+        v[:k] += 1.0 * burst
+        return v
     if SOUND == 'quack':
         q, qs = sf.read(ROOT + 'assets/sfx/quack.wav'); q = q if q.ndim == 1 else q.mean(1)
         s = np.zeros(n); k = min(n, len(q)); s[:k] = q[:k]; s2 = np.zeros(n); off = int(0.22 * sr); k2 = min(n - off, len(q)); s2[off:off + k2] = q[:k2]
