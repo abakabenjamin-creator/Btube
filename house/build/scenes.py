@@ -102,9 +102,9 @@ vc(16, [T('NO THEORY', a0(16), 960, 300, 46, color=DIM), T('REAL PRICES', W(16, 
 fourp(17, 0, a0(17), a1(17))
 # ---------- PRICE
 c19 = a0(19)
-vc(19, [dict(type='charcard', at=W(19, 'rich') - 0.1, x=560, y=520, w=720, h=440, color=RED, name='Rich', lines=[dict(s='45 · married', at=W(19, 'both'), dy=230), dict(s='outside Boston', at=W(19, 'boston'), dy=320, color=DIM)]),
-        dict(type='charcard', at=W(19, 'freedom') - 0.1, x=1360, y=520, w=720, h=440, color=GOLD, name='Freedom', lines=[dict(s='45 · married', at=W(19, 'both'), dy=230), dict(s='outside Boston', at=W(19, 'boston'), dy=320, color=DIM)]),
-        T('SAME STREET', W(19, 'street'), 960, 900, 50, color=WHITE)])
+vc(19, [dict(type='charcard', at=W(19, 'two') - 0.1, x=560, y=520, w=720, h=440, color=RED, name='Rich', lines=[dict(s='45 · married', at=W(19, 'both'), dy=230), dict(s='outside Boston', at=W(19, 'boston'), dy=320, color=DIM)]),
+        dict(type='charcard', at=W(19, 'men') - 0.1, x=1360, y=520, w=720, h=440, color=GOLD, name='Freedom', lines=[dict(s='45 · married', at=W(19, 'both'), dy=230), dict(s='outside Boston', at=W(19, 'boston'), dy=320, color=DIM)]),
+        T('MEET THE TWO MEN', a0(19), 960, 220, 46, color=DIM), T('SAME STREET', W(19, 'street'), 960, 900, 50, color=WHITE)])
 vc(20, [T('EACH OF THEM', a0(20), 960, 220, 46, color=DIM),
         dict(type='rows', x=400, y=470, gap=220, w=1120, size=72, rule=True, rows=[dict(s='Take-home pay', v='$8,000 / mo', at=W(20, 'brings')), dict(s='Invested', v='$400,000', at=W(20, 'invested', 1, 0.7), vcolor=GOLD)])])
 vc(21, [T('TYPICAL HOME · BOSTON AREA', a0(21), 960, 330, 46, color=DIM), NUM(a0(21) + 0.2, 716000, y=600, size=210, color=GOLD, dur=1.4), T('the house each of them owns', W(21, 'typical'), 960, 780, 50)])
@@ -132,7 +132,7 @@ vc(39, [T('SELLING COSTS', a0(39), 960, 300, 46, color=DIM), BIG('6%', a0(39) + 
 vc(41, [T('HE WALKS AWAY WITH', a0(41), 960, 330, 46, color=DIM), NUM(a0(41) + 0.1, 457000, y=600, size=230, color=GOLD, dur=1.2),
         dict(type='stamp', at=round(a1(41) - 0.5, 2), x=1500, y=820, str='CASH', size=90, color=GREENL)])
 k42 = W(42, 'if', 1, 0.45) - 0.1
-card([T('HOME SALE · TAX-FREE PROFIT', a0(42), 960, 300, 46, color=DIM), BIG('$500,000', W(42, 'five', 1, 0.2), 560, 200, GOLD), T('married couple', W(42, 'couple'), 960, 700, 60)], a0(42), k42)
+card([T('HOME SALE · TAX-FREE PROFIT', a0(42), 960, 300, 46, color=DIM), BIG('$500,000', W(42, '$500', 1, 0.3) - 0.1, 560, 200, GOLD), T('married couple', W(42, 'couple'), 960, 700, 60)], a0(42), k42)
 receipt(42, 'irs701', k42, a1(42), 'IRS Topic 701 · Sale of your home · own and live in it 2 of the last 5 years')
 vc(43, [dict(type='rows', x=400, y=400, gap=200, w=1120, size=72, rule=True, rows=[dict(s='Single', v='$250,000', at=a0(43), vcolor=WHITE), dict(s='Married', v='$500,000', at=a0(43) + 0.3, vcolor=WHITE)]),
         GT("Freedom keeps all of it", W(43, 'keeps'), 960, 820, 66)])
@@ -168,7 +168,7 @@ vc(67, [T('PORTUGAL · HE RENTS', a0(67), 1320, 300, 46, color=DIM),
         T('− the move', W(67, 'twenty', 1, 0.4), 1320, 480, 56, color=RED), T('$437,000 invested', W(67, 'four', 1, 0.75), 1320, 640, 66, color=GOLD)])
 vc(68, [T('$437,000', a0(68), 560, 500, 110, fam=POP), T('+', a0(68) + 0.3, 960, 500, 100, color=DIM), T('$400,000', a0(68) + 0.4, 1360, 500, 110, fam=POP),
         NUM(W(68, 'eight', 1, 0.6), 837000, y=800, size=170, color=GOLD, dur=0.9)])
-vc(71, [dict(type='clipboard', at=a0(71), x=560, y=110, w=800, h=880, title='LIVE THERE 2–3 MONTHS',
+vc(71, [dict(type='clipboard', at=a0(71), x=560, y=110, w=800, h=880, title='LIVE THERE 2–3 MONTHS', gap=140,
               lines=[dict(s='Rent something small', at=a0(71) + 0.1), dict(s='Buy groceries', at=W(71, 'groceries', 1, 0.35)), dict(s='Take the bus', at=W(71, 'bus', 1, 0.6)), dict(s='See a doctor', at=W(71, 'doctor', 1, 0.8))])])
 # ---------- PAYCHECK
 vc(75, [T('MORNINGSTAR RESEARCH', a0(75), 960, 330, 46, color=DIM), T('How much can a retiree', W(75, 'retiree') - 0.4, 960, 520, 80, fam=POP),

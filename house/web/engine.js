@@ -756,7 +756,7 @@ EL.clipboard = function (e, t) {
   rr(x + w / 2 - 130, y - 26, 260, 96, 22); g.fillStyle = cg; g.fill(); rr(x + w / 2 - 50, y - 6, 100, 30, 14); g.fillStyle = '#1B1B1E'; g.fill();
   font(46, 800); g.fillStyle = '#111111'; g.fillText(e.title, x + 90, y + 190);
   g.fillStyle = C.red; g.fillRect(x + 90, y + 214, 120, 7);
-  e.lines.forEach((l, k) => { if (t < l.at) return; const ly = y + 330 + k * 170, n = Math.floor(clamp((t - l.at) / 0.6) * l.s.length);
+  e.lines.forEach((l, k) => { if (t < l.at) return; const ly = y + 330 + k * (e.gap ?? 170), n = Math.floor(clamp((t - l.at) / 0.6) * l.s.length);
     font(44, 700); g.fillStyle = l.color || '#111111'; g.fillText(l.s.slice(0, n), x + 90, ly);
     g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 90, ly + 56, w - 180, 3);
     if (l.strike != null && t >= l.strike) { const k = ease(prog(t, l.strike, 0.35)); g.fillStyle = C.red; g.fillRect(x + 84, ly - 16, (g.measureText(l.s).width + 12) * k, 7); }
