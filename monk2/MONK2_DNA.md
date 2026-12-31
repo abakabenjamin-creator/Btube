@@ -12,6 +12,8 @@
 - **Channel items:** the look4 presenter, the small red Subscribe pill top-right, the subscribe + bell prompt about 2 min in, the early disclaimer, the 8 s "Subscribe or Follow / @Abakasika" end card, the beep only for curse words.
 - **Production rules:** per-angle renders, never re-rendering the same script, `VOICE_DEFAULTS.md`, and the frame-by-frame QA before sending.
 
+**Monk 2 files:** this DNA (editing and production), `monk2/MONK2_DELIVERY.md` (how he talks, measured), `prompts/SCRIPT_PROMPT_MONK2.md` (paste-ready script prompt).
+
 **What Monk 2 decides when it is chosen:** the story structure, script formula, chapter system, delivery by angle, fast/slow pacing contrast, the quiet text styles (quote cards, word-by-word captions, statement cards), illustrated and archival b-roll, and music and silence. §8 lists how it differs from the source video.
 
 **About the source (observable)**
@@ -64,7 +66,7 @@ Retention devices used across the whole video:
 2. **Chapter card:** number plus title, read aloud.
 3. **Story or evidence** (personal story, study or parable), with b-roll.
 4. **Named principle** (framework, quote card or receipt).
-5. **Takeaway line**, then a silent beat.
+5. **Takeaway line**, then a paragraph break (1.0 s).
 
 ### 1.4 Script style (observed from the transcript)
 - **Pace:** 2,670 words in 1,165 s of the creator's content = **138 words per minute** overall. Median phrase length is 8 words.
@@ -205,7 +207,7 @@ Retention devices used across the whole video:
 | 7:00–7:25 | joke → chapter 3 | front wide 12 s, side setup, card "3 MAKE THE CALL" | wide → side → card | hold → card wipe | whoosh | humour | reset after ads |
 | 7:26–8:33 | CFO explains vs CEO decides | boardroom b-roll; FRAGILE box prop; neon icons by the hands; silhouette quotes #1–#3 | front / side | icons per word, then a quiet contrast | bed | recognition | contrast teaches |
 | 8:34–9:12 | 3A pyramid; tweet; "let silence work" | glass pyramid fills tier by tier; aurora statement card; mock tweet | side / front / graphics | graphic returns between cuts | bed drops on "silence" | confidence | framework + example |
-| 9:13–10:31 | parable of greed ("Enough") | front wide 16 s; card 4; painterly fields; torn-paper quotes; POV run; sunset → blue hour → dark grass | wide / film b-roll | bookend location, 1.5 s silent beat | rising then falling score | dread → reflection | story pull |
+| 9:13–10:31 | parable of greed ("Enough") | front wide 16 s; card 4; painterly fields; torn-paper quotes; POV run; sunset → blue hour → dark grass | wide / film b-roll | bookend location, 1.5 s silent beat (source) | rising then falling score | dread → reflection | story pull |
 | 10:33–12:52 | his career path (campus → banking → CEO) | long 25 s take; card 5; office, campus, library, Wall St, towers | wide, close-up on the honest line | b-roll per life step | bed | humility | relatability |
 | 12:54–13:18 | "Principle #1" receipt; skill list | receipt prop with marker highlight; labelled b-roll per skill; upgrade arrow | front / side | list at ~1.2 s per item | pops | clarity | actionable list |
 | 13:19–14:01 | "the next one is a bit heavy" → abuse | card 6; 2D illustration (child, clock, door, scribble, words) | wide → animation | slow, held | felt-piano bed swells | gravity, safety | open loop, emotional peak |
@@ -264,7 +266,7 @@ They come from physical life (music, receipts, bricks, corners, scoreboards) and
 ### 3.8 Emotion
 - Specific sensory detail: 8 p.m., the doorbell, "took my hand gently and kissed it".
 - Understatement: "And that was the last time I saw him."
-- Then **silence (1.5–3 s)**, then a forward-looking line.
+- Then a paragraph break (1.0 s, the `VOICE_DEFAULTS.md` maximum; the source holds 1.5–3 s, which needs the owner's OK), then a forward-looking line.
 
 ### 3.9 Transitions between ideas
 - "Okay, the next one is…", "Our final lesson is a question…", "This leads to the question that splits all performers into two camps."
@@ -310,7 +312,7 @@ The avatar cannot improvise gestures, so delivery comes from three things:
   - jokes and lists brisk (aim for 145–155 wpm);
   - heavy story slower (add pauses rather than changing settings);
   - ending calm.
-- **Pacing target for the finished cut:** 135–145 wpm overall, more than 25 pauses over 1 s in a 15–20 min video, about 4–6 deliberate silent beats (1.5–3 s) after the big lines.
+- **Pacing target for the finished cut:** 135–145 wpm overall, paragraph breaks (1.0 s) after each story punchline, chapter's last line and the emotional peak. Longer silences (1.5–10 s, as in the source) only with the owner's OK, because `VOICE_DEFAULTS.md` says no extra beats. See `monk2/MONK2_DELIVERY.md`.
 - **Eye contact by angle:** front = into the lens (look 76); side = off-camera (look 77). Never use the side angle for a direct "you" line.
 
 ---
@@ -354,7 +356,7 @@ The avatar cannot improvise gestures, so delivery comes from three things:
 - **Question on SIDE, answer on FRONT.**
 - Reflective passages alternate side and front about every 2–3 s.
 - Punch in to a close-up for 1–2 lines, then back to wide.
-- The silent beat after a punchline is 1–1.5 s, held on the presenter or the last b-roll.
+- After a punchline, the 1.0 s paragraph break plays on the presenter or the last b-roll (longer only with the owner's OK).
 
 ### 5.3 B-roll rules
 - Lists: 1 shot per item, 0.8–1.5 s, each with a small label if the item is a word (white text in a dark rounded box, mid-left).
@@ -409,7 +411,7 @@ The source's own colours (sampled from the recording, approximate): amber `#FFAD
   - stories: a tension pulse;
   - heavy story: felt piano;
   - final lesson: warm strings that grow through the montage, then thin out for the last talk.
-- **Bed level:** 18–22 dB under the voice during speech, rising 6–10 dB into silent beats and statement cards. Duck again on the next word (side-chain, 150 ms attack, 400 ms release). **Drop the music completely** for 1–2 s before the most important line of the video.
+- **Bed level:** 18–22 dB under the voice during speech, rising 6–10 dB into paragraph breaks and statement cards. Duck again on the next word (side-chain, 150 ms attack, 400 ms release). **Drop the music completely** for 1–2 s before the most important line of the video.
 - **Beat sync:** montage cuts on the beat where the words allow; words win over beats.
 
 ### 5.8 SFX placement
@@ -486,7 +488,7 @@ CAMERA / LOOK
 - look4 presenter (locked). Front wide centred; side 3/4. Close-up punch-ins on 1–2 lines per lesson. Slow 3–5 % push-ins on documents, photos and the final line. Lifted blacks, soft highlights, warm skin against a cool background.
 
 EDITING
-- Hard cuts on the word. Mean shot about 4–5 s, median about 2.5 s; alternate fast montages (0.8–1.5 s) with long held takes (15 s or more). Question on side → answer on front. A 1–1.5 s silent beat after each lesson's line. At most 3 light-leak or dip-to-white transitions.
+- Hard cuts on the word. Mean shot about 4–5 s, median about 2.5 s; alternate fast montages (0.8–1.5 s) with long held takes (15 s or more). Question on side → answer on front. A 1.0 s paragraph break after each lesson's line (no longer without the owner's OK). At most 3 light-leak or dip-to-white transitions.
 
 MUSIC / SFX
 - Hook voice-led (bed off or about −30 dB). New cue at each chapter card. Bed 18–22 dB under the voice, swelling 6–10 dB into silences; drop it fully before the video's key line. Felt piano for the heavy story; warm strings for the final montage. SFX: paper whoosh on chapter wipes, soft pops on tiles and icons, projector hum on archival. No impacts on emotional lines.

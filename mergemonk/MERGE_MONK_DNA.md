@@ -22,6 +22,8 @@
   - music that swells into silences and drops before the key line.
 - **Where the two disagree,** §9 records which rule this file uses.
 
+**Merge Monk files:** this DNA, `prompts/SCRIPT_PROMPT_MERGE_MONK.md` (script prompt). Delivery references: `monk1/MONK1_DELIVERY.md` for content lessons, `monk2/MONK2_DELIVERY.md` for stories, the heavy lesson and the ending.
+
 Details and measurements live in the two source files. This file is the combined law when Merge Monk is chosen. If something isn't covered here, follow Main Monk first, then Monk 2.
 
 ---
@@ -119,7 +121,7 @@ Details and measurements live in the two source files. This file is the combined
 | Ending | FRONT, one long take, close-up on the last line | |
 
 - **Runtime shares (Main Monk):** FRONT 40–50 %, SIDE 12–20 %, VOICEOVER 35–45 %. SIDE shots 1.5–4 s, never more than 7 s.
-- **Voice pace:** 135–145 wpm overall. More than 25 pauses over 1 s in a 15–20 min video. 4–6 deliberate silent beats (1.5–3 s) after the big lines, added as script pauses (no voice-setting changes).
+- **Voice pace:** 135–145 wpm overall. Pauses follow `VOICE_DEFAULTS.md`: 1.0 s paragraph breaks after each story punchline, chapter's last line and the emotional peak. No longer silences without the owner's OK.
 
 ---
 
@@ -133,7 +135,7 @@ Details and measurements live in the two source files. This file is the combined
 - **Monk 2 contrast on top of that:**
   - lists and montages at 0.8–1.5 s per shot;
   - one long held take (15 s or more) is allowed only in the bridge joke, the heavy story and the close;
-  - a 1–1.5 s silent beat after each chapter's last line.
+  - a 1.0 s paragraph break after each chapter's last line.
 - **Pace through the video:**
   - the hook is fastest;
   - the middle stays steady, with no slow middle;
@@ -222,7 +224,7 @@ Details and measurements live in the two source files. This file is the combined
   - a tension pulse for stories;
   - felt piano for the heavy chapter;
   - warm strings building through the final montage, thinning out for the close.
-- **Levels:** 18–22 dB under the voice, swelling 6–10 dB into silent beats and statement cards, ducking on the next word.
+- **Levels:** 18–22 dB under the voice, swelling 6–10 dB into paragraph breaks and statement cards, ducking on the next word.
 - **Silence:** drop the music completely for 1–2 s before the key line of the video and about 1 s before a peak reveal.
 
 **SFX:**
@@ -270,7 +272,7 @@ Make a Btube long-form video in the MERGE MONK DNA (Main Monk + Monk 2).
 COLOURS: brand only: red #D3161C (white text), gold #FFD21F (black text, one per card), green #0B7A3B (white text), black #0A0A0A backgrounds, white text. No other palette.
 SCRIPT: hook = Arc ("I went from <low> to <high>") → Promise → 3–4 visual Benefits → Map ("Let's dive in"). <N> chapters, each: Bridge → "Number n: <title>" → Proof (story, study or parable) → Named principle → quotable line + silence. Order practical → personal → heavy (warned) → meaning. About 8-word phrases, a question before each reveal. Close: personal answer → universal line → imperative → "Thank you".
 ANGLES (HeyGen, VOICE_DEFAULTS, per-angle renders): FRONT 40–50 % (answers, "you" lines, jokes; close-up for admissions and takeaways), SIDE 12–20 % (setup questions, transitions; 1.5–4 s), VO 35–45 % (new-point cards, numbers, lists, stories, quotes).
-PACE: content 3–4 s per shot, 10–15 angle changes a minute, cut mid-sentence on "and / so / but / because"; lists and montages 0.8–1.5 s; long held takes only for the bridge joke, the heavy story (no graphics, up to 60 s) and the close; 1–1.5 s silence after each chapter's last line.
+PACE: content 3–4 s per shot, 10–15 angle changes a minute, cut mid-sentence on "and / so / but / because"; lists and montages 0.8–1.5 s; long held takes only for the bridge joke, the heavy story (no graphics, up to 60 s) and the close; a 1.0 s paragraph break after each chapter's last line.
 GRAPHICS: chapter card (prop collage, number tile gold → green → red, title built word by word, paper-tear wipe) + chapter badge top-left; framework, list, icon, principle, quiz, data callout, calculator, source scroll, real-person photo, soft-3D objects on black with a red glow; floating questions on SIDE; quote cards on darkened b-roll; statement cards on black with a gold keyword box; receipts with a gold marker. Everything word-synced, never blank, off the face.
 B-ROLL: exact-word match, about 2 s; stories shot like a short film with no stand-in faces; real places and people; illustration for trauma; archival montage for life studies.
 LOOK: look4, punch-ins on admissions, slow 3–5 % push-ins, hard cuts, at most 3 light leaks.
