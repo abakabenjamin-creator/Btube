@@ -64,3 +64,5 @@ million/assets/music/*.wav
 million/assets/dl_*/
 million/assets/sfx/
 million/voice/bleep_*.mp3
+tools/dl_*/
+million/work/
