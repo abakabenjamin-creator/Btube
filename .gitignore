@@ -50,3 +50,17 @@ first100k/assets/music/*.wav
 first100k/assets/dl_*/
 first100k/assets/sfx/
 first100k/voice/bleep_*.mp3
+million/voice/*.wav
+million/voice/*.mp3
+million/preview/
+million/node_modules
+million/clips/
+million/renders/
+million/out/
+million/build/transcribe.log
+million/work/
+million/build/*.log
+million/assets/music/*.wav
+million/assets/dl_*/
+million/assets/sfx/
+million/voice/bleep_*.mp3

@@ -26,6 +26,6 @@ for i,((s,a,txt,v),x) in enumerate(zip(SH,d)):
     t+=x
 L+=['','## Making the avatar parts','',
 '1. Generate the whole script once as audio (Real Acent#1, expressiveness 0.5, no tags) and add the pauses in the edit, as in `VOICE_DEFAULTS.md`.',
-'2. Lip-sync that one audio file twice: once on the FRONT avatar look and once on the SIDE look. Both renders are then in sync with the same audio.',
-'3. Cut between them by this list: FRONT and FRONT close-up come from the front render (close-up = a tighter crop), SIDE from the side render, and VOICEOVER covers the presenter with b-roll and cards while his voice keeps running.']
+'2. Cut that audio per angle: the FRONT render gets only the FRONT and FRONT close-up lines (`build/angle_cut.py front`), the SIDE render gets only the SIDE lines (`build/angle_cut.py side`). Never the full script on either angle; VOICEOVER lines are not rendered at all.',
+'3. Put each short render back on the timeline (`build/angle_expand.py`) and cut between them by this list: FRONT and FRONT close-up come from the front render (close-up = a tighter crop), SIDE from the side render, and VOICEOVER covers the presenter with b-roll and cards while his voice keeps running.']
 open('/home/user/Btube/first100k/SHOT_LIST.md','w').write('\n'.join(L)+'\n'); print(len(L),'lines')

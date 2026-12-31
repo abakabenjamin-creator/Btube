@@ -28,4 +28,4 @@ done
 sed -i 's|^SPANS = .*|SPANS = []   # (t0, t1) seconds of each word to bleep, from build/words.json|' $DST/build/censor.py
 chmod +x $DST/build/*.sh
 echo "created $DST"
-echo "next: write $DST/shots.py from the script (see shots_example.py), then: python3 make_shotlist.py > SHOT_LIST.md"
+echo "next: write $DST/shots.py from the script (see shots_example.py), then: python3 make_shotlist.py   (writes SHOT_LIST.md itself)"

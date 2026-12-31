@@ -37,7 +37,7 @@ SH = [('HOOK', 'VO', 'Forty-five thousand dollars.', 'Close-up: window sticker, 
 - The line text must be the user's exact words, in order, covering the whole script; timing aligns these words to the audio.
 - Targets from Monk 1 (`monk1/angles/angle_pattern.md`): FRONT 40–50 %, SIDE 12–20 %, VO 35–45 %, 10–15 angle changes a minute. Put every number, statistic, list and story beat on VO so it can be shown.
 
-Then `python3 make_shotlist.py > SHOT_LIST.md` prints the mix table. Show the user the table and a few sample rows before spending HeyGen credits.
+Then `python3 make_shotlist.py` writes SHOT_LIST.md with the mix table (do not redirect its output into the file). Show the user the table and a few sample rows before spending HeyGen credits.
 
 ## 3. Voice
 Follow `VOICE_DEFAULTS.md` exactly. In short:
