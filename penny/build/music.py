@@ -1,5 +1,5 @@
 """Soundtrack: one music cue per story section (crossfaded), ducked under the voice,
-plus SFX: soft whoosh on every card entrance, cash chime on the big money reveals, stamp on PAID OFF.
+plus SFX: soft whoosh on every card entrance, cash chime on the big money reveals. Chapter cards get the whoosh as the paper tears.
 Writes work/mix.wav (voice + music + sfx)."""
 import json, subprocess
 C = '/home/user/Btube/penny/'; M = C + 'assets/music/'
@@ -10,9 +10,9 @@ for o in S:
     if not sec or o['sec'] != sec[-1][0]: sec.append([o['sec'], o['c0']])
 start = {k: t for k, t in sec}
 # section -> cue, gain (dB, before ducking). Mood follows the story.
-CUES = [('HOOK', 'hook', 4), ('STORY', 'story', -2), ('THE EARLY YEARS', 'grind', 1), ('RICH STOPS', 'stops', 3),
-        ('YEAR ELEVEN', 'turn', 2), ('THE SECOND 100K', 'build', -3), ('YOUR NUMBER', 'explain1', -3), ('MUNGER', 'munger', -1),
-        ('THE OTHER WAY', 'caution', 0), ('GET THERE FASTER', 'hustle', -6), ('THE FINE PRINT', 'explain2', -1), ('CLOSE', 'close', -5)]
+CUES = [('HOOK', 'hook', 4), ('BRIDGE', 'story', -2), ('1 DOUBLING', 'explain1', -3), ('2 EARLY', 'build', -3),
+        ('3 SIDE', 'caution', 0), ('4 ALONE', 'explain2', -1), ('5 PRICE', 'munger', -5), ('6 PEOPLE', 'story', -2), ('CLOSE', 'close', -5)]
+# Monk 2: one cue per chapter; the heavy chapter (5) sits lower under him. PENNY set-up rides on the BRIDGE cue.
 XF = 1.5
 ins, fl = [], []
 for i, (k, cue, g) in enumerate(CUES):
@@ -30,9 +30,9 @@ def wt(n, w):
     o = next(x for x in S if x['n'] == n); W = json.load(open(C + 'build/words.json'))
     return next(x['s'] for x in W if x['s'] >= o['t0'] - 0.1 and x['w'].strip().lower().startswith(w))
 hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']] + ([(EC['t0'], 'whoosh', -13)] if EC else [])
-for n, w in [(3, 'thirty'), (72, 'crosses'), (116, 'two'), (136, 'six')]:
-    hits.append((wt(n, w) - 0.05, 'cash', -17))
-hits.append((wt(72, 'eleven'), 'stamp', -12))   # the 100k is reached
+nums = {e['to']: e['at'] for c in sc['cards'] for e in c['els'] if e.get('type') == 'num'}
+for v in (5368709, 8000000): hits.append((nums[v] - 0.05, 'cash', -17))     # day 30 penny, Ronald Read's estate
+hits.append((next(x['t0'] for x in S if x['n'] == 71) + 0.15, 'cash', -17))  # Freedom's $400,000
 if sc.get('bell') is not None:   # subscribe + bell prompt: click on Subscribe, click + ding on the bell (Mixkit #1113, #933)
     b = sc['bell']; hits += [(b + 1.05, 'click', -10), (b + 2.35, 'click', -10), (b + 2.38, 'bell', -14)]
 base = len(ins) // 4
