@@ -88,6 +88,13 @@ def house(x, y, s, at, color=WHITE): return dict(type='icons', at=round(at, 2), 
     dict(type='text', str='⌂', at=round(at, 2), x=x, y=y, size=int(220 * s), weight=800, color=color, fam=POP, align='center')
 def ICONS(items, k, at, until=None): return dict(type='icons', at=round(at, 2), active=k, items=items, **({'until': round(until, 2)} if until else {}))
 
+P4I = [dict(icon='tag', label='PRICE', tint='gold'), dict(icon='pin', label='PLACE', tint='gold'), dict(icon='cash', label='PAYCHECK', tint='gold'), dict(icon='people', label='PEOPLE', tint='gold')]
+def fourp_orbs(n):   # owner's style: active P big and gold in the centre, neighbours dim at the sides, each on its word
+    ts = [W(n, w) - 0.1 for w in ('price', 'place', 'paycheck', 'people')]
+    els = [T("THE FOUR P'S", a0(n), 960, 150, 46, color=DIM), dict(ICONS(P4I, 0, a0(n), ts[0]), overview=True)]
+    for k in range(4): els.append(ICONS(P4I, k, ts[k], ts[k + 1] if k < 3 else None))
+    return vc(n, els)
+
 # ---------- HOOK
 vc(1, [ICONS([dict(icon='house', label='RICH', tint='red'), dict(icon='house', label='FREEDOM', tint='gold')], 0, a0(1), W(1, 'same', 1)),
        T('SAME STREET', W(1, 'street'), 960, 300, 70, fam=POP), T('SAME SALARY', W(1, 'salary'), 960, 520, 70, fam=POP), T('SAME SAVINGS', W(1, 'savings'), 960, 740, 70, fam=POP, color=GOLD)])
@@ -99,7 +106,7 @@ vc(2, [dict(type='span', at=a0(2), x=300, y=420, w=1320, h=80, a0=45, a1=70, tic
 # ---------- STORY
 vc(16, [T('NO THEORY', a0(16), 960, 300, 46, color=DIM), T('REAL PRICES', W(16, 'real'), 960, 500, 110, fam=POP), T('+', W(16, 'simple') - 0.2, 960, 640, 90, color=DIM),
         T('SIMPLE MATH', W(16, 'simple'), 960, 800, 110, fam=POP, color=GOLD)])
-fourp(17, 0, a0(17), a1(17), times=[W(17, 'price') - 0.1, W(17, 'place') - 0.1, W(17, 'paycheck') - 0.1, W(17, 'people') - 0.1])
+fourp_orbs(17)
 # ---------- PRICE
 c19 = a0(19)
 vc(19, [dict(type='charcard', at=W(19, 'two') - 0.1, x=560, y=520, w=720, h=440, color=RED, name='Rich', lines=[dict(s='45 · married', at=W(19, 'both'), dy=230), dict(s='outside Boston', at=W(19, 'boston'), dy=320, color=DIM)]),
@@ -227,7 +234,7 @@ card([dict(type='clipboard', at=a0(118), x=560, y=110, w=800, h=880, title='BEFO
 vc(124, [dict(type='clipboard', at=a0(124), x=560, y=110, w=800, h=880, title='MY TUESDAY',
                lines=[dict(s='Dinner with: ______', at=W(124, 'dinner', 1, 0.55)), dict(s='Call when sick: ______', at=W(124, 'call') - 0.1)])])
 # ---------- CLOSE
-fourp(131, 0, a0(131), a1(131), times=[W(131, 'price') - 0.1, W(131, 'place') - 0.1, W(131, 'paycheck') - 0.1, W(131, 'people') - 0.1])
+fourp_orbs(131)
 c = a0(133) + 0.2
 vc(133, [T('YOUR NUMBER, TONIGHT', a0(133), 960, 200, 46, color=DIM),
          dict(type='rows', x=460, y=380, gap=150, w=1000, size=66, rule=True, rows=[dict(s='What your home would sell for', at=a0(133) - 0.0, v=''), dict(s='− what you owe', at=W(133, 'owe', 1, 0.2), tcolor=RED),

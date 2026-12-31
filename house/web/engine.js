@@ -735,6 +735,11 @@ function icon3d(kind, x, y, r, tint, a) {
 // Icon carousel: the active icon big in the centre with its label; the others smaller and dim at the sides (slides in).
 EL.icons = function (e, t) {
   if (t < e.at || (e.until != null && t >= e.until)) return; const k = e.active, n = e.items.length; const sl = easeIO(prog(t, e.at, 0.55));
+  if (e.overview) {   // all items in a row, small and dim, before the first one is named
+    const sp = 1440 / n, a = ease(prog(t, e.at, 0.4)) * fadeOut(e, t);
+    for (let j = 0; j < n; j++) { const x = 960 + (j - (n - 1) / 2) * sp; icon3d(e.items[j].icon, x, 470, 105, 'red', 0.55 * a);
+      g.globalAlpha = 0.6 * a; font(40, 800); g.textAlign = 'center'; g.fillStyle = C.white; g.fillText(e.items[j].label, x, 645); g.textAlign = 'left'; }
+    g.globalAlpha = 1; return; }
   const off = (1 - sl) * 520;   // slide from the right as the new item takes focus
   for (let j = 0; j < n; j++) {
     const d = j - k; if (Math.abs(d) > 1 && !(e.showAll)) continue;
@@ -839,6 +844,11 @@ function glyph(kind, x, y, s) {
   else if (kind === 'down') { g.beginPath(); g.moveTo(-40, -30); g.lineTo(-8, 4); g.lineTo(10, -14); g.lineTo(40, 22); g.stroke(); g.beginPath(); g.moveTo(16, 24); g.lineTo(42, 24); g.lineTo(42, -2); g.stroke(); }
   else if (kind === 'wrench') { g.rotate(-Math.PI / 4); g.lineWidth = 14; g.beginPath(); g.moveTo(0, -18); g.lineTo(0, 40); g.stroke(); g.lineWidth = 7;
     g.beginPath(); g.arc(0, -34, 22, -0.2 * Math.PI, 1.2 * Math.PI); g.stroke(); }
+  else if (kind === 'tag') { g.beginPath(); g.moveTo(-40, -8); g.lineTo(-8, -40); g.lineTo(40, -40); g.lineTo(40, 8); g.lineTo(8, 40); g.closePath(); g.stroke(); g.beginPath(); g.arc(22, -22, 7, 0, 7); g.fill(); }
+  else if (kind === 'pin') { g.beginPath(); g.moveTo(0, 46); g.bezierCurveTo(-18, 20, -36, 2, -36, -14); g.arc(0, -14, 36, Math.PI, 0); g.bezierCurveTo(36, 2, 18, 20, 0, 46); g.stroke(); g.beginPath(); g.arc(0, -14, 13, 0, 7); g.fill(); }
+  else if (kind === 'cash') { rr(-48, -28, 96, 56, 8); g.stroke(); g.beginPath(); g.arc(0, 0, 14, 0, 7); g.stroke(); g.fillRect(-36, -4, 8, 8); g.fillRect(28, -4, 8, 8); }
+  else if (kind === 'people') { g.beginPath(); g.arc(-18, -18, 14, 0, 7); g.fill(); g.beginPath(); g.arc(22, -12, 12, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(-44, 38); g.bezierCurveTo(-44, 0, 8, 0, 8, 38); g.closePath(); g.fill(); g.beginPath(); g.moveTo(10, 38); g.bezierCurveTo(10, 8, 46, 8, 46, 38); g.closePath(); g.fill(); }
   else if (kind === 'house') { g.beginPath(); g.moveTo(-46, -2); g.lineTo(0, -44); g.lineTo(46, -2); g.stroke(); rr(-32, -6, 64, 50, 4); g.stroke(); g.fillRect(-9, 18, 18, 26); }
   else if (kind === 'plane') { g.beginPath(); g.moveTo(-44, 6); g.lineTo(44, -10); g.moveTo(0, -2); g.lineTo(-18, -38); g.moveTo(4, -4); g.lineTo(-10, 34); g.moveTo(-36, 4); g.lineTo(-44, -14); g.stroke(); }
   else if (kind === 'doc') { rr(-30, -42, 60, 84, 8); g.stroke(); g.fillRect(-18, -22, 36, 6); g.fillRect(-18, -6, 36, 6); g.fillRect(-18, 10, 24, 6); }
