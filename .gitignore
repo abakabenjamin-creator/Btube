@@ -86,3 +86,4 @@ penny/work/
 penny/node_modules
 penny/assets/music/*.wav
 penny/build/*.log
+penny/voice/raw*.json

@@ -1,0 +1,6 @@
+{
+  "voice": "penny/voice/PennyCompound_voice.mp3 (3 speech parts, Real Acent#1, 0.5, speed 1.0)",
+  "front": {"look": "Benjamin Abaka -- 76", "avatar_id": "4e80b49a77ea4c22934e14d663407bd2", "audio": "voice/front_cut.mp3 (5.64 min, FRONT + close-up lines only)", "audio_asset_id": "b828ee0c66154ae2964a9011a844058a", "video_id": "ed3740f22d5a93a43040bf1b59463585"},
+  "side":  {"look": "Benjamin Abaka -- 77", "avatar_id": "3f38263c37c44704921dfde280ced380", "audio": "voice/side_cut.mp3 (2.20 min, SIDE lines only)", "audio_asset_id": "a7f31ccd932241e8a8d92008f5b0d55e", "video_id": "9cb12e3b753f1e0b485502bb1679f39a"},
+  "settings": {"engine": "Avatar 6 Turbo (default)", "resolution": "1080p", "aspect": "16:9", "motion_expressiveness": "less"}
+}

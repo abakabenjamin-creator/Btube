@@ -79,4 +79,4 @@ z=ola(parts); sf.write('/home/user/Btube/penny/work/voice_pre.wav',z,sr)
 st=f'rubberband=tempo={TEMPO}:pitchq=quality:transients=mixed:detector=soft:window=short:phase=independent:formant=preserved,' if TEMPO!=1.0 else ''
 subprocess.run(['ffmpeg','-v','error','-y','-i','/home/user/Btube/penny/work/voice_pre.wav','-af',st+'highpass=f=70,afftdn=nr=6:nf=-62:tn=1,deesser=i=0.25:m=0.5:f=0.5,loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000',B+'PennyCompound_voice.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',B+'PennyCompound_voice.wav','-b:a','192k',B+'PennyCompound_voice.mp3'],check=True)
-d=len(sf.read(B+'PennyCompound_voice.wav')[0])/48000; print('segments',len(segs),'duration %.1f s, %.0f wpm overall'%(d,1881/d*60))
+d=len(sf.read(B+'PennyCompound_voice.wav')[0])/48000; print('segments',len(segs),'duration %.1f s, %.0f wpm overall'%(d,2089/d*60))

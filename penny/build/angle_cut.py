@@ -6,7 +6,7 @@ and build/<angle>_map.json {duration, fps, spans:[{t0, t1, r0}]}: timeline span 
 Upload voice/<angle>_cut.mp3 and render the look from it, then angle_expand.py <angle>.
 Needs build/shots_timed.json (stage 5 word timing), so word timing comes before the avatar renders."""
 import sys, json, subprocess, numpy as np, soundfile as sf
-ROOT = '/home/user/Btube/penny/'; PAD, GAP = 0.8, 0.6
+ROOT = '/home/user/Btube/penny/'; PAD, GAP = 0.4, 0.4
 ANG = sys.argv[1]; KEEP = {'front': ('F', 'FC'), 'side': ('S',)}[ANG]
 S = json.load(open(ROOT + 'build/shots_timed.json'))
 y, sr = sf.read(ROOT + 'voice/PennyCompound_voice.wav'); D = len(y) / sr
