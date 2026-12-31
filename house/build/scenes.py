@@ -232,7 +232,7 @@ card([dict(type='clipboard', at=a0(118), x=560, y=110, w=800, h=880, title='BEFO
                     dict(s='Write it separately, compare', at=W(118, 'write') - 0.1), dict(s='Ask the kids what they\'d miss', at=W(119, 'ask') - 0.1),
                     dict(s='Flights home in the budget', at=W(120, 'flights') - 0.1)])], a0(118), a1(120))
 vc(124, [dict(type='clipboard', at=a0(124), x=560, y=110, w=800, h=880, title='MY TUESDAY',
-               lines=[dict(s='Dinner with: ______', at=W(124, 'dinner', 1, 0.55)), dict(s='Call when sick: ______', at=W(124, 'call') - 0.1)])])
+               lines=[dict(s='Write down your own Tuesday', at=W(124, 'write') - 0.1), dict(s='Dinner with: ______', at=W(124, 'who', 1) - 0.1), dict(s='Call when sick: ______', at=W(124, 'call') - 0.1)])])
 # ---------- CLOSE
 fourp_orbs(131)
 c = a0(133) + 0.2
