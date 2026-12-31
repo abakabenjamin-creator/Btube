@@ -66,3 +66,12 @@ million/assets/sfx/
 million/voice/bleep_*.mp3
 tools/dl_*/
 million/work/
+house/voice/*.wav
+house/voice/*.mp3
+house/clips/
+house/renders/
+house/out/
+house/work/
+house/node_modules
+house/assets/music/*.wav
+house/build/*.log

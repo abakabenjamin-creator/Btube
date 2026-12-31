@@ -1,0 +1,6 @@
+{
+  "voice": "house/voice/HouseFreedom_voice.mp3 (3 speech parts, Real Acent#1, 0.5)",
+  "front": {"look": "Benjamin Abaka -- 76", "avatar_id": "4e80b49a77ea4c22934e14d663407bd2", "audio": "voice/front_cut.mp3", "audio_asset_id": "b88d1843267e431ea02182b1605d6029", "video_id": "f4a20f705e84a639d0df9fe4202183b0"},
+  "side":  {"look": "Benjamin Abaka -- 77", "avatar_id": "3f38263c37c44704921dfde280ced380", "audio": "voice/side_cut.mp3", "audio_asset_id": "4b3d51a8330348cb954add15b81af350", "video_id": "9a2d9d8b65d58c034bfb41bcc12736ac"},
+  "settings": {"engine": "Avatar 6 Turbo (default)", "resolution": "1080p", "aspect": "16:9", "motion_expressiveness": "less"}
+}
