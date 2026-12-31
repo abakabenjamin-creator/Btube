@@ -1,7 +1,7 @@
 # Btube
 
 - For any avatar video or voiceover, follow `VOICE_DEFAULTS.md` (voice, expressiveness 0.5, no tags, HeyGen-guideline pauses, clean-up).
-- Visual style: `monk1/MAIN_MONK_DNA.md`. Delivery reference: `monk1/MONK1_DELIVERY.md`.
+- Default visual style (Main Monk): `monk1/MAIN_MONK_DNA.md`. Delivery reference: `monk1/MONK1_DELIVERY.md`.
 - Three editing DNAs; the owner picks one per video (default **Main Monk** when none is named). Each has editing + delivery + script files:
   - **Main Monk**: `monk1/MAIN_MONK_DNA.md`, `monk1/MONK1_DELIVERY.md`, `prompts/SCRIPT_PROMPT.md`
   - **Monk 2**: `monk2/MONK2_DNA.md`, `monk2/MONK2_DELIVERY.md`, `prompts/SCRIPT_PROMPT_MONK2.md`
