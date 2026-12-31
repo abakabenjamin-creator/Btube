@@ -11,7 +11,7 @@ Read these before starting. They are short and they are the style law:
 - `CLAUDE.md`, `VOICE_DEFAULTS.md`: voice settings and clean-up.
 - `monk1/MAIN_MONK_DNA.md`: colours, presenter look, graphics system.
 - `monk1/MONK1_DELIVERY.md`: how he talks. Use it when reviewing the shot split.
-- **Pick the DNA the owner names** (default Main Monk) and use all three of its files (editing DNA, delivery, script prompt), listed in `CLAUDE.md`: **Main Monk** (`monk1/`), **Monk 2** (`monk2/MONK2_DNA.md`, `MONK2_DELIVERY.md`, `prompts/SCRIPT_PROMPT_MONK2.md`), **Merge Monk** (`mergemonk/MERGE_MONK_DNA.md`, `prompts/SCRIPT_PROMPT_MERGE_MONK.md`). All three use only the brand colours and keep every locked item below.
+- **Pick the DNA the owner names** (default Main Monk) and use its editing DNA and script prompt, listed in `CLAUDE.md`. **Voice delivery is the owner's old delivery on every DNA** (`VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md`, normal speed, no slow-down): **Main Monk** (`monk1/`), **Monk 2** (`monk2/MONK2_DNA.md`, `prompts/SCRIPT_PROMPT_MONK2.md`), **Merge Monk** (`mergemonk/MERGE_MONK_DNA.md`, `prompts/SCRIPT_PROMPT_MERGE_MONK.md`). All three use only the brand colours and keep every locked item below.
 - `references/pipeline.md` (this skill): exact commands, file formats and timings for each stage.
 - `references/editing_rules.md` (this skill): what the owner corrected before, and the QA pass.
 

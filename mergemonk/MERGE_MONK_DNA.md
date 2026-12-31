@@ -19,10 +19,10 @@
   - the fast/slow pacing contrast, with long held takes for heavy stories and the close;
   - the quiet text styles (quote cards, statement cards, word-by-word terms);
   - illustrated and archival b-roll;
-  - music that swells into silences and drops before the key line.
+  - music that swells into the paragraph breaks and drops before the key line.
 - **Where the two disagree,** §9 records which rule this file uses.
 
-**Merge Monk files:** this DNA, `prompts/SCRIPT_PROMPT_MERGE_MONK.md` (script prompt). Delivery references: `monk1/MONK1_DELIVERY.md` for content lessons, `monk2/MONK2_DELIVERY.md` for stories, the heavy lesson and the ending.
+**Merge Monk files:** this DNA, `prompts/SCRIPT_PROMPT_MERGE_MONK.md` (script prompt). Voice delivery: the owner's old delivery on every DNA, `VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md` (normal speed, no slow-down; `monk2/MONK2_DELIVERY.md` is reference only).
 
 Details and measurements live in the two source files. This file is the combined law when Merge Monk is chosen. If something isn't covered here, follow Main Monk first, then Monk 2.
 
@@ -80,7 +80,7 @@ Details and measurements live in the two source files. This file is the combined
 2. **Title:** "Number [n]: [2–4 word title]."
 3. **Proof:** a personal failure story, a named study or a parable.
 4. **Name it:** a term, framework or rule.
-5. **Land it:** one quotable line, then silence.
+5. **Land it:** one quotable line, then a paragraph break.
 
 **Order of chapters:** practical → personal → heavy (warn first: "the next one is a bit heavy") → meaning. Put the most personal story at about 60–75 % of runtime.
 
@@ -121,7 +121,7 @@ Details and measurements live in the two source files. This file is the combined
 | Ending | FRONT, one long take, close-up on the last line | |
 
 - **Runtime shares (Main Monk):** FRONT 40–50 %, SIDE 12–20 %, VOICEOVER 35–45 %. SIDE shots 1.5–4 s, never more than 7 s.
-- **Voice pace:** 135–145 wpm overall. Pauses follow `VOICE_DEFAULTS.md`: 1.0 s paragraph breaks after each story punchline, chapter's last line and the emotional peak. No longer silences without the owner's OK.
+- **Voice delivery:** the owner's **old voice delivery** (`VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md`): Real Acent#1, expressiveness 0.5, speed 1.0, no tags, no slow-down, about 155 wpm, comma 0.25 s / sentence 0.5 s / paragraph 1.0 s, one pointer word per key line, no extra beats.
 
 ---
 
@@ -270,13 +270,14 @@ Use the 13 stages in `monk2/MONK2_DNA.md` §6, run through the btube-video skill
 ```
 Make a Btube long-form video in the MERGE MONK DNA (Main Monk + Monk 2).
 COLOURS: brand only: red #D3161C (white text), gold #FFD21F (black text, one per card), green #0B7A3B (white text), black #0A0A0A backgrounds, white text. No other palette.
-SCRIPT: hook = Arc ("I went from <low> to <high>") → Promise → 3–4 visual Benefits → Map ("Let's dive in"). <N> chapters, each: Bridge → "Number n: <title>" → Proof (story, study or parable) → Named principle → quotable line + silence. Order practical → personal → heavy (warned) → meaning. About 8-word phrases, a question before each reveal. Close: personal answer → universal line → imperative → "Thank you".
-ANGLES (HeyGen, VOICE_DEFAULTS, per-angle renders): FRONT 40–50 % (answers, "you" lines, jokes; close-up for admissions and takeaways), SIDE 12–20 % (setup questions, transitions; 1.5–4 s), VO 35–45 % (new-point cards, numbers, lists, stories, quotes).
+SCRIPT: hook = Arc ("I went from <low> to <high>") → Promise → 3–4 visual Benefits → Map ("Let's dive in"). <N> chapters, each: Bridge → "Number n: <title>" → Proof (story, study or parable) → Named principle → quotable line + paragraph break. Order practical → personal → heavy (warned) → meaning. About 8-word phrases, a question before each reveal. Close: personal answer → universal line → imperative → "Thank you".
+VOICE: old delivery (VOICE_DEFAULTS + monk1/MONK1_DELIVERY.md): Real Acent#1, expressiveness 0.5, speed 1.0, no tags, no slow-down, about 155 wpm.
+ANGLES (per-angle renders): FRONT 40–50 % (answers, "you" lines, jokes; close-up for admissions and takeaways), SIDE 12–20 % (setup questions, transitions; 1.5–4 s), VO 35–45 % (new-point cards, numbers, lists, stories, quotes).
 PACE: content 3–4 s per shot, 10–15 angle changes a minute, cut mid-sentence on "and / so / but / because"; lists and montages 0.8–1.5 s; long held takes only for the bridge joke, the heavy story (no graphics, up to 60 s) and the close; a 1.0 s paragraph break after each chapter's last line.
 GRAPHICS: chapter card (prop collage, number tile gold → green → red, title built word by word, paper-tear wipe) + chapter badge top-left; framework, list, icon, principle, quiz, data callout, calculator, source scroll, real-person photo, soft-3D objects on black with a red glow; floating questions on SIDE; quote cards on darkened b-roll; statement cards on black with a gold keyword box; receipts with a gold marker. Everything word-synced, never blank, off the face.
 B-ROLL: exact-word match, about 2 s; stories shot like a short film with no stand-in faces; real places and people; illustration for trauma; archival montage for life studies.
 LOOK: look4, punch-ins on admissions, slow 3–5 % push-ins, hard cuts, at most 3 light leaks.
-SOUND: one cue per chapter, bed 18–22 dB under the voice, swelling into silences, a full drop before the key line; whoosh on chapter wipes, pops on tiles, hit on principle cards; −16 to −17 LUFS, −1 dBTP.
+SOUND: one cue per chapter, bed 18–22 dB under the voice, swelling into paragraph breaks, a full drop before the key line; whoosh on chapter wipes, pops on tiles, hit on principle cards; −16 to −17 LUFS, −1 dBTP.
 CHANNEL ITEMS: small red Subscribe pill top-right always; subscribe + bell about 2:00 on FRONT; early disclaimer; beep only for curse words; 8 s "Subscribe or Follow / @Abakasika" end card.
 EXPORT: 1920×1080, H.264 CRF 21, yuv420p, AAC 48 kHz, +faststart; 4K on request.
 QC: 1 fps sheets with words; fix every sync, b-roll and visual issue; re-check, then send.
@@ -293,6 +294,6 @@ QC: 1 fps sheets with words; fix every sync, b-roll and visual issue; re-check, 
 5. FRONT / SIDE / VO shares inside the bands; long takes only where §4 allows?
 6. Every card element and list visual within ±0.15 s of its word, never blank, off the face?
 7. B-roll matches the story being told at that moment; no stand-in faces?
-8. Music swells into the silences and drops before the key line; no impacts on emotional lines?
+8. Music swells into the paragraph breaks and drops before the key line; no impacts on emotional lines?
 9. Subscribe pill, bell prompt, disclaimer and end card all present; beep only if the script curses?
 10. Loudness −16 to −17 LUFS; frame-by-frame QA done and the fixes re-checked?

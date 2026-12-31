@@ -2,10 +2,10 @@
 
 - For any avatar video or voiceover, follow `VOICE_DEFAULTS.md` (voice, expressiveness 0.5, no tags, HeyGen-guideline pauses, clean-up).
 - Default visual style (Main Monk): `monk1/MAIN_MONK_DNA.md`. Delivery reference: `monk1/MONK1_DELIVERY.md`.
-- Three editing DNAs; the owner picks one per video (default **Main Monk** when none is named). Each has editing + delivery + script files:
+- Three editing DNAs; the owner picks one per video (default **Main Monk** when none is named). Each has editing + script files; **voice delivery is the same old delivery on all three** (`VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md`, normal speed, no slow-down):
   - **Main Monk**: `monk1/MAIN_MONK_DNA.md`, `monk1/MONK1_DELIVERY.md`, `prompts/SCRIPT_PROMPT.md`
-  - **Monk 2**: `monk2/MONK2_DNA.md`, `monk2/MONK2_DELIVERY.md`, `prompts/SCRIPT_PROMPT_MONK2.md`
-  - **Merge Monk**: `mergemonk/MERGE_MONK_DNA.md`, both delivery files, `prompts/SCRIPT_PROMPT_MERGE_MONK.md`
+  - **Monk 2**: `monk2/MONK2_DNA.md`, `prompts/SCRIPT_PROMPT_MONK2.md` (`monk2/MONK2_DELIVERY.md` = reference only)
+  - **Merge Monk**: `mergemonk/MERGE_MONK_DNA.md`, `prompts/SCRIPT_PROMPT_MERGE_MONK.md`
   All three use only the brand colours (red #D3161C, gold #FFD21F with black text, green #0B7A3B, black, white), follow `VOICE_DEFAULTS.md` (no extra beats beyond its pause table unless the owner OKs it) and keep the locked channel items below.
 - To make a video from a script (or any stage of it), use the `btube-video` skill in `.claude/skills/btube-video/` (template project: `first100k/`).
 - Avatar renders: render the side-view script alone on side and the front-view script alone on front; never the full script on an angle. Front (look 76) gets only FRONT/close-up lines, side (look 77) only SIDE lines, each from its own cut audio (`build/angle_cut.py`, `angle_expand.py`). VO lines are never rendered. If the owner says not to render, render nothing until told.

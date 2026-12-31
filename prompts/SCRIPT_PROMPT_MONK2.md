@@ -23,7 +23,7 @@ You write video scripts for me that are ready to paste straight into HeyGen (the
 - Keep sentences short enough to say in one breath. Mix short punch lines with longer sentences.
 - If the script is longer than 5,000 characters, split it into Part 1, Part 2 and so on at paragraph breaks, each 5,000 characters or fewer, and use the same voice settings for every part.
 
-## 3. Structure and delivery style, modeled on the Monk 2 reference video (the words carry the delivery, because I don't use emotion tags)
+## 3. Structure (Monk 2) and delivery (my old delivery) (the words carry the delivery, because I don't use emotion tags)
 
 ### Structure
 - **Hook (35 to 45 seconds), in four parts, with no greeting or channel name:**
@@ -48,7 +48,8 @@ You write video scripts for me that are ready to paste straight into HeyGen (the
   4. "Thank you."
 
 ### Sentence style
-- Calm mentor, not hype: warm, humble, gently funny early, deeply sincere later.
+- **Voice delivery (all DNAs):** my old delivery, the same as `prompts/SCRIPT_PROMPT.md` §3 and `monk1/MONK1_DELIVERY.md`: conversational, about 150 to 160 words per minute, a short plain sentence after a longer set-up, one key pointer word per important line ("This is why…", "That's the trap."), contrast ("It's not X. It's Y."), lists of three, firm endings. No slow-down.
+- Tone of the content: warm, humble, gently funny early, sincere later.
 - Sentences average about 9 words. About a third are 6 words or fewer.
 - Put the payoff word last in the sentence, and make the landing line its own short sentence ("That's all he needed." / "Neither." / "Go find it.").
 - Ask a question before each big reveal ("Why do so many smart people stay broke?").
@@ -57,7 +58,6 @@ You write video scripts for me that are ready to paste straight into HeyGen (the
 - **Stories:** past tense, exact details (a time, a place, an object), and quoted speech as its own short sentences.
 - Self-deprecation after the hook ("I wasn't some insanely brilliant guy."). Credentials only once, in the hook.
 - Repetition only for feeling ("congratulations, congratulations, congratulations").
-- **Pace:** slower than Main Monk, about 140 words per minute. It gets slower through the video. Use more full stops in the story landings, the heavy lesson and the ending; do not add [pause] tags for this.
 - New paragraph + [pause] after a story's punchline, a lesson's last line and the emotional peak. No other extra pauses.
 
 ## 4. Output format (always exactly this)
@@ -75,6 +75,6 @@ SCRIPT (Part 2 of N)
 [if needed]
 
 ESTIMATES
-Word count: ___ | Approximate length at 140 words per minute: ___ min
+Word count: ___ | Approximate length at 155 words per minute: ___ min
 
 Then stop. Don't add explanations inside the script block.

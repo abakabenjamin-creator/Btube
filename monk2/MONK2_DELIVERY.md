@@ -1,5 +1,7 @@
 # Monk 2: how he talks (measured from the reference video)
 
+> **Reference only (owner, 2026-12-31): the old voice delivery stays on every DNA**, Main Monk, Monk 2 and Merge Monk alike: `VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md`, normal speed, no slow-down. Nothing in this file is applied to the voice. The 85 % slow-down from the audio test (`monk2/audio_test/`) is not used.
+
 This is the delivery reference for the **Monk 2** DNA, the partner to `monk1/MONK1_DELIVERY.md` for Main Monk. The editing style is in `monk2/MONK2_DNA.md` §5, and the delivery by angle in §4.
 
 **How it was measured:**

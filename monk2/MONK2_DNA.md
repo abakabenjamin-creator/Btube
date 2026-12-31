@@ -12,7 +12,7 @@
 - **Channel items:** the look4 presenter, the small red Subscribe pill top-right, the subscribe + bell prompt about 2 min in, the early disclaimer, the 8 s "Subscribe or Follow / @Abakasika" end card, the beep only for curse words.
 - **Production rules:** per-angle renders, never re-rendering the same script, `VOICE_DEFAULTS.md`, and the frame-by-frame QA before sending.
 
-**Monk 2 files:** this DNA (editing and production), `monk2/MONK2_DELIVERY.md` (how he talks, measured), `prompts/SCRIPT_PROMPT_MONK2.md` (paste-ready script prompt).
+**Monk 2 files:** this DNA (editing and production), `prompts/SCRIPT_PROMPT_MONK2.md` (paste-ready script prompt). **Voice delivery (owner, 2026-12-31): the old delivery stays on every DNA**: `VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md`, normal speed, no slow-down. `monk2/MONK2_DELIVERY.md` is a measured reference only and is not applied to the voice.
 
 **What Monk 2 decides when it is chosen:** the story structure, script formula, chapter system, delivery by angle, fast/slow pacing contrast, the quiet text styles (quote cards, word-by-word captions, statement cards), illustrated and archival b-roll, and music and silence. §8 lists how it differs from the source video.
 
@@ -303,16 +303,12 @@ The avatar cannot improvise gestures, so delivery comes from three things:
 | Honest admission / key takeaway | FRONT **close-up** | short, a full stop, then a pause | punch-in (close-up) for the line only |
 | List | VOICEOVER | items separated by commas, last item ends with a full stop | 1 visual per item, ~1–1.5 s |
 | Story narration | VO + FRONT alternating | past tense, sensory detail | story b-roll; presenter for reactions |
-| Heavy / vulnerable passage | FRONT wide → medium → close | full stops, extra pause lines (HeyGen pause) | **no graphics**, cuts only between wide and medium |
+| Heavy / vulnerable passage | FRONT wide → medium → close | normal sentences, normal pauses | **no graphics**, cuts only between wide and medium |
 | Quote or principle | VO | one sentence | quote card / statement card word by word |
-| Closing lines | FRONT wide → close-up on the last line | slow, separate sentences | hold 1.5 s after the last word before the end card |
+| Closing lines | FRONT wide → close-up on the last line | short separate sentences | hold 1.5 s after the last word before the end card |
 
-- **Energy curve:**
-  - hook at a lively 0.5 expressiveness;
-  - jokes and lists brisk (aim for 145–155 wpm);
-  - heavy story slower (add pauses rather than changing settings);
-  - ending calm.
-- **Pacing target for the finished cut:** 135–145 wpm overall, paragraph breaks (1.0 s) after each story punchline, chapter's last line and the emotional peak. Longer silences (1.5–10 s, as in the source) only with the owner's OK, because `VOICE_DEFAULTS.md` says no extra beats. See `monk2/MONK2_DELIVERY.md`.
+- **Voice delivery = the owner's **old voice delivery** (`VOICE_DEFAULTS.md` + `monk1/MONK1_DELIVERY.md`)**, the same on all three DNAs: Real Acent#1, expressiveness 0.5, speed 1.0, no tags, no slow-down; Monk 1 pace (about 155 wpm), short even pauses (comma 0.25 s, sentence 0.5 s, paragraph 1.0 s), one pointer word per key line, no extra beats before lessons or the closing. Monk 2's slower pace and long silences (`monk2/MONK2_DELIVERY.md`) are **not** used.
+- What Monk 2 still decides here is only **which angle carries which line** (table above) and the edit treatment, not how the voice sounds.
 - **Eye contact by angle:** front = into the lens (look 76); side = off-camera (look 77). Never use the side angle for a direct "you" line.
 
 ---
@@ -447,7 +443,7 @@ The source's own colours (sampled from the recording, approximate): amber `#FFAD
 | 1 | Research | gather 1 named study, 1 personal or parable story and 1 number per lesson; real 2026 sources | `research.md` with sources |
 | 2 | Idea | an N-lesson promise with an arc-from/arc-to hook; order the lessons practical → transcendent | title + 1-line promise + lesson list |
 | 3 | Script | §3 formula: hook (arc / promise / benefits / map) + lesson loops + closing | `script/<Stem>.md` |
-| 4 | Refinement | cut to about 8-word phrases; one number and one metaphor per lesson; a question before each reveal; quotable last line per lesson; read aloud at 140 wpm | final script, timed estimate |
+| 4 | Refinement | cut to about 8-word phrases; one number and one metaphor per lesson; a question before each reveal; quotable last line per lesson; read aloud at about 155 wpm | final script, timed estimate |
 | 5 | Presenter prep | shot split FRONT / close-up / SIDE / VO by §4 (questions on SIDE, answers on FRONT, lists and stories on VO) | `shots.py`, `SHOT_LIST.md` (checkpoint 1) |
 | 6 | Recording / AI presenter | voice per `VOICE_DEFAULTS.md`; per-angle HeyGen renders (front = front lines only, side = side lines only); reuse existing renders for the same script | `voice/*.wav`, `renders/front.mp4`, `side.mp4` (checkpoint 2) |
 | 7 | Assets | chapter collages, b-roll per word, archival, illustrations for heavy beats, source screens | `clips/`, `assets/`, `build/broll.json` |
@@ -466,13 +462,13 @@ The source's own colours (sampled from the recording, approximate): amber `#FFAD
 Make a Btube long-form video in the MONK 2 DNA, in the channel's brand colours only (red #D3161C, gold #FFD21F with black text, green #0B7A3B, on black #0A0A0A, white text), with the locked channel items.
 
 SCRIPT
-- Topic: <topic>. Format: <N> lessons, 12–20 min, about 140 wpm.
+- Topic: <topic>. Format: <N> lessons, 12–20 min, about 155 wpm.
 - Hook (35–45 s): Arc ("I went from <low> to <high>"), Promise ("<N> <truths> that <outcome>"), 3–4 visual Benefits, Map ("Here are the <N>… Let's dive in").
 - Each lesson: Bridge question or joke → "Number <n>: <2–4 word title>" → Proof (personal failure story, named study, or parable) → Named principle (term, acronym or 3 tiers) → one quotable line + silence.
 - Order: practical → personal → heavy (warn first) → transcendent. About 8-word phrases, a question before each reveal, one number and one physical metaphor per lesson, self-deprecation after the hook.
 - Close: personal answer → universal line → imperative → "Thank you".
 
-DELIVERY (HeyGen, VOICE_DEFAULTS: Real Acent#1, expressiveness 0.5, no tags, guideline pauses)
+DELIVERY (old voice delivery on every DNA: VOICE_DEFAULTS + monk1/MONK1_DELIVERY.md; Real Acent#1, expressiveness 0.5, speed 1.0, no tags, no slow-down, Monk 1 pace and pauses)
 - SIDE (look 77): setup questions only. FRONT (look 76): answers, "you" lines, jokes. FRONT close-up: admissions and takeaways. VOICEOVER: lists, stories, studies, quotes.
 - Render each angle from its own cut audio only. Reuse renders for unchanged lines.
 
