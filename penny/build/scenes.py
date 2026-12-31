@@ -185,9 +185,9 @@ vc(103, [dict(type='acro', at=a0(103), title='CUT IT', letters=[dict(L=x[0], s=x
          T('same payment → to yourself', W(103, 'yourself', 1, 0.85) - 0.5, 1300, 790, 46, color=GREENL)])
 # ======================= 4 ALONE
 chapter(108, 4, 'gold', ['LEAVE', 'IT'], ['ALONE'], 'LEAVE IT ALONE')
-PH = f'file://{ROOT}/assets/people/'; images.append(PH + 'ronald_read_wide.jpg')
-card([dict(type='photo', fit='full', cx=960, src=PH + 'ronald_read_wide.jpg', at=a0(109), x=0, y=0, w=1920, h=1080, dur=D(109), credit='Photo: Kristopher Radder / Brattleboro Reformer via AP, 2011'),
-      dict(type='shade', at=a0(109)), dict(type='namepill', at=round(W(109, 'ronald') - 0.1, 2), x=90, y=150, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], a0(109), a1(109), kind='receipt')
+PH = f'file://{ROOT}/assets/people/'; images.append(PH + 'ronald_read_face.jpg')
+card([dict(type='photo', fit='full', cx=960, src=PH + 'ronald_read_face.jpg', at=a0(109), x=0, y=0, w=1920, h=1080, dur=D(109), credit='Photo: estate of Ronald Read / AP'),
+      dict(type='shade', at=a0(109)), dict(type='namepill', at=round(W(109, 'ronald') - 0.1, 2), x=90, y=930, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], a0(109), a1(109), kind='receipt')
 caps(110, [('GAS STATION · 25 YEARS', 'gas', 0, WHITE), ('JANITOR · 17 MORE', 'janitor', 0, WHITE)])
 caps(111, [('A USED CAR', 'used', 0, WHITE), ('COAT HELD WITH SAFETY PINS', 'safety', 0, GOLD)])
 vc(114, [T('HE DIED IN', a0(114), 960, 320, 46, color=DIM), BIG('2014', W(114, 'two', 1, 0.3) - 0.1, 560, 200), T('at 92', W(114, 'ninety', 1, 0.75) - 0.1, 960, 720, 80, fam=POP)])
