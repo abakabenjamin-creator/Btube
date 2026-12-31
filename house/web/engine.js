@@ -713,6 +713,12 @@ function glyph(kind, x, y, s) {
   else if (kind === 'in') { g.beginPath(); g.moveTo(0, -40); g.lineTo(0, 30); g.moveTo(-26, 6); g.lineTo(0, 32); g.lineTo(26, 6); g.stroke(); g.fillRect(-36, 38, 72, 7); }
   else if (kind === 'out') { g.beginPath(); g.moveTo(0, 34); g.lineTo(0, -34); g.moveTo(-26, -10); g.lineTo(0, -36); g.lineTo(26, -10); g.stroke(); g.fillRect(-36, 38, 72, 7); }
   else if (kind === 'heart') { g.beginPath(); g.moveTo(0, 36); g.bezierCurveTo(-60, -6, -30, -50, 0, -20); g.bezierCurveTo(30, -50, 60, -6, 0, 36); g.fill(); }
+  else if (kind === 'house') { g.beginPath(); g.moveTo(-46, -2); g.lineTo(0, -44); g.lineTo(46, -2); g.stroke(); rr(-32, -6, 64, 50, 4); g.stroke(); g.fillRect(-9, 18, 18, 26); }
+  else if (kind === 'plane') { g.beginPath(); g.moveTo(-44, 6); g.lineTo(44, -10); g.moveTo(0, -2); g.lineTo(-18, -38); g.moveTo(4, -4); g.lineTo(-10, 34); g.moveTo(-36, 4); g.lineTo(-44, -14); g.stroke(); }
+  else if (kind === 'doc') { rr(-30, -42, 60, 84, 8); g.stroke(); g.fillRect(-18, -22, 36, 6); g.fillRect(-18, -6, 36, 6); g.fillRect(-18, 10, 24, 6); }
+  else if (kind === 'health') { g.fillRect(-12, -40, 24, 80); g.fillRect(-40, -12, 80, 24); }
+  else if (kind === 'dollar') { font(96, 900); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 0, 4); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+  else if (kind === 'swap') { g.beginPath(); g.moveTo(-36, -14); g.lineTo(34, -14); g.moveTo(20, -28); g.lineTo(36, -14); g.lineTo(20, 0); g.moveTo(36, 16); g.lineTo(-34, 16); g.moveTo(-20, 2); g.lineTo(-36, 16); g.lineTo(-20, 30); g.stroke(); }
   g.restore();
 }
 function icon3d(kind, x, y, r, tint, a) {
@@ -833,6 +839,12 @@ function glyph(kind, x, y, s) {
   else if (kind === 'down') { g.beginPath(); g.moveTo(-40, -30); g.lineTo(-8, 4); g.lineTo(10, -14); g.lineTo(40, 22); g.stroke(); g.beginPath(); g.moveTo(16, 24); g.lineTo(42, 24); g.lineTo(42, -2); g.stroke(); }
   else if (kind === 'wrench') { g.rotate(-Math.PI / 4); g.lineWidth = 14; g.beginPath(); g.moveTo(0, -18); g.lineTo(0, 40); g.stroke(); g.lineWidth = 7;
     g.beginPath(); g.arc(0, -34, 22, -0.2 * Math.PI, 1.2 * Math.PI); g.stroke(); }
+  else if (kind === 'house') { g.beginPath(); g.moveTo(-46, -2); g.lineTo(0, -44); g.lineTo(46, -2); g.stroke(); rr(-32, -6, 64, 50, 4); g.stroke(); g.fillRect(-9, 18, 18, 26); }
+  else if (kind === 'plane') { g.beginPath(); g.moveTo(-44, 6); g.lineTo(44, -10); g.moveTo(0, -2); g.lineTo(-18, -38); g.moveTo(4, -4); g.lineTo(-10, 34); g.moveTo(-36, 4); g.lineTo(-44, -14); g.stroke(); }
+  else if (kind === 'doc') { rr(-30, -42, 60, 84, 8); g.stroke(); g.fillRect(-18, -22, 36, 6); g.fillRect(-18, -6, 36, 6); g.fillRect(-18, 10, 24, 6); }
+  else if (kind === 'health') { g.fillRect(-12, -40, 24, 80); g.fillRect(-40, -12, 80, 24); }
+  else if (kind === 'dollar') { font(96, 900); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 0, 4); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+  else if (kind === 'swap') { g.beginPath(); g.moveTo(-36, -14); g.lineTo(34, -14); g.moveTo(20, -28); g.lineTo(36, -14); g.lineTo(20, 0); g.moveTo(36, 16); g.lineTo(-34, 16); g.moveTo(-20, 2); g.lineTo(-36, 16); g.lineTo(-20, 30); g.stroke(); }
   g.restore();
 }
 
