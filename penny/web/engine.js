@@ -155,10 +155,72 @@ const EL = {
     if (e.credit) { g.globalAlpha = p * fadeOut(e, t); font(20, 600); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillText(e.credit, e.x + 280, e.y + e.h - 18); g.globalAlpha = 1; }
   },
   para: drawPara, marks: drawMarks, rule: drawRule, calc: drawCalc, minicard: drawMini, bubble: drawBubble,
+  chapter: drawChapter, tiles: drawTiles, acro: drawAcro, stmt: drawStmt,
   chart: drawChart, bars: drawBars, wave: drawWave, tree: drawTree, map: drawMap,
 };
 
 // Wrapped rich paragraph, centred block (principle / framework titles); set with the card, no typing
+
+// ---------- MONK 2 elements (monk2/MONK2_DNA.md, mapped to brand colours)
+const TILE = c => c === 'gold' ? [C.yellow, '#111111'] : c === 'green' ? [C.green, C.white] : [C.red, C.white];
+function wordsRow(ws, t, x, y, size, opts = {}) {   // words rise in one by one at their time; key words in a gold box (black text)
+  font(size, 800, opts.fam); const sp = size * 0.28; let tot = 0; const wd = ws.map(w => g.measureText(w.s).width); tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+  let cx = opts.align === 'left' ? x : x - tot / 2;
+  ws.forEach((w, i) => {
+    if (t >= w.t - 0.05) { const q = wordIn(prog(t, w.t - 0.05, RISE.dur)); g.save(); g.globalAlpha *= q.a;
+      g.translate(cx + wd[i] / 2, y + q.dy * size); g.scale(q.sc, q.sc);
+      if (w.key) { rr(-wd[i] / 2 - size * 0.18, -size * 0.86, wd[i] + size * 0.36, size * 1.12, size * 0.16); g.fillStyle = w.kc || C.yellow; g.fill(); }
+      g.fillStyle = w.key ? (w.kt || '#111111') : (w.color || opts.color || C.white); g.textAlign = 'center'; g.fillText(w.s, 0, 0); g.restore(); }
+    cx += wd[i] + sp; });
+  g.textAlign = 'left';
+}
+function drawChapter(e, t) {   // white card, number tile (gold/green/red), title built word by word, last words in a coloured pill
+  const p = ease(prog(t, e.at, 0.45)), [tc, tt] = TILE(e.color); const w = 1320, h = 430, x = (W - w) / 2, y = 330;
+  g.save(); g.globalAlpha = p; g.translate(W / 2, y + h / 2); g.rotate(-0.012); g.scale(0.92 + 0.08 * p, 0.92 + 0.08 * p); g.translate(-W / 2, -(y + h / 2));
+  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 50; g.shadowOffsetY = 18; rr(x, y, w, h, 34); g.fillStyle = '#FFFFFF'; g.fill(); shadowOff();
+  const tp = ease(prog(t, e.at + 0.15, 0.4)); g.save(); g.translate(x + 70 + 125, y + h / 2); g.scale(tp, tp); g.rotate((1 - tp) * -0.4);
+  rr(-125, -125, 250, 250, 40); g.fillStyle = tc; g.fill(); font(190, 800, 'pop'); g.fillStyle = tt; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(e.n), 0, 10); g.restore();
+  g.textBaseline = 'alphabetic'; font(34, 800); g.fillStyle = 'rgba(10,10,10,0.45)'; g.textAlign = 'left'; g.fillText('TRUTH ' + e.n + ' OF 6', x + 370, y + 110);
+  const L1 = e.words.filter(w => !w.pill), L2 = e.words.filter(w => w.pill);
+  wordsRow(L1, t, x + 370, y + 230, 96, { align: 'left', color: '#111111', fam: 'pop' });
+  if (L2.length) { const t2 = L2[0].t, q = ease(prog(t, t2 - 0.05, 0.35)); font(96, 800, 'pop');
+    const txt = L2.map(w => w.s).join(' '), tw = g.measureText(txt).width; g.globalAlpha = p * q;
+    rr(x + 350, y + 262, (tw + 60) * q, 130, 65); g.fillStyle = tc; g.fill(); g.fillStyle = tt; g.textAlign = 'left'; if (q > 0.6) g.fillText(txt, x + 380, y + 360); }
+  g.restore();
+}
+function drawTiles(e, t) {   // hook map: 6 chapter tiles build in a 3x2 grid, colour cycle gold > green > red
+  const cols = 3, tw = 470, th = 250, gx = 40, gy = 44, x0 = (W - (cols * tw + (cols - 1) * gx)) / 2, y0 = 260;
+  if (e.title) { font(46, 800); g.fillStyle = C.dim; g.textAlign = 'center'; g.globalAlpha = ease(prog(t, e.at, 0.3)); g.fillText(e.title, W / 2, 190); g.globalAlpha = 1; }
+  e.items.forEach((it, i) => { const a = it.at ?? e.at + 0.12 * i; if (t < a) return; const p = ease(prog(t, a, 0.4)), [tc, tt] = TILE(['gold', 'green', 'red'][i % 3]);
+    const x = x0 + (i % cols) * (tw + gx), y = y0 + Math.floor(i / cols) * (th + gy);
+    g.save(); g.globalAlpha = p; g.translate(x + tw / 2, y + th / 2 + (1 - p) * 60); g.rotate((i % 2 ? 1 : -1) * 0.01);
+    rr(-tw / 2, -th / 2, tw, th, 26); g.fillStyle = '#FFFFFF'; g.fill();
+    rr(-tw / 2 + 26, -th / 2 + 26, 96, 96, 20); g.fillStyle = tc; g.fill(); font(70, 800, 'pop'); g.fillStyle = tt; g.textAlign = 'center'; g.fillText(String(i + 1), -tw / 2 + 74, -th / 2 + 99);
+    font(44, 800, 'pop'); g.fillStyle = '#111111'; g.textAlign = 'left'; it.label.split('\n').forEach((l, k) => g.fillText(l, -tw / 2 + 30, 40 + 52 * k)); g.restore(); });
+}
+function drawAcro(e, t) {   // framework card: big acronym letters stacked, each lights gold (black letter) on its word, phrase rises beside it
+  const n = e.letters.length, gap = e.gap || Math.min(210, 640 / n), y0 = e.y || (H / 2 - gap * (n - 1) / 2 + 20), x = e.x || 440;
+  if (e.title) { font(44, 800); g.fillStyle = C.dim; g.textAlign = 'center'; g.globalAlpha = ease(prog(t, e.at, 0.3)); g.fillText(e.title, W / 2, y0 - gap * 0.9); g.globalAlpha = 1; }
+  const cur = e.letters.reduce((k, L, i) => t >= L.at ? i : k, -1);
+  e.letters.forEach((L, i) => { const y = y0 + i * gap, on = i === cur, past = t >= L.at; const p = ease(prog(t, e.at + 0.06 * i, 0.35));
+    g.save(); g.globalAlpha = p; rr(x - 80, y - 80, 160, 160, 30); g.fillStyle = on ? C.yellow : past ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.07)'; g.fill();
+    g.lineWidth = 3; g.strokeStyle = on ? C.yellow : 'rgba(255,255,255,0.28)'; g.stroke();
+    font(120, 800, 'pop'); g.fillStyle = on ? '#111111' : past ? C.white : 'rgba(255,255,255,0.35)'; g.textAlign = 'center'; g.fillText(L.L, x, y + 43); g.restore();
+    if (past) { const q = wordIn(prog(t, L.at, RISE.dur)); g.save(); g.globalAlpha = q.a * (on ? 1 : 0.62); g.translate(x + 140, y + 22 + q.dy * 30);
+      font(e.size || 66, 800); g.fillStyle = C.white; g.textAlign = 'left'; g.fillText(L.s, 0, 0); g.restore(); } });
+}
+function drawStmt(e, t) {   // statement / quote: lines of words rising in on their word, key words boxed gold (black text)
+  const size = e.size || 92, lh = size * 1.45, y0 = e.y || H / 2 - (e.lines.length - 1) * lh / 2 + size * 0.35;
+  if (e.title) { font(44, 800); g.fillStyle = C.dim; g.textAlign = 'center'; g.globalAlpha = ease(prog(t, e.at, 0.3)); g.fillText(e.title, W / 2, y0 - lh); g.globalAlpha = 1; }
+  e.lines.forEach((ws, i) => wordsRow(ws, t, W / 2, y0 + i * lh, size, { fam: e.fam }));
+}
+function drawBadge(b, t) {   // chapter badge, top-left, on presenter and b-roll for the whole chapter
+  const p = ease(prog(t, b.t0, 0.4)) * (1 - ease(prog(t, b.t1 - 0.3, 0.3))); if (p <= 0) return; const [tc, tt] = TILE(b.color);
+  g.save(); g.globalAlpha = p; g.translate((1 - p) * -40, 0); font(30, 800); const lw = g.measureText(b.label).width;
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 16; rr(48, 44, 92 + lw + 40, 72, 18); g.fillStyle = 'rgba(255,255,255,0.94)'; g.fill(); shadowOff();
+  rr(56, 52, 56, 56, 12); g.fillStyle = tc; g.fill(); font(40, 800, 'pop'); g.fillStyle = tt; g.textAlign = 'center'; g.fillText(String(b.n), 84, 95);
+  font(30, 800); g.fillStyle = '#111111'; g.textAlign = 'left'; g.fillText(b.label, 128, 91); g.restore();
+}
 function drawPara(e, t) {
   if (t < e.at) return; font(e.size, e.weight || 700, e.fam); const words = parseRich(e.str); const sp = g.measureText(' ').width;
   const lines = [[]]; let lw = 0;
@@ -500,6 +562,8 @@ function composite(card, t) {
     case 'wipe': { const x0 = card.side === 'r' ? 900 : 0; g.beginPath(); g.rect(x0, 0, (W - x0) * p, H); g.clip(); break; }
     case 'flip': { const k = Math.max(0.001, p); g.globalAlpha *= Math.min(1, p * 2); g.translate(cx, H / 2); g.scale(k, 1); g.translate(-cx, -H / 2); break; }
     case 'rise': g.globalAlpha *= Math.min(1, p * 1.6); g.translate(0, (1 - p) * 140); break;
+    case 'tear': { const pt = ease(prog(t, card.t0, 0.5)), xe = -120 + (W + 240) * pt; g.beginPath(); g.moveTo(0, 0); g.lineTo(xe, 0);
+      for (let k = 0; k <= 24; k++) g.lineTo(xe + (k % 2 ? 34 : -22) + Math.sin(k * 2.3) * 18, k * H / 24); g.lineTo(0, H); g.closePath(); g.clip(); break; }
     default: g.globalAlpha *= p;
   }
   g.drawImage(oc, 0, 0, W, H); g.restore();
@@ -539,11 +603,17 @@ function drawAt(t) {
     if (card.side === 'r') {   // beside the presenter: soft dark field on the right, he stays clear on the left
       const gr = g.createLinearGradient(W, 0, 900, 0); gr.addColorStop(0, 'rgba(10,10,10,0.78)'); gr.addColorStop(0.75, 'rgba(10,10,10,0.55)'); gr.addColorStop(1, 'rgba(10,10,10,0)');
       g.fillStyle = gr; g.fillRect(900, 0, W - 900, H);
+    } else if (card.kind === 'clear') {   // quote over b-roll: dark gradient, footage stays visible
+      g.fillStyle = 'rgba(10,10,10,0.55)'; g.fillRect(0, 0, W, H);
+    } else if (card.kind === 'chapter') { g.fillStyle = C.black; g.fillRect(0, 0, W, H);   // Monk 2 aurora mapped to brand: black with a deep red / green glow
+      const gc = card.glow === 'green' ? 'rgba(11,122,59,0.55)' : card.glow === 'gold' ? 'rgba(255,210,31,0.28)' : 'rgba(211,22,28,0.5)';
+      const rg = g.createRadialGradient(W * 0.3, H * 0.2, 50, W * 0.4, H * 0.4, 1300); rg.addColorStop(0, gc); rg.addColorStop(1, 'rgba(10,10,10,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
     } else if (card.kind !== 'receipt') { g.fillStyle = C.black; g.fillRect(0, 0, W, H);
       const rg = g.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1250); rg.addColorStop(0, 'rgba(40,40,44,0.55)'); rg.addColorStop(1, 'rgba(10,10,10,0)');
       g.fillStyle = rg; g.fillRect(0, 0, W, H); }
     for (const e of card.els) { g.save(); EL[e.type](e, t); g.restore(); }
     g = G0; composite(card, t);
+    if (card.kind === 'clear') for (const b of S.badges || []) if (t >= b.t0 && t < b.t1) drawBadge(b, t);
   } else {
     SHADOW = true;
     for (const o of S.overlays) if (t >= o.t0 - 0.3 && t < o.t1 + 0.4) {
@@ -553,6 +623,7 @@ function drawAt(t) {
         g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.stroke(); g.globalAlpha = 1; }
       for (const e of o.els) { g.save(); EL[e.type]({ ...e, until: e.until ?? o.t1 }, t); g.restore(); } }
     for (const th of S.thoughts || []) drawThought(th, t);
+    for (const b of S.badges || []) if (t >= b.t0 && t < b.t1) drawBadge(b, t);
   }
   SHADOW = false;
   drawBrand(1);
