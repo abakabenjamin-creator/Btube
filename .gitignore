@@ -75,3 +75,5 @@ house/work/
 house/node_modules
 house/assets/music/*.wav
 house/build/*.log
+monk2/audio_test/*.wav
+monk2/audio_test/*.mp3
