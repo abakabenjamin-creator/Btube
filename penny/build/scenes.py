@@ -141,17 +141,17 @@ vc(53, [T('AT 8% A YEAR', a0(53), 960, 300, 60, fam=POP, color=DIM), T('×2', W(
         GT('ABOUT 9 YEARS', W(53, 'nine', 1, 0.8) - 0.1, 960, 760, 80), T('72 ÷ 8 = 9', W(53, 'nine', 1, 0.8) + 0.3, 960, 880, 44, color=DIM)])
 # ======================= 2 EARLY
 chapter(58, 2, 'green', ['EARLY', 'BEATS'], ['MORE'], 'EARLY BEATS MORE')
-vc(59, [dict(type='charcard', at=W(59, 'rich') - 0.1, x=560, y=520, w=720, h=440, color=RED, name='Rich', lines=[]),
-        dict(type='charcard', at=W(59, 'freedom') - 0.1, x=1360, y=520, w=720, h=440, color=GOLD, name='Freedom', lines=[]), T('TWO FRIENDS', a0(59), 960, 220, 46, color=DIM)])
+vc(59, [dict(type='charcard', at=W(59, 'rich') - 0.1, x=560, y=440, w=640, h=200, color=RED, name='Rich', lines=[]),
+        dict(type='charcard', at=W(59, 'freedom') - 0.1, x=1360, y=440, w=640, h=200, color=GOLD, name='Freedom', lines=[]), T('TWO FRIENDS', a0(59), 960, 220, 46, color=DIM)])
 AX = dict(x=300, w=1320, a0=25, a1=65)
 fb = lambda at, stop=True: dict(type='span', at=round(a0(60), 2), x=AX['x'], y=430, w=AX['w'], h=80, a0=25, a1=65, ticks=[],
-                               bars=[dict(**{'from': 25}, to=35, color=GOLD, at=round(at, 2), dur=0.9, label='FREEDOM · $200/mo', lcolor='#111111', lalign='in')])
-vc(60, [T('AGE', a0(60), 960, 300, 44, color=DIM), fb(W(60, 'twenty', 1, 0.2)), T('stops at 35', W(60, 'stops', 1, 0.85), 870, 560, 44, color=WHITE)])
+                               bars=[dict(**{'from': 25}, to=35, color=GOLD, at=round(at, 2), dur=0.9, label='FREEDOM', lcolor=GOLD)])
+vc(60, [T('AGE', a0(60), 960, 300, 44, color=DIM), fb(W(60, 'twenty', 1, 0.2)), GT('$200 / month', W(60, 'two', 1, 0.45) - 0.1, 960, 760, 64), T('stops at 35', W(60, 'stops', 1, 0.85), 630, 590, 44, color=WHITE)])
 vc(61, [fb(a0(60)), dict(type='span', at=a0(61), x=AX['x'] + 330, y=430, w=990, h=80, a0=35, a1=65, ticks=[], bars=[dict(**{'from': 35}, to=65, color='rgba(255,255,255,0.14)', at=a0(61), dur=0.8, label='$0 added', lcolor=WHITE, dash=True)]),
         T('not another dollar', a0(61) + 0.3, 960, 760, 60)])
 caps(62, [('NICE CAR', 'car', 0, WHITE), ('NICE WATCH', 'watch', 0, WHITE)])
 vc(64, [fb(a0(64) - 9), dict(type='span', at=a0(64), x=AX['x'], y=600, w=AX['w'], h=80, a0=25, a1=65, ticks=[25, 35, 45, 55, 65],
-             bars=[dict(**{'from': 35}, to=65, color=RED, at=round(W(64, 'thirty', 1, 0.2), 2), dur=1.6, label='RICH · $200/mo · 30 years', lalign='in')])])
+             bars=[dict(**{'from': 35}, to=65, color=RED, at=round(W(64, 'thirty', 1, 0.2), 2), dur=1.6, label='RICH · 30 years', lalign='in')])])
 vc(65, hbars([dict(label='Rich', at=a0(65), segs=[dict(v=72000, color=RED)], valueStr='$72,000'), dict(label='Freedom', at=a0(65) + 0.3, segs=[dict(v=24000, color=GOLD)], valueStr='$24,000')],
              72000, 430, 240, 'MONEY PUT IN', a0(65)) + [GT('3× MORE', W(65, 'three', 1, 0.4), 960, 900, 70)])
 vc(68, [T('BOTH EARN', a0(68), 960, 330, 46, color=DIM), BIG('8%', W(68, 'eight', 1, 0.5) - 0.1, 620, 260, GREENL), T('a year', W(68, 'year', 1, 0.8), 960, 780, 60)])
@@ -166,8 +166,8 @@ cap(85, '"GO AND GET A CREDIT CARD"', W(85, 'credit', 1, 0.5) - 0.3, a1(85) - 0.
 cap(87, 'CREDIT HISTORY: NONE', W(87, 'history', 1, 0.8) - 0.4, a1(87) - 0.05, 930, 70, RED)
 vc(92, [T('YOU OWE', a0(92), 960, 280, 46, color=DIM), BIG('$5,000', W(92, 'five', 1, 0.3) - 0.1, 500, 180), GT('21% INTEREST', W(92, 'twenty', 1, 0.75) - 0.1, 960, 680, 80)])
 vc(93, [T('YOU PAY', a0(93), 960, 280, 46, color=DIM), BIG('$100 / month', W(93, 'hundred', 1, 0.3) - 0.1, 520, 150), T('and never use the card again', W(93, 'never', 1, 0.6), 960, 700, 56)])
-vc(94, [T('IT TAKES', a0(94), 600, 330, 46, color=DIM), NUM(W(94, 'ten', 1, 0.3) - 0.2, 10, y=560, size=200, frm=0, dur=0.8, fmt='plain'), T('years', W(94, 'years', 1, 0.45), 600, 660, 50),
-        T('YOU PAY BACK', W(94, 'pay', 1, 0.6), 1320, 330, 46, color=DIM), NUM(W(94, '$12', 1, 0.8) - 0.2, 12000, y=560, size=170, dur=0.8, fmt='money', color=RED),
+vc(94, [T('IT TAKES', a0(94), 600, 330, 46, color=DIM), dict(NUM(W(94, 'ten', 1, 0.3) - 0.2, 10, y=560, size=200, frm=0, dur=0.8, fmt='plain'), x=600), T('years', W(94, 'years', 1, 0.45), 600, 660, 50),
+        T('YOU PAY BACK', W(94, 'pay', 1, 0.6), 1320, 330, 46, color=DIM), dict(NUM(W(94, '$12', 1, 0.8) - 0.6, 12000, y=560, size=170, dur=0.8, fmt='money', color=RED), x=1320),
         T('for $5,000 borrowed', W(94, '$12', 1, 0.8), 1320, 660, 44, color=DIM)])
 def paper(at, els): return [dict(type='rect', at=at, x=460, y=170, w=1000, h=760, color='#F4F1EA', r=18, dur=0.3)] + els
 PL = lambda at: dict(type='rect', at=round(at, 2), x=958, y=230, w=5, h=640, color='#222222', r=2, grow='y', dur=0.6)
