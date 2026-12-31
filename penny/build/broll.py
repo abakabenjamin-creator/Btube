@@ -17,7 +17,7 @@ PLAN = {   # shot: ([clip ids or illustration files], [cut words between them])
     85: ([6093], []),                         # go and get a credit card: card payment
     87: ([23476], []),                        # went to look at cars: dealership
     110: ([31961, 5319], ['janitor']),        # gas station 25 years -> janitor 17 more
-    111: ([28995, 15110], ['held']),          # drove a used car -> coat held together with pins
+    111: (['ronald_xmas.png', 15110], ['held']),   # the real man, everyday jacket, 2011 -> coat held together with pins
     116: ([4779, 21595], ['library']),        # local hospital -> the library
     151: ([1086], []),                        # quote card over a slow sunrise
     154: (['mom_shop.png'], []),              # mom's shop: buttons, fabric, sewing supplies
