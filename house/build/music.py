@@ -10,9 +10,8 @@ for o in S:
     if not sec or o['sec'] != sec[-1][0]: sec.append([o['sec'], o['c0']])
 start = {k: t for k, t in sec}
 # section -> cue, gain (dB, before ducking). Mood follows the story.
-CUES = [('HOOK', 'hook', 4), ('STORY', 'story', -2), ('THE EARLY YEARS', 'grind', 1), ('RICH STOPS', 'stops', 3),
-        ('YEAR ELEVEN', 'turn', 2), ('THE SECOND 100K', 'build', -3), ('YOUR NUMBER', 'explain1', -3), ('MUNGER', 'munger', -1),
-        ('THE OTHER WAY', 'caution', 0), ('GET THERE FASTER', 'hustle', -6), ('THE FINE PRINT', 'explain2', -1), ('CLOSE', 'close', -5)]
+CUES = [('HOOK', 'hook', 4), ('STORY', 'story', -2), ('PRICE', 'explain1', -3), ('PLACE', 'build', -3),
+        ('PAYCHECK', 'explain2', -1), ('RISKS', 'caution', 0), ('PEOPLE', 'munger', -1), ('CLOSE', 'close', -5)]
 XF = 1.5
 ins, fl = [], []
 for i, (k, cue, g) in enumerate(CUES):
@@ -30,9 +29,10 @@ def wt(n, w):
     o = next(x for x in S if x['n'] == n); W = json.load(open(C + 'build/words.json'))
     return next(x['s'] for x in W if x['s'] >= o['t0'] - 0.1 and x['w'].strip().lower().startswith(w))
 hits = [(c['t0'], 'whoosh', -15) for c in sc['cards']] + ([(EC['t0'], 'whoosh', -13)] if EC else [])
-for n, w in [(3, 'thirty'), (72, 'crosses'), (116, 'two'), (136, 'six')]:
+for n, w in [(41, 'walks'), (55, 'invested'), (68, 'that'), (84, 'today')]:
     hits.append((wt(n, w) - 0.05, 'cash', -17))
-hits.append((wt(72, 'eleven'), 'stamp', -12))   # the 100k is reached
+st41 = next(e['at'] for c in sc['cards'] for e in c['els'] if e.get('type') == 'stamp')
+hits.append((st41, 'stamp', -12))   # CASH stamp on the $457,000
 if sc.get('bell') is not None:   # subscribe + bell prompt: click on Subscribe, click + ding on the bell (Mixkit #1113, #933)
     b = sc['bell']; hits += [(b + 1.05, 'click', -10), (b + 2.35, 'click', -10), (b + 2.38, 'bell', -14)]
 base = len(ins) // 4

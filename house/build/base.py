@@ -14,7 +14,7 @@ for o in SH:
     if o['ang'] == 'VO':
         rolls = [r for r in B if r['shot'] == o['n']]
         if not rolls: segs.append(dict(kind='black', t0=a, t1=b)); continue
-        for r in rolls: segs.append(dict(kind='broll', t0=r['t0'], t1=r['t1'], id=r['id']))
+        for r in rolls: segs.append(dict(kind='broll', t0=r['t0'], t1=r['t1'], id=r['id'], ss=r.get('ss', 0.3)))
     else:
         mv = None
         if o['ang'] == 'F' and b - a >= 6:
@@ -38,7 +38,7 @@ for i, s in enumerate(segs):
         Z = f"(1+0.06*t/{D + 0.5:.3f})"
         vf = (f"scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=25,"
               f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',{GRADE}")
-        cmd = ['-stream_loop', '-1', '-ss', '0.3', '-i', f"{ROOT}/clips/{s['id']}.mp4"]
+        cmd = ['-stream_loop', '-1', '-ss', str(s.get('ss', 0.3)), '-i', f"{ROOT}/clips/{s['id']}.mp4"]
     else:
         src = f"{ROOT}/work/look/{'side' if s['kind'] == 'S' else 'front'}_look.mp4"   # Main Monk presenter look (look2.py)
         u = f"clip(t/{D:.3f}\\,0\\,1)"; e = f"(3*pow({u}\\,2)-2*pow({u}\\,3))"

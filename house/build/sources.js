@@ -3,10 +3,9 @@ const { chromium } = require('playwright');
 const OUT = '/home/user/Btube/house/assets/receipts/';
 const ONLY = process.argv.slice(2);
 const SRC0 = [
-  ['vanguard',  'https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguards-twenty-fifth-how-america-saves-reveals-quiet-retirement-revolution-061626.html', ['44,115', 'median']],
-  ['vanguard2', 'https://fortune.com/2026/06/17/how-much-money-do-you-need-to-retire-vanguard/', ['44,115']],
-  ['sp500',     'https://www.fool.com/research/sp-500-annual-returns/', ['9.92%', '6.64%']],
-  ['sp500b',    'https://www.fool.com/research/average-stock-market-return/', ['6.64%', '9.92%']],
+  ['irs701',  'https://www.irs.gov/taxtopics/tc701', ['$250,000/$500,000 home sale tax exclusion']],
+  ['numbeo',  'https://www.numbeo.com/cost-of-living/compare_countries_result.jsp?country1=United+States&country2=Portugal', ['Cost of Living Including Rent', 'Including Rent']],
+  ['irs72t',  'https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions', ['age 55']],
 ];
 const SRC = ONLY.length ? SRC0.filter(x => ONLY.includes(x[0])) : SRC0;
 (async () => {

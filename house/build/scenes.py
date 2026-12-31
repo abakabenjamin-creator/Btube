@@ -131,10 +131,9 @@ vc(39, [T('SELLING COSTS', a0(39), 960, 300, 46, color=DIM), BIG('6%', a0(39) + 
         BIG('−$43,000', W(39, 'roughly'), 830, 150, RED)])
 vc(41, [T('HE WALKS AWAY WITH', a0(41), 960, 330, 46, color=DIM), NUM(a0(41) + 0.1, 457000, y=600, size=230, color=GOLD, dur=1.2),
         dict(type='stamp', at=round(a1(41) - 0.5, 2), x=1500, y=820, str='CASH', size=90, color=GREENL)])
-vc(42, [T('HOME SALE · TAX-FREE PROFIT', a0(42), 960, 230, 46, color=DIM), BIG('$500,000', W(42, 'five', 1, 0.2), 470, 170, GOLD), T('married couple', W(42, 'couple'), 960, 570, 56),
-        dict(type='clipboard', at=W(42, 'owned', 1, 0.6) - 0.2, x=510, y=640, w=900, h=360, title='THE RULE',
-             lines=[dict(s='Lived in it 2 of the last 5 years', at=W(42, 'owned', 1, 0.6))]),
-        SRC('IRS Topic 701 · Sale of your home', a0(42) + 0.3)])
+k42 = W(42, 'if', 1, 0.45) - 0.1
+card([T('HOME SALE · TAX-FREE PROFIT', a0(42), 960, 300, 46, color=DIM), BIG('$500,000', W(42, 'five', 1, 0.2), 560, 200, GOLD), T('married couple', W(42, 'couple'), 960, 700, 60)], a0(42), k42)
+receipt(42, 'irs701', k42, a1(42), 'IRS Topic 701 · Sale of your home · own and live in it 2 of the last 5 years')
 vc(43, [dict(type='rows', x=400, y=400, gap=200, w=1120, size=72, rule=True, rows=[dict(s='Single', v='$250,000', at=a0(43), vcolor=WHITE), dict(s='Married', v='$500,000', at=a0(43) + 0.3, vcolor=WHITE)]),
         GT("Freedom keeps all of it", W(43, 'keeps'), 960, 820, 66)])
 # ---------- PLACE
@@ -172,6 +171,8 @@ vc(68, [T('$437,000', a0(68), 560, 500, 110, fam=POP), T('+', a0(68) + 0.3, 960,
 vc(71, [dict(type='clipboard', at=a0(71), x=560, y=110, w=800, h=880, title='LIVE THERE 2–3 MONTHS',
               lines=[dict(s='Rent something small', at=a0(71) + 0.1), dict(s='Buy groceries', at=W(71, 'groceries', 1, 0.35)), dict(s='Take the bus', at=W(71, 'bus', 1, 0.6)), dict(s='See a doctor', at=W(71, 'doctor', 1, 0.8))])])
 # ---------- PAYCHECK
+vc(75, [T('MORNINGSTAR RESEARCH', a0(75), 960, 330, 46, color=DIM), T('How much can a retiree', W(75, 'retiree') - 0.4, 960, 520, 80, fam=POP),
+        T('safely take out?', W(75, 'safely'), 960, 640, 80, fam=POP, color=GOLD)])
 vc(76, [T('MORNINGSTAR · 2026', a0(76), 960, 260, 46, color=DIM), T('safe starting withdrawal, money lasting 35 years', a0(76) + 0.3, 960, 360, 46),
         NUM(W(76, 'three', 1, 0.7), 3.5, y=650, size=260, color=GOLD, dur=0.7, fmt='plain', suffix='%', dec=1), T('a year', W(76, 'year', 1, 0.95), 960, 790, 56),
         SRC("Morningstar · The State of Retirement Income, 2026", a0(76) + 0.3)])
@@ -203,8 +204,11 @@ vc(95, [T("FREEDOM'S $4,000 A MONTH", a0(95), 960, 300, 46, color=DIM),
              dict(v=900, color=RED, label='health?', sub='coverage', at=W(95, 'fit', 1, 0.2)), dict(v=2300, color='rgba(255,255,255,0.18)', label='', sub='the rest', at=W(95, 'fit', 1, 0.2) + 0.3)]),
         T('Get a real quote first', W(95, 'longer', 1, 0.8), 960, 860, 56)])
 vc(97, [T('RISK 2 OF 3', a0(97), 960, 150, 46, color=DIM), ICONS(RK, 1, a0(97)), T('Before 59½: usually a 10% penalty', W(97, 'penalty', 1, 0.85), 960, 960, 50, color=GOLD)])
-vc(99, [dict(type='clipboard', at=a0(99), x=560, y=110, w=800, h=880, title='LEGAL WAYS IN EARLY',
-              lines=[dict(s='Rule of 55', at=W(99, 'rule', 1, 0.4)), dict(s='Your own Roth contributions', at=W(99, 'roth', 1, 0.6)), dict(s='Each has its own rules', at=W(99, 'own', 1, 0.85), color=RED)])])
+r0, r1 = W(99, 'rule', 1, 0.4) - 0.3, W(99, 'roth', 1, 0.6) - 0.3
+card([dict(type='clipboard', at=a0(99), x=560, y=110, w=800, h=880, title='LEGAL WAYS IN EARLY', lines=[dict(s='Some of it, early', at=a0(99) + 0.3)])], a0(99), r0)
+receipt(99, 'irs72t', r0, r1, 'IRS · Exceptions to tax on early distributions · separation from service at 55')
+card([dict(type='clipboard', at=r1, x=560, y=110, w=800, h=880, title='LEGAL WAYS IN EARLY',
+           lines=[dict(s='Rule of 55', at=r1), dict(s='Your own Roth contributions', at=r1 + 0.2), dict(s='Each has its own rules', at=W(99, 'own', 1, 0.85), color=RED)])], r1, a1(99))
 vc(100, [T('IF YOU GO ABROAD', a0(100), 960, 150, 46, color=DIM),
          ICONS([dict(icon='plane', label='VISAS', tint='red'), dict(icon='dollar', label='EXCHANGE RATES', tint='red'), dict(icon='doc', label='US TAX RETURN', tint='gold')], 0, W(100, 'visas'), W(100, 'exchange')),
          ICONS([dict(icon='plane', label='VISAS', tint='red'), dict(icon='dollar', label='EXCHANGE RATES', tint='red'), dict(icon='doc', label='US TAX RETURN', tint='gold')], 1, W(100, 'exchange'), W(100, 'tax', 1, 0.6)),
