@@ -208,7 +208,7 @@ r0, r1 = W(99, 'rule', 1, 0.4) - 0.3, W(99, 'roth', 1, 0.6) - 0.3
 card([dict(type='clipboard', at=a0(99), x=560, y=110, w=800, h=880, title='LEGAL WAYS IN EARLY', lines=[dict(s='Some of it, early', at=a0(99) + 0.3)])], a0(99), r0)
 receipt(99, 'irs72t', r0, r1, 'IRS · Exceptions to tax on early distributions · separation from service at 55')
 card([dict(type='clipboard', at=r1, x=560, y=110, w=800, h=880, title='LEGAL WAYS IN EARLY',
-           lines=[dict(s='Rule of 55', at=r1), dict(s='Your own Roth contributions', at=r1 + 0.2), dict(s='Each has its own rules', at=W(99, 'own', 1, 0.85), color=RED)])], r1, a1(99))
+           lines=[dict(s='Rule of 55', at=r1), dict(s='Your own Roth contributions', at=r1 + 0.2), dict(s='Each has its own rules', at=W(99, 'each', 1, 0.75) - 0.2, color=RED)])], r1, a1(99))
 vc(100, [T('IF YOU GO ABROAD', a0(100), 960, 150, 46, color=DIM),
          ICONS([dict(icon='plane', label='VISAS', tint='red'), dict(icon='dollar', label='EXCHANGE RATES', tint='red'), dict(icon='doc', label='US TAX RETURN', tint='gold')], 0, W(100, 'visas'), W(100, 'exchange')),
          ICONS([dict(icon='plane', label='VISAS', tint='red'), dict(icon='dollar', label='EXCHANGE RATES', tint='red'), dict(icon='doc', label='US TAX RETURN', tint='gold')], 1, W(100, 'exchange'), W(100, 'tax', 1, 0.6)),
