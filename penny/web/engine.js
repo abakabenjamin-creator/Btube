@@ -137,7 +137,7 @@ const EL = {
       g.drawImage(im, (W - im.width * bs) / 2, (H - im.height * bs) * 0.4, im.width * bs, im.height * bs); g.filter = 'none';
       const sc = H / im.height * z, dw = im.width * sc, dh = im.height * sc, cx = e.cx ?? W / 2;
       g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 60; g.drawImage(im, cx - dw / 2, (H - dh) * 0.3, dw, dh); shadowOff(); g.restore();
-      if (e.credit) { font(20, 600); g.fillStyle = 'rgba(255,255,255,0.7)'; g.textAlign = 'right'; g.fillText(e.credit, cx + dw / 2 - 16, H - 18); g.textAlign = 'left'; }
+      if (e.credit) { font(20, 600); g.fillStyle = 'rgba(255,255,255,0.7)'; g.textAlign = 'right'; g.fillText(e.credit, Math.min(cx + dw / 2, W) - 16, H - 18); g.textAlign = 'left'; }
       return; }
     const im = IMG[e.src]; if (!im || t < e.at) return; const p = ease(prog(t, e.at, 0.6));
     const z = 1.04 + 0.06 * prog(t, e.at, e.dur ?? 8), iw = im.width, ih = im.height;
