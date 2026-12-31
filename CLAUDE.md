@@ -2,7 +2,7 @@
 
 - For any avatar video or voiceover, follow `VOICE_DEFAULTS.md` (voice, expressiveness 0.5, no tags, HeyGen-guideline pauses, clean-up).
 - Visual style: `monk1/MAIN_MONK_DNA.md`. Delivery reference: `monk1/MONK1_DELIVERY.md`.
-- Production DNA (story structure, script formula, delivery by angle, pacing, text styles, music/silence, workflow, master prompt): `monk2/MONK2_DNA.md`, from the owner's "Monk 2" reference. It adds to the locked First $100,000 DNA below; where they differ, its §8 says which wins.
+- Three editing DNAs; the owner picks one per video (default **Main Monk** when none is named): **Main Monk** `monk1/MAIN_MONK_DNA.md`, **Monk 2** `monk2/MONK2_DNA.md`, **Merge Monk** `mergemonk/MERGE_MONK_DNA.md` (both combined). All three use only the brand colours (red #D3161C, gold #FFD21F with black text, green #0B7A3B, black, white) and keep the locked channel items below.
 - To make a video from a script (or any stage of it), use the `btube-video` skill in `.claude/skills/btube-video/` (template project: `first100k/`).
 - Avatar renders: render the side-view script alone on side and the front-view script alone on front; never the full script on an angle. Front (look 76) gets only FRONT/close-up lines, side (look 77) only SIDE lines, each from its own cut audio (`build/angle_cut.py`, `angle_expand.py`). VO lines are never rendered. If the owner says not to render, render nothing until told.
 - Same script: never make new HeyGen renders. Re-edit from the existing `renders/*.mp4` (look, colour, cut, graphics, music are all local). Only new or reworded lines may be rendered, only on the angle that uses them.

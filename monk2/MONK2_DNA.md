@@ -2,18 +2,17 @@
 
 **What this is.** The owner asked (2026-12-31) for the video "Monk 2" in Google Drive to be the main reference for a world-class production style. I studied all of it at 1 frame per second with the spoken words, measured the cuts, pacing, audio and colour, and wrote down every creative and technical decision. This file turns that study into rules that every future Btube video can follow.
 
-**How it fits with the existing DNA**
-- **It adds a layer; it replaces nothing.** These stay exactly as they are unless the owner says otherwise:
-  - the `first100k/` editing DNA: look4 presenter, the small red Subscribe pill top-right, the bell prompt about 2 min in, the early disclaimer, the 8 s "Subscribe or Follow / @Abakasika" end card, the beep rule;
-  - per-angle renders;
-  - `VOICE_DEFAULTS.md`;
-  - the brand colours in `monk1/MAIN_MONK_DNA.md` §1.
-- Monk 2 decides:
-  - **story structure, script rhythm, chapter system, pacing contrast and emotional arc;**
-  - the "quiet" text styles (quote cards, word-by-word captions, gradient statement cards);
-  - the illustrated-metaphor and archival-montage b-roll;
-  - how silence and music are used.
-- Where Monk 2 differs from the locked DNA, §8 lists each difference and which rule wins.
+**One of three DNAs** (owner, 2026-12-31). The channel has three editing DNAs, and the owner picks one per video:
+1. **Main Monk**: `monk1/MAIN_MONK_DNA.md` (the default when no DNA is named);
+2. **Monk 2**: this file, the Monk 2 production style on its own;
+3. **Merge Monk**: `mergemonk/MERGE_MONK_DNA.md`, Main Monk and Monk 2 combined into one rulebook.
+
+**Always the same in all three (owner's rules):**
+- **Brand colours only:** red `#D3161C`, gold `#FFD21F`, green `#0B7A3B` on black `#0A0A0A` with white text (`monk1/MAIN_MONK_DNA.md` §1). Every Monk 2 element below is recoloured into them (§5.5); Monk 2's own palette is never used.
+- **Channel items:** the look4 presenter, the small red Subscribe pill top-right, the subscribe + bell prompt about 2 min in, the early disclaimer, the 8 s "Subscribe or Follow / @Abakasika" end card, the beep only for curse words.
+- **Production rules:** per-angle renders, never re-rendering the same script, `VOICE_DEFAULTS.md`, and the frame-by-frame QA before sending.
+
+**What Monk 2 decides when it is chosen:** the story structure, script formula, chapter system, delivery by angle, fast/slow pacing contrast, the quiet text styles (quote cards, word-by-word captions, statement cards), illustrated and archival b-roll, and music and silence. §8 lists how it differs from the source video.
 
 **About the source (observable)**
 - The Drive file "Monk 2.mp4" (created 2026-12-31) is a **screen recording of another creator's YouTube video**, a list video of 8 life lessons. It is 21:20 long; the creator's own video is about 19:04 long, going by the player bar.
@@ -374,7 +373,15 @@ The avatar cannot improvise gestures, so delivery comes from three things:
 - Words appear **as spoken** (word-level sync, `W()` anchors), fade in over 0.15–0.25 s, and never all at once.
 - Keep text off the face. On the front wide, use the left or right third; on b-roll, the centre.
 
-### 5.5 Graphic language (Btube translation, using the brand colours)
+### 5.5 Graphic language (recoloured into the brand colours)
+The source's own colours (sampled from the recording, approximate): amber `#FFAD07`, lilac `#B588C5`, blue `#5B97ED`, mint `#73BF9B`, coral `#E06D47`, and an indigo/sky/violet aurora (`#4450DC`, `#5AB9F2`, `#7261E5`). **None of these are used.** They map as follows:
+- amber / yellow highlights → **gold** `#FFD21F` (black text);
+- mint / green → **green** `#0B7A3B` (white text);
+- coral / orange-red → **red** `#D3161C` (white text);
+- lilac and blue tiles → the gold / green / red cycle;
+- aurora gradients and purple framework backgrounds → black `#0A0A0A` with a soft deep-red or deep-green glow;
+- teal keyword text → gold.
+
 | Monk 2 element | Btube version |
 |---|---|
 | Chapter card: number tile + title strips on a prop collage | white card on a collage of the chapter's props; number tile cycles **gold (black text) → green → red**; title strips in black / white / gold pills; built word by word as the title is spoken; paper-tear wipe in and out (whoosh) |
@@ -454,7 +461,7 @@ The avatar cannot improvise gestures, so delivery comes from three things:
 ## 7. Master production prompt (paste-ready)
 
 ```
-Make a Btube long-form video in the MONK 2 production DNA on top of the locked First $100,000 editing DNA.
+Make a Btube long-form video in the MONK 2 DNA, in the channel's brand colours only (red #D3161C, gold #FFD21F with black text, green #0B7A3B, on black #0A0A0A, white text), with the locked channel items.
 
 SCRIPT
 - Topic: <topic>. Format: <N> lessons, 12–20 min, about 140 wpm.
@@ -499,9 +506,9 @@ QC
 
 ---
 
-## 8. Where Monk 2 differs from the locked DNA (and what wins)
+## 8. How Btube's Monk 2 differs from the source video
 
-| Topic | Monk 2 does | Btube does (wins unless the owner changes it) |
+| Topic | The source video does | Btube Monk 2 does |
 |---|---|---|
 | Brand colours | multi-colour number tiles (yellow, lilac, blue, green, orange), teal/purple accents | brand red / gold / green on black and white; chapter tiles cycle gold → green → red |
 | End | no end card; ends on "Thank you, and I love you" | keep the 8 s "Subscribe or Follow / @Abakasika" end card **after** the thank-you line |

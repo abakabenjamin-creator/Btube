@@ -6,7 +6,7 @@
 - It combines the new DNA colours with the editing rules in `editing_style_prompt.md`. Those rules still apply unless something here changes them.
 - It adds a measured scale from the Monk 1 video (`angles/angle_pattern.md`): how often he changes angle, what fills the voiceover, and how graphics and data are used.
 - Where this file conflicts with `editing_style_prompt.md` or `monk1_visual_dna.md`, **this file wins**.
-- **Production layer (2026-12-31):** `monk2/MONK2_DNA.md` adds the story structure, script formula, delivery-by-angle, pacing, chapter cards and badges, quote and statement cards, illustrated and archival b-roll, and music/silence rules learned from the owner's "Monk 2" reference. The colours in §1 still apply: Monk 2 elements are recoloured into red, gold and green.
+- **One of three DNAs (2026-12-31):** this is **Main Monk**, the default. The owner can instead pick **Monk 2** (`monk2/MONK2_DNA.md`) or **Merge Monk** (`mergemonk/MERGE_MONK_DNA.md`). All three use the colours in §1.
 
 ---
 
