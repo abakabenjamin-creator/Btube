@@ -77,3 +77,12 @@ house/assets/music/*.wav
 house/build/*.log
 monk2/audio_test/*.wav
 monk2/audio_test/*.mp3
+penny/voice/*.wav
+penny/voice/*.mp3
+penny/clips/
+penny/renders/
+penny/out/
+penny/work/
+penny/node_modules
+penny/assets/music/*.wav
+penny/build/*.log
