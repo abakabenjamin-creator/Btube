@@ -54,6 +54,16 @@ These come from the owner's corrections across Five Rules, River, Simon & Solomo
 - Deliver at -16 LUFS for the 1080p mix as built, -14 LUFS for the 4K master (YouTube level).
 
 ## QA pass (do this every time, before delivery)
+Owner's standing order: after the video is built, inspect the WHOLE finished file, every second of it, and fix every bug left
+before sending. Nothing goes to the owner with a known glitch.
+0. Full-timeline inspection of the final file: one frame per second, start to end card (`build/qa_sheets.py`), every
+   frame labelled with its time and the words being spoken at that moment. Check each frame for:
+   - word-for-word sync: each number, word and item appears on (not before, not long after) the word that says it, and is
+     finished typing/counting before the shot cuts away; no card sits empty or title-only while the narration has moved on;
+   - b-roll matches the story he is telling at that exact moment (who, what, where), not just the topic;
+   - nothing clipped, overlapping, cut off at a card edge, misspelt, or showing a wrong number;
+   - presenter shots: face uncovered, no frozen or glitched frames, both cameras matching, no black or flash frames at cuts.
+   Then fix, re-composite, and re-run this inspection on the fixed parts of the final file.
 1. Contact sheets of every VO shot at 20 %, 55 % and 90 % with the spoken text printed under each row. Read every frame against its words.
 2. Spot sheets of the presenter (front, close-up, side) from `work/base.mp4`: same skin and room on both cameras, his face not covered.
 3. Check source screens and the clipboard/list cards at full size.

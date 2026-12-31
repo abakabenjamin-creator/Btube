@@ -85,7 +85,7 @@ This copies the car pipeline (build scripts, graphics engine, voice builder, sho
 **Presenter look.** Always look4 (locked DNA). Check stills first (`python3 build/look4.py front work/l4 --stills 60,200`, raw vs new), then `nohup bash build/look_run.sh &`. Skin smooth but real (pores stay), natural brown tone, room colours like True wisdom: warm wood, cream lamps, soft daylight in the blinds.
 
 ## QA before every delivery
-Follow the QA pass in `references/editing_rules.md`:
+Follow the QA pass in `references/editing_rules.md`. **Owner's standing order: inspect every second of the finished file (1 frame/s with the spoken words, `build/qa_sheets.py`) for word-for-word sync, b-roll matching the story at that moment, and any visual bug, and fix everything before sending.** Also:
 - Contact sheets of every VO shot at three points, with the spoken words printed under each, checked frame by frame.
 - Presenter spot checks.
 - Source screens at full size.
