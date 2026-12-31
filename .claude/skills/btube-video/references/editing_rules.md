@@ -1,6 +1,6 @@
 # Editing rules (learned the hard way)
 
-These come from the owner's corrections across Five Rules, River, Simon & Solomon, Rich vs Freedom, Get Ahead, Suit, Car and The First $100,000 (the locked reference). Each rule says why, so you can judge cases it doesn't name. The style source of truth is `monk1/MAIN_MONK_DNA.md`; if it and this file ever disagree, follow the DNA file and update this one.
+These come from the owner's corrections across Five Rules, River, Simon & Solomon, Rich vs Freedom, Get Ahead, Suit, Car and The First $100,000 (the locked reference). Each rule says why, so you can judge cases it doesn't name. The style source of truth is `monk1/MAIN_MONK_DNA.md`; if it and this file ever disagree, follow the DNA file and update this one. Pacing, chapter system, quiet text styles and music/silence rules come from `monk2/MONK2_DNA.md` §5.
 
 ## Contents
 - Words and timing

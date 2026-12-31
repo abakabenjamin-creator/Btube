@@ -1,0 +1,141 @@
+# Monk 2 viewing notes (1 fps, ads excluded; source creator not named)
+## 0:00-0:39 cold open / hook (S0)
+- 0:00-0:04 presenter (black hoodie) cross-legged on cream sofa, warm lamp L, teal/blue wall light R, plant L, painting top. Words pop as big white caps text left/right of head: "I WENT FROM" / "SLEEPING ON" -> key words recolour gold "TRAIN STATION" "BENCHES". Mixed white+gold kinetic caption (2 lines, words land as spoken).
+- 0:04 studying: chalkboard formulas b-roll, "STUDYING" white -> 0:05 aerial MIT dome "STUDYING AT MIT" (MIT in gold/orange). 0:06 walk/don't-walk sign (walking man) "becoming a CEO" -> 0:07 legs in suit trousers walking "CEO" gold. 0:08 elevator up arrow button ("sitting in billion..."). 0:09 low-angle skyscrapers "BOARDROOMS" gold. B-roll every ~1 s, one word on screen per beat, gold = keyword.
+- 0:11-0:14 back to presenter, wide; 0:15 "CHEAT CODES FOR LIFE" (CHEAT CODES gold, FOR LIFE white) big, over presenter, right-aligned, 2 lines.
+- 0:16-0:23 rapid b-roll per benefit: typing hands (help you), handwriting notes "LEARN FASTER", flute fingers (move up), business papers/handshake "MOVE UP IN YOUR CAREER", fisheye students fist bump/group "INFLUENTIAL PERSON IN THE ROOM" (influential gold). Text = small white caps with keyword gold, centered lower third.
+- 0:24-0:26 presenter, "BUILD WEALTH" top-left white small, "THAT LASTS" gold big bottom-right.
+- 0:27-0:39 "eight lessons" graphic: collage background (paper cutouts, lotto ticket, newspaper scraps, 'SKILLS', T.R.A.P. framework, price tags = preview of all 8 chapters' visuals) + white card with 8 coloured tiles 1-8 (yellow/orange 1, lilac 2, blue 3, blue 4, green 5, orange 6, lilac 7, orange 8) build on in sequence; heading "BIGGEST UNFAIR ADVANTAGE IN 2027" (2027 orange), hand-drawn arrows; tiles flip one by one into photo thumbnails of each chapter (presenter clips, stock) on "get ahead of your competition" then back to numbers on "Let's dive in".
+## 0:40-1:48 Lesson 1 Two scoreboards (S1)
+- 0:40-0:47 presenter direct question, warm smile, hands open palms up, gentle humour (coworker salary) - no b-roll, single wide shot ~8 s (lets the joke land).
+- 0:48 white card wipes in over collage; 0:49-0:51 CHAPTER CARD: big yellow square tile with black "1" + "THE TWO" black bold + "SCOREBOARDS" white on green pill. Collage bg of chapter props (lotto, houses, $ values).
+- 0:52-0:58 old clip framed in a rounded rectangle window on collage bg (picture-in-picture), self-deprecating aside "man who cuts his own hair", slow push-in on the PIP. 0:58 cut to full frame.
+- 0:59 old clip (brown hoodie, different day). Chapter badge: small yellow square "1" top-left corner, persists through chapter. Side-ish angle (camera left, presenter looking off-camera to interviewer-style), 3/4 profile. Floating text right of head "Most dangerous for your finances?" white, 'dangerous' on orange-red highlight box.
+- 1:03 front wide; lower-centre caption "Your neighbor winning the lottery" white, 'Your neighbor' on green highlight box.
+- 1:09-1:15 3D magazine/report mockup on mint-green bg: pages 'Emergency fund', 'Cash flow', 'LOTTERY STUDY' (Fed Philadelphia), donut chart, bar chart, camera dollies/tilts across page (source-as-document styled).
+- 1:15-1:16 zoom into report photo -> becomes full-screen aerial neighbourhood.
+- 1:20-1:26 aerial suburb with green tag "$48,000,000" (jackpot) and red % tags popping on houses, growing (6%..13%) - data on real image, counts up with "bigger the jackpot".
+- 1:29-1:36 photo of two houses side by side (sliding in from page with green edge), "LOTTO WINNER" sign+balloons on left house, handwritten 'they didn't' label + arrow on right house, then shopping bags / money pop on right.
+- 1:37-1:43 (screen recording UI visible) presenter with "Money has / 2 SCOREBOARDS" (2 SCOREBOARDS white on green), pointing gesture.
+- 1:45-1:47 houses: scoreboard sign 'SCOREBOARD 1' appears, a car pops in driveway -> visible success.
+- 1:48 man leaning out window (stock), 'Your'
+- 1:49-1:54 the right house fills with visible-success props one per word: sports car, motorbike, vacation postcards (beach/lake photos float in), deck, 'SOLD' sign. Cumulative build on a single image = visual list.
+- 1:55-1:56 presenter + caption "SCOREBOARD 1:" (green box) "VISIBLE SIGNS OF SUCCESS" white, lower centre.
+- 1:57-2:02 same house image now stripped/neutral, green label 'SCOREBOARD 2' with numbers $17,000/$36,000/$496,000 fading in (savings, investments, debt).
+- 2:03-2:06 presenter + "SCOREBOARD 2: CONTROL OVER YOUR LIFE".
+- 2:07-2:08 side angle (3/4 profile, camera left of eyeline, darker bg with shelves/vases), question "Why do so many smart people stay broke?" -> 2:09 cut to front wide for answer. PATTERN: question on side angle, answer on front.
+- 2:15 cut back to black-hoodie (current shoot) + 2:16 a brief wipe/transition (paper texture edge) - lesson link. 2:16-2:30 front wide, direct, little text.
+## Lesson 2 The fluency illusion (2:31-5:17)
+- 2:31 collage bg (Ebbinghaus portrait, TRAP framework pages, notebook), 2:32 white card slides in: lilac square "2" then "THE FLUENCY" black + "ILLUSION" black on yellow pill.
+- 2:35-2:41 PIP window of presenter on collage while he says "embarrassing stories...complete idiot" (humble self-deprecation, laugh).
+- 2:42 older clip (blue gingham shirt, purple/blue rim light, different day). Badge "2" lilac top-left. Subtitle-like small white text appears word-by-word bottom centre "Perception of instant clarity" (small, thin, key word slightly bigger) - quiet captions for concept lines.
+- 2:47 side angle (3/4 close), 2:48-2:49 aerial hazy Manhattan (Wall Street), 2:50-2:51 hand holding phone with taxis bg (call), 2:52-2:53 feet in white sneakers walking wet NYC street (nervous), 2:54-2:55 hand in pocket checking watch close-up. Story b-roll = shot like a short film (shallow DOF, rain, yellow cabs), not generic stock. Match each clause.
+- 2:56-2:58 real research document screenshots (analyst rating table, stock chart with red target line, Morgan Stanley footnote) - real-looking docs, cropped tight, 1 s each.
+- 2:59-3:04 presenter front, side close; 3:05-3:06 extreme close phone at ear; 3:07-3:08 NYC street steam stack + taxi; 3:09-3:16 alternating front wide / medium side / front as story tension rises ("completely blank", "froze" hands shaking). 3:17-3:20 feet static on wet street (frozen); 3:21-3:22 hand in pocket; 3:23-3:25 thumb pressing red end-call button extreme close (hung up) -> dark. Literal, tactile, close-ups for the climax.
+- 3:26-3:34 presenter front + side alternating every ~2 s on reflection.
+- 3:35-3:36 sheet music close-up shallow DOF, small serif-ish white text "I had learned the musical notes," (quote style, centred) - metaphor visualised.
+- 3:37-3:38 the quote completes on 2 lines over the sheet music ("but I had not learned how to make music with them"), words fade in one by one (each word appears soft grey then white). Quote-card on b-roll = signature for metaphors.
+- 3:40-3:46 presenter, words of the technical term appear small at bottom centre ("FLUENCY", "FLUENCY ILLUSION", "RETRIEVAL FAILURE" bold caps small) - term labels.
+- 3:47-3:50 over-shoulder laptop screen (AI chat answer) shallow DOF; 3:51-3:52 dark-blue holographic brain/particle head with word-by-word white caption "Your brain signals that you have learned" (concept visual, sci-fi).
+- 3:53-4:04 presenter alternating side 3/4 and front; captions word-by-word small bottom: "You have only recognized it", "Recognizing" (left) ... "Remembering" (right) placed on either side of him = visual contrast by left/right placement.
+- 4:05-4:09 screen close-ups: laptop AI answer blurred, text "Instant answer feels like instant clarity"; dark AI chat explanation page ("hypernova" - generic polished explanation) scrolling.
+- 4:13-4:14 "Borrowed fluency, no foundation" small caption.
+- 4:15-4:18 hands typing on laptop at night window city bokeh + caption "The smoother the experience, the more convincing the illusion" 2 lines top centre.
+- 4:19-4:21 YEAR COUNTER: purple-blue gradient bg, white boxed number rolling 1932->1886->1883 with ruler tick slider (time travel). Signature motion graphic for dates.
+- 4:22-4:28 archival B&W portrait Hermann Ebbinghaus with name lower-left "Hermann Ebbinghaus / German psychologist", slow push; caption "Why and how we forget?".
+- 4:29-4:37 white chart card floats in on gradient, zooms to full screen: forgetting curve, red hand-drawn arrow + annotation "70% of what we learn disappears within 24 hours" written on.
+- 4:38-4:55 presenter side/front alternating ~2-3 s; caption "Forgetting is not a flaw, it's the default feature".
+- 4:56-5:09 T.R.A.P. framework: glowing wireframe brain on purple gradient, title "The T. R. A. P. Framework" (letters bold, white), then labelled callouts with leader lines pop one per word: Test, Retain, Associate, Perform (glass pills), slow scan line passes across brain.
+- 5:10-5:16 piano + sheet music hands (page full of notes / music is what you play) - callback to the metaphor, closes the chapter.
+- 5:17-7:00 ADS (Base44, Myco) - not part of video. Exclude.
+## Lesson 3 Make the call (7:00-9:11)
+- 7:00 back to black hoodie (current shoot) wide; joke "what time it is ... build a watch" delivered with smile and hand gestures; ~12 s single shot.
+- 7:13-7:14 side angle (3/4 close, shelves bg) for "This lesson is about" setup; 7:15-7:22 front medium, hands steepled while describing the mistake (gesture = thoughtful).
+- 7:23-7:25 chapter card: collage of communication icons -> white card blue "3" + "MAKE THE" black + "CALL" white on lilac pill. Chapter card colour of number tile changes per chapter (1 yellow, 2 lilac, 3 blue...).
+- 7:26-7:29 teal neon 3D icons (briefcases 1,2,3, gear with person) on dark teal glowing bg, label pill "Make the call" - title "Communication Skills of ..." (cut off) - 3D icon world.
+- 7:30-7:39 board meeting b-roll: hands clasped on conference table close (shallow), presenter at screen with bar chart, colleagues - CFO 60-slide deck. 7:33 one flash-white transition (dip to white) between.
+- 7:40-7:44 OLD clip (black zip jacket, purple rim): presenter holds a cardboard box labelled FRAGILE (prop composited? he lifts a box in his hands) - box opens, popcorn/packing peanuts burst out "New product" label green. Composited 3D props in his hands = playful VFX.
+- 7:45-7:54 holographic overlays: translucent stock chart lines across the top of frame + neon line icons (magenta/purple outline) pop next to his hands one per word: scenarios, product fit (box), product mix, market signals (chart+magnifier), IRR (% arrows), caveats (warning triangle). Icons float near his gesturing hands like he's juggling them = overload.
+- 7:55-8:04 side angle then front (CEO answers), quiet, no graphics (contrast).
+- 8:05-8:11 black silhouette of a woman (CEO) on dark purple bg with bar chart behind; quotes appear "#1 'Margins will be a third lower'", "#2 'We're investing in tech and marketing'", "#3 'One risk is the load on our services team, but we'll have a backup'" - key words in teal, word-by-word.
+- 8:12-8:15 "Done. See the difference?" presenter front/side, beat of silence.
+- 8:16-8:19 "Employees, explain." neon icon (presentation board) + label 'Explain' left of him; "Leaders, make the call" icon+label right. Left/right contrast again.
+- 8:21-8:26 neon icons for numbers/details/execution (chart window, magnifier list, rocket) pop by his hands.
+- 8:31-8:33 "Headline comes first!" big teal script-ish bold lower text, word pop.
+- 8:34-8:36 side; 8:37-8:51 3A PYRAMID: glass/prism triangle on purple gradient, title "The 3A Pyramid Principle", three tiers labelled A A A, each relabelled as spoken: Answer, Arguments, Add-ons; cuts back to presenter between tiers (graphic returns, progressively filled).
+- 8:52-8:56 full-screen pink-magenta-cyan blurred gradient (aurora) with white sentence building word by word; key phrase "relevant details" boxed white highlight with purple text. "Provide all the relevant details and data but only when you're asked".
+- 8:57 sentence completes with 'asked' boxed. 8:58-9:00 presenter. 9:01-9:04 gradient blue-purple bg: dot -> X (Twitter) logo glass tile -> mock tweet card from the creator's own handle (glass card, slight 3D) = 'answer as a tweet'.
+- 9:05-9:12 side and front; "stop and just let silence do the work" -> hands out, palms down/forward = stop gesture; he pauses. 9:12 transition: torn-paper/glass shard wipe carrying previous graphic pieces.
+## Lesson 4 Enough (9:13-10:31)
+- 9:13-9:28 black hoodie current shoot, front wide ~16 s single shot (Harvard millionaires study told verbally, no graphic!) - long hold for intimacy; hand shapes 'double' with palms.
+- 9:29 paper-tear transition; 9:30-9:33 chapter card blue "4" (number draws/animates as outline then fills) + "ENOUGH" black on yellow pill. Collage bg with Tolstoy book text scraps.
+- 9:34-9:41 painterly rural stock: old barn + rusty tractor (golden light), tall grass wind, muddy field under clouds - period/peasant feel.
+- 9:42-9:49 torn paper quote snippets (book excerpt typography, serif) placed in the frame over presenter (lower) and over b-roll stone/grass: "As much as you can go round on your feet in a day is yours." / "But there is one condition: If you don't return on the same day to the spot whence you started, your money is lost." Real quote from the book as a torn page = authenticity.
+- 9:51-10:02 POV running shots: country road, fast dolly over meadow (motion blur), green hill, tall wheat close (running through), field.
+- 10:03-10:05 presenter (brown hoodie old clip) acts 'one more hill' with clenched hands, emphasis.
+- 10:06-10:10 golden hour field, sun low, lens flare (afternoon -> sunset), 10:11-10:12 fast handheld run through crops, 10:13-10:19 barn+tractor at dusk (blue hour, cold) same location as start = story bookend, 10:20-10:23 dark grass blowing (death), slow.
+- 10:24-10:31 presenter smiles wryly "six feet land ... That's all he needed." pause 10:29 silent beat (no words) ~1.5 s.
+- 10:32 paper collage transition (photos of story shuffle out).
+## Lesson 5 One skill that pays forever (10:33-13:18)
+- 10:33-10:44 black hoodie, front, humorous question about entry-level jobs, laughing.
+- 10:45-10:57 front wide, presenter long single take (~25 s from 10:33) sets up next lesson; occasional laughs.
+- 10:58 collage (price tags, barcodes, receipt "PRINCIPLE #1", "SKILLS" newspaper) -> 10:59-11:00 chapter card green "5" + "ONE SKILL" white on red-orange, "THAT PAYS" black, "FOREVER" white on black (three stacked label strips, ransom-note style).
+- 11:01-11:05 older clip (grey quarter-zip), badge "5" green + small 'Skills' tag pill next to badge (sub-chapter label).
+- 11:06-11:08 cutaway from an older video: dark money-texture graphic "THE 4 S's OF SPENDING" (dollar-bill styled tiles STAMINA, TWO, THREE, FOUR), then a bill tile morphing into "SKILLS" engraved banknote lettering on dark bg (money-engraving typography).
+- 11:09-11:15 AD (Grok / Type A vs Type B short) - exclude. 11:16-11:17 back to SKILLS banknote. 11:18 YouTube ad UI.
+- 11:19-11:20 side angle; 11:21-11:26 modern dark loft office b-roll (empty desks, chairs, brick, window light), slow dolly - 'career in technology'.
+- 11:27-11:28, 11:33-11:34 presenter front; 11:29-11:32 glass office corridor / elevator doors (exit, do something different).
+- 11:35-11:40 MIT great dome aerial with Boston skyline, autumn trees (real location matches his story).
+- 11:41-11:43 presenter; 11:44-11:48 empty lecture hall (courses), 11:49-11:50 library aisle, 11:51 bookshelf, 11:52 vintage typing on retro computer green-screen, 11:53 pen writing blur, 11:54 notebook+glasses+coffee (studying), 11:55-11:56 macro of financial statement numbers, 11:57-11:58 hand writing with pen near window blinds light.
+- 11:59-12:02 front/side alternating; 12:03-12:04 legs walking in suit (applying), 12:05-12:07 low-angle glass towers (large banks).
+- 12:08-12:22 presenter front, 12:13-12:16 CLOSE-UP punch (face fills frame, chest up) on "listen, I don't have a lot of experience in finance" = emphasis on honesty.
+- 12:23 hands typing dark; 12:24-12:25 research doc table + stock chart (re-used from lesson 2 = callback/economy), 12:26 people crossing street high contrast shadows.
+- 12:27-12:32 presenter laughing humbly "I wasn't some insanely brilliant guy".
+- 12:33-12:36 presenter; 12:37-12:39 macro stock ticker screen red/green numbers (investment banking), 12:40-12:45 presenter; 12:46-12:47 'WALL ST' street sign low angle; 12:48-12:49 looking-up skyscrapers (CEO), 12:51-12:52 Manhattan skyline overcast (board seats).
+- 12:54-13:01 PRINCIPLE as RECEIPT: a paper receipt prop 'SKILLS ... PRINCIPLE #1 Invest in foundational skills that bring you recurring benefits ... barcode' composited right of presenter, key words highlighted yellow marker as he says them. Receipt metaphor = 'pays you'.
+- 13:03-13:08 LIST as b-roll with labels: bookshelf 'finance', person on phone on stairs 'communications', two men talking in lounge 'negotiations', coffee+notebook+magnifier 'time management' - label = white text in a dark rounded box placed mid-left; each item ~1-1.5 s, cut on the word.
+- 13:09-13:14 presenter front; 13:15-13:16 side close with purple upward arrow icon 'upgrade' over 'skills' (3D arrow).
+- 13:17 page-turn book close (paper) transition; 13:18 collage.
+## Lesson 6 Forgiveness (13:19-16:10)
+- 13:19-13:27 black hoodie front wide, slower, softer voice "Okay, the next one is a bit heavy" - tone shift, hands clasped, eyes down. Holds 8 s.
+- 13:28 collage greyscale (clock, departures board, planes, figures) -> 13:29-13:30 card orange-red "6" + "FORGIVENESS" white on blue pill.
+- 13:31-13:38 older clip (navy quarter-zip, white trousers), front wide, calm. Badge "6" red-orange.
+- 13:39-14:01 ANIMATED ILLUSTRATION sequence (2D, monochrome cream/grey on black, spotlight pool): small child huddled under a moon-like wall clock; clock close-up hands spinning to 8 pm; child jumps / scatters into particles (panic); door opens with light, father silhouette in doorway; scribble whirlwind spirals around child (abuse/words); words "ugly" "stupid" "worthless" float in quotes around a small figure in a dark void. Symbolic, not literal stock, for trauma = dignity + emotional distance.
+- 14:02-14:20 presenter front wide, long hold, no text, slow and steady; small hand movements.
+- 14:21-14:22 presenter; 14:23-14:26 aerial of Indian ashram/temple complex (red-white temple spires on green hillside) - real place b-roll for 'joined an ashram, become a monk'.
+- 14:27-14:31 front wide; 14:32 side angle hand on cheek (reflective, 'my dad came'); 14:33-15:35 mostly front wide + front MEDIUM (closer crop ~15:00-15:13, chest up) for the most vulnerable lines ("vulnerable human being behind the father figure"); NO graphics, NO b-roll, NO text for ~1 min = intimacy, trust the performance. Hands open to chest, then rise (weighed so heavily). Cuts only between wide and medium of the same camera (punch-in on emotion).
+- 15:21-15:35 'he took my hand gently and kissed it ... congratulations x3 ... I'm so proud of you' - he mimes the hand, slower, voice breaks; long pauses (15:33-15:41 gap between 'I'm so proud of you' repeats = 8 s, with a mid-roll AD inserted at 15:36-15:42 by YouTube - exclude).
+- 15:46-15:47 front wide 'that was the last time I saw him' then silence.
+- 15:48-16:01 ANIMATION again: figure walking bent, carrying a huge sack with a clock (bag of bricks = the past), puts it down; bundle stays on the floor (with clock, words 'ugly' etc. printed); figure walks away upright; quote text appears word by word top-centre: "Forgive yourself for the way you let your past define you" (white, soft). Callback of clock motif from the childhood animation = visual rhyme.
+- 16:01 paper/photo collage shard transition.
+- 16:02-16:10 black hoodie front wide, warm, smiling gently.
+## Lesson 7 The decisions that make you (16:11-18:22)
+- 16:11-16:17 black hoodie bridge, 16:18-16:22 card lilac "7" + "THE DECISIONS THAT MAKE" black (two lines) + "YOU" white on green pill. Chapter cards hold ~4 s while he says the title (title read aloud word-for-word as it builds).
+- 16:23-16:26 older clip (navy sweater over check shirt, purple rim), glossy lilac app-style 3D icons pop left/right: 'Skills' (left), 'Titles' (right).
+- 16:30-16:35 gradient cards blue/cyan/magenta: "Your [identity] is the only continuity", "The only [constant] that you can architect on purpose" - keyword white box with purple/pink text, words fade in.
+- 16:36-16:51 side angle (dark bg, purple light), 3/4; floating caption next to his head "What will this decision get me?" then "What will this decision make me?" (white, 2 lines, near face) - the pivotal question placed on screen, side angle repeated for both = parallelism.
+- 16:52-16:58 b-roll older Indian man in pink shirt (contemplative, shallow DOF) with question text "If I make this choice, what kind of a person will I become?" / "Is that someone I am proud to become?" keywords teal ('choice','become','proud').
+- 16:59-17:06 front; 17:07 white flash/light leak transition; 17:08-17:13 luxury: car door open interior, private jets + Rolls-Royce on tarmac (titles and money).
+- 17:17-17:20 gradient card "If losing a game means [losing yourself], you will always [play it safe]".
+- 17:21-17:28 front/side; 17:29-17:31 back of young man in front of Thai/Buddhist temple (shallow), 17:32-17:34 man from behind on rooftop at dusk over city (lost youth) - back-of-head shots for 'me when I was young' = anonymous stand-in, never shows face.
+- 17:35-17:45 front/side alternating; 17:46-17:47 monk's hands in mudra close (orange robes, bokeh), 17:48-17:49 monk meditating in forest, quote "You're not lost..." word by word.
+- 17:50-17:56 presenter repeating the monk's words, side then front.
+- 17:57-18:01 presenter; 18:02-18:08 gradient card "Nothing shapes you more than someone believing in you more than you believe in yourself" (line 1 fades out as line 2 comes; text-only, no highlight).
+- 18:09-18:15 presenter "So now I want to pass that wish on to you" - addresses viewer directly; teal bold caption 'you're not lost' lower centre (big, soft glow) on him.
+- 18:16-18:18 b-roll man from behind in subway with train passing (red blur), quote "You just can't see around the corner yet".
+- 18:19-18:23 presenter close; "Go find it."
+## Lesson 8 While we're here (18:24-21:05)
+- 18:24-18:32 black hoodie bridge; 18:33-18:35 card orange "8" + "WHILE WE'RE" black + "HERE" black on yellow pill; collage bg of vintage family photos.
+- 18:36-18:38 older clip (grey quarter-zip) hand on chin thinking (acts 'quip I heard'), soft light-leak flash.
+- 18:39-18:48 silhouette illustration: seeker standing, wise man sitting on rock, big white spotlight circle behind (parable = graphic, timeless). Holds 10 s as the parable is told.
+- 18:49 side close "neither." (punchline delivered with shrug face), 18:50-18:53 front "What matters is the person you travel with".
+- 18:54-19:08 VINTAGE HOME MOVIE FOOTAGE (Super 8 / 16mm with film frame borders, sprocket edges, colour fade): 1940s cars, VW beetle, waving from car window, woman in glasses smiling, B&W dinner party; modern dinner party; wedding photos (vintage B&W couple + modern couple side by side); man with baby. Real life montage for 'followed hundreds of people across their entire adult life'. 1 s per shot, cut on each listed word (careers, health, marriages, failures, successes).
+- 19:09-19:14 presenter front + side; 19:15-19:18 B&W child on father's shoulders by car, vintage colour child on dad's shoulders outside house; 19:19-19:22 graduation hug (cap & gown, diploma) ; 19:23-19:26 young couple photo booth red curtain, old couple same red curtain -> 19:33-19:34 old couple with granddaughter (same set) = life stages.
+- 19:27-19:32 presenter (19:31-19:32 CLOSE-UP on "quality of our relationships").
+- 19:35 hand caressing hair close (tender), 19:36-19:37 vintage beach run family, 19:38 old man in sunglasses on boat smiling, 19:39-19:40 grandparents with baby on porch, 19:41-19:42 friends in hallway celebrating, 19:43-19:44 vintage dog running on path.
+- 19:45-19:46 hand stroking a dog's fur close; 19:47-19:48 couple laughing at outdoor dinner table; 19:49-19:51 couple dancing on a city street at night (Broadway/show together); 19:52-19:54 vintage B&W couple running in a field and embracing (long walks); 19:55 feet splashing water dock; 19:56 vintage child swimming; 19:57-19:59 three kids laughing in the sea (camera at water level); 20:00-20:02 vertical phone-video of friends at night, pillarboxed (authentic memory = 'moment that becomes a story'); 20:03-20:04 close hug at night; 20:05-20:07 person walking away alone across a night street (wistful 'all you're going to remember later').
+- 20:08-20:20 presenter (grey quarter-zip) front wide; the film poster for Arrival appears as a small framed card top-left, slides in on 'Arrival' (20:13) and stays to 20:22 - small, tasteful reference graphic, not full-screen.
+- 20:21-21:00 single front wide take with tiny push-in (20:56-21:00 CLOSE-UP for the last line "Using what you have to build a life that matters to you"), no b-roll, no text for 40 s. Hands open/close, touches chin while thinking 'Our time here is brief'.
+- 20:48-21:07 YouTube end-screen elements (video thumbnail bottom-left, round channel avatar bottom-right) overlay the last ~20 s while he keeps talking - NO dedicated end card; video ends on him.
+- 21:01-21:07 wide: "Thank you, and I love you." soft smile, then a held beat (hands together) before cut. Creator video length per player bar = 19:04.
+- 21:08-21:20 post-roll AD (ToonBee) - exclude ('Thanks for watching' audio belongs to the ad).

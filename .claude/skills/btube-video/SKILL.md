@@ -11,6 +11,7 @@ Read these before starting. They are short and they are the style law:
 - `CLAUDE.md`, `VOICE_DEFAULTS.md`: voice settings and clean-up.
 - `monk1/MAIN_MONK_DNA.md`: colours, presenter look, graphics system.
 - `monk1/MONK1_DELIVERY.md`: how he talks. Use it when reviewing the shot split.
+- `monk2/MONK2_DNA.md`: the production DNA from the owner's "Monk 2" reference. Use §3 to shape or review the script (hook = arc → promise → benefits → map; lesson loop), §4 for the angle of each sentence type (questions on SIDE, answers on FRONT, admissions on close-up), §5 for pacing, chapter cards and badges, quote/statement cards, music swells and silences, and §7 as the master prompt. It adds to the locked DNA below; §8 lists the differences (the locked items win).
 - `references/pipeline.md` (this skill): exact commands, file formats and timings for each stage.
 - `references/editing_rules.md` (this skill): what the owner corrected before, and the QA pass.
 
