@@ -77,11 +77,11 @@ def W(n, word, nth=1, f=0.3):   # word time, or a fraction into the shot if Whis
     except KeyError: MISS.append((n, word)); return a0(n) + f * (a1(n) - a0(n))
 D = lambda n: a1(n) - a0(n)
 P4 = ['PRICE', 'PLACE', 'PAYCHECK', 'PEOPLE']
-def fourp(n, k, a, b, extra=()):   # Four P's list, item k active (0 = all lit in turn)
+def fourp(n, k, a, b, extra=(), times=None):   # Four P's list, item k active (0 = all lit in turn)
     rows = []
     for i, L in enumerate(P4):
         on = k == 0 or i + 1 == k
-        rows.append(dict(s=L, at=round(a + 0.1 * i if k else a, 2), color=GOLD if on else 'rgba(255,255,255,0.25)', ncolor='#111111' if on else WHITE,
+        rows.append(dict(s=L, at=round(times[i] if times else (a + 0.1 * i if k else a), 2), color=GOLD if on else 'rgba(255,255,255,0.25)', ncolor='#111111' if on else WHITE,
                          tcolor=WHITE if on else 'rgba(255,255,255,0.4)'))
     return card([T("THE FOUR P'S", a, 960, 210, 46, color=DIM), dict(type='rows', rows=rows, x=700, y=380, gap=150, w=600, size=80, num=True), *extra], a, b)
 def house(x, y, s, at, color=WHITE): return dict(type='icons', at=round(at, 2), active=0, items=[dict(icon='house', label='', tint='red')], showAll=False) if False else \
@@ -92,14 +92,14 @@ def ICONS(items, k, at, until=None): return dict(type='icons', at=round(at, 2), 
 vc(1, [ICONS([dict(icon='house', label='RICH', tint='red'), dict(icon='house', label='FREEDOM', tint='gold')], 0, a0(1), W(1, 'same', 1)),
        T('SAME STREET', W(1, 'street'), 960, 300, 70, fam=POP), T('SAME SALARY', W(1, 'salary'), 960, 520, 70, fam=POP), T('SAME SAVINGS', W(1, 'savings'), 960, 740, 70, fam=POP, color=GOLD)])
 vc(2, [dict(type='span', at=a0(2), x=300, y=420, w=1320, h=80, a0=45, a1=70, ticks=[],
-            bars=[dict(**{'from': 45}, to=54, color=GOLD, at=round(a0(2) + 0.2, 2), dur=1.0, label='STOPS AT 54', lcolor=GOLD)]),
+            bars=[dict(**{'from': 45}, to=54, color=GOLD, at=round(W(2, '54') - 0.15, 2), dur=1.0, label='STOPS AT 54', lcolor=GOLD)]),
        dict(type='span', at=a0(2), x=300, y=580, w=1320, h=80, a0=45, a1=70, ticks=[45, 50, 55, 60, 65, 70],
             bars=[dict(**{'from': 45}, to=67, color=RED, at=round(W(2, 'other'), 2), dur=1.2, label='67', lcolor=WHITE)]),
        T('ONE STOPS WORKING AT…', a0(2), 960, 330, 46, color=DIM)])
 # ---------- STORY
 vc(16, [T('NO THEORY', a0(16), 960, 300, 46, color=DIM), T('REAL PRICES', W(16, 'real'), 960, 500, 110, fam=POP), T('+', W(16, 'simple') - 0.2, 960, 640, 90, color=DIM),
         T('SIMPLE MATH', W(16, 'simple'), 960, 800, 110, fam=POP, color=GOLD)])
-fourp(17, 0, a0(17), a1(17))
+fourp(17, 0, a0(17), a1(17), times=[W(17, 'price') - 0.1, W(17, 'place') - 0.1, W(17, 'paycheck') - 0.1, W(17, 'people') - 0.1])
 # ---------- PRICE
 c19 = a0(19)
 vc(19, [dict(type='charcard', at=W(19, 'two') - 0.1, x=560, y=520, w=720, h=440, color=RED, name='Rich', lines=[dict(s='45 · married', at=W(19, 'both'), dy=230), dict(s='outside Boston', at=W(19, 'boston'), dy=320, color=DIM)]),
@@ -137,7 +137,8 @@ receipt(42, 'irs701', k42, a1(42), 'IRS Topic 701 · Sale of your home · own an
 vc(43, [dict(type='rows', x=400, y=400, gap=200, w=1120, size=72, rule=True, rows=[dict(s='Single', v='$250,000', at=a0(43), vcolor=WHITE), dict(s='Married', v='$500,000', at=a0(43) + 0.3, vcolor=WHITE)]),
         GT("Freedom keeps all of it", W(43, 'keeps'), 960, 820, 66)])
 # ---------- PLACE
-vc(49, [T('SAME $1', a0(49), 960, 220, 50, color=DIM), T('Boston', W(49, 'weak'), 560, 820, 56, color=DIM), T('Somewhere else', W(49, 'strong'), 1360, 820, 56, color=WHITE),
+vc(49, [T('SAME $1', a0(49), 960, 220, 50, color=DIM), T('$1', W(49, 'money') - 0.1, 960, 640, 260, fam=POP, color=GOLD, until=W(49, 'weak') - 0.3),
+        T('not the same power everywhere', W(49, 'power') - 0.1, 960, 820, 54, until=W(49, 'weak') - 0.3), T('Boston', W(49, 'weak'), 560, 820, 56, color=DIM), T('Somewhere else', W(49, 'strong'), 1360, 820, 56, color=WHITE),
         T('$', W(49, 'weak'), 560, 620, 160, fam=POP, color='rgba(255,255,255,0.5)'), T('WEAK', W(49, 'weak') + 0.2, 560, 700, 40, color=RED),
         T('$', W(49, 'strong'), 1360, 680, 380, fam=POP, color=GOLD), T('STRONG', W(49, 'strong') + 0.2, 1360, 760, 40, color=GREENL)])
 vc(51, [T('OPTION 1 · STAY IN THE US', a0(51), 960, 260, 46, color=DIM),
@@ -157,15 +158,15 @@ vc(58, [T('THE $4,000 A MONTH', a0(58), 960, 300, 46, color=DIM),
         dict(type='split', at=a0(58), x=260, y=430, w=1400, h=190, fs=56, total=4000, segs=[dict(v=800, color=RED, label='$800', sub='taxes · insurance · repairs', at=W(58, 'eight', 1, 0.15)), dict(v=3200, color='rgba(255,255,255,0.28)', label='$3,200', sub='the rest of life', at=W(58, 'eight', 1, 0.15) + 0.5)]),
         T('Paid off is not free', a1(58) - 2.5, 960, 860, 56)])
 vc(60, [T('SAVED EVERY MONTH', a0(60), 960, 300, 46, color=DIM),
-        dict(type='split', at=a0(60), x=260, y=430, w=1400, h=190, fs=60, total=3000, segs=[dict(v=2200, color=GOLD, tcolor='#111111', label='$2,200', sub='the house', at=W(60, 'two', 1, 0.55)), dict(v=800, color=GREEN, label='$800', sub='everything else', at=W(60, 'two', 1, 0.55) + 0.5)]), GT('$3,000 a month', a1(60) - 2.2, 960, 830, 70)])
+        dict(type='split', at=a0(60), x=260, y=430, w=1400, h=190, fs=60, total=3000, segs=[dict(v=2200, color=GOLD, tcolor='#111111', label='$2,200', sub='the house', at=W(60, '$2') - 0.1), dict(v=800, color=GREEN, label='$800', sub='everything else', at=W(60, '$2') + 0.6)]), GT('$3,000 a month', W(60, '$3') - 0.1, 960, 830, 70)])
 vc(64, [T('COST OF LIVING · PORTUGAL vs US', a0(64), 960, 260, 46, color=DIM), BIG('−31%', W(64, 'thirty', 1, 0.4), 600, 230, GREENL), T('including rent', W(64, 'including'), 960, 780, 56),
         SRC('Numbeo · Cost of living, Portugal vs United States', a0(64) + 0.3)])
 vc(65, hbars([dict(label='US city', at=a0(65), segs=[dict(v=5000, color=RED)], valueStr='$5,000 / mo'),
-              dict(label='Portugal', at=W(65, 'three', 1, 0.7), segs=[dict(v=3450, color=GREEN)], valueStr='$3,450 / mo', vcolor=GOLD)], 5000, 430, 260, 'THE SAME LIFE', a0(65)))
+              dict(label='Portugal', at=W(65, '$3450') - 0.15, segs=[dict(v=3450, color=GREEN)], valueStr='$3,450 / mo', vcolor=GOLD)], 5000, 430, 260, 'THE SAME LIFE', a0(65)))
 c = a0(67) + 0.4
 vc(67, [T('PORTUGAL · HE RENTS', a0(67), 1320, 300, 46, color=DIM),
-        calc(620, 540, typed('457000', c, c + 0.6) + [(W(67, 'twenty', 1, 0.4) - 0.2, '−')] + typed('20000', W(67, 'twenty', 1, 0.4), W(67, 'twenty', 1, 0.4) + 0.5) + [(W(67, 'four', 1, 0.75) - 0.2, '=')], a0(67), 0.95, GOLD),
-        T('− the move', W(67, 'twenty', 1, 0.4), 1320, 480, 56, color=RED), T('$437,000 invested', W(67, 'four', 1, 0.75), 1320, 640, 66, color=GOLD)])
+        calc(620, 540, typed('457000', c, c + 0.6) + [(W(67, 'twenty', 1, 0.4) - 0.2, '−')] + typed('20000', W(67, 'twenty', 1, 0.4), W(67, 'twenty', 1, 0.4) + 0.5) + [(W(67, '$437') - 0.3, '=')], a0(67), 0.95, GOLD),
+        T('− the move', W(67, 'twenty', 1, 0.4), 1320, 480, 56, color=RED), T('$437,000 invested', W(67, '$437') - 0.1, 1320, 640, 66, color=GOLD)])
 vc(68, [T('$437,000', a0(68), 560, 500, 110, fam=POP), T('+', a0(68) + 0.3, 960, 500, 100, color=DIM), T('$400,000', a0(68) + 0.4, 1360, 500, 110, fam=POP),
         NUM(W(68, 'eight', 1, 0.6), 837000, y=800, size=170, color=GOLD, dur=0.9)])
 vc(71, [dict(type='clipboard', at=a0(71), x=560, y=110, w=800, h=880, title='LIVE THERE 2–3 MONTHS', gap=140,
@@ -174,9 +175,9 @@ vc(71, [dict(type='clipboard', at=a0(71), x=560, y=110, w=800, h=880, title='LIV
 vc(75, [T('MORNINGSTAR RESEARCH', a0(75), 960, 330, 46, color=DIM), T('How much can a retiree', W(75, 'retiree') - 0.4, 960, 520, 80, fam=POP),
         T('safely take out?', W(75, 'safely'), 960, 640, 80, fam=POP, color=GOLD)])
 vc(76, [T('MORNINGSTAR · 2026', a0(76), 960, 260, 46, color=DIM), T('safe starting withdrawal, money lasting 35 years', a0(76) + 0.3, 960, 360, 46),
-        NUM(W(76, 'three', 1, 0.7), 3.5, y=650, size=260, color=GOLD, dur=0.7, fmt='plain', suffix='%', dec=1), T('a year', W(76, 'year', 1, 0.95), 960, 790, 56),
+        NUM(W(76, '.5') - 0.35, 3.5, y=650, size=260, color=GOLD, dur=0.7, fmt='plain', suffix='%', dec=1), T('a year', W(76, 'year', 2) - 0.05, 960, 790, 56),
         SRC("Morningstar · The State of Retirement Income, 2026", a0(76) + 0.3)])
-vc(78, hbars([dict(label='3.5% of $837,000', at=a0(78), segs=[dict(v=2400, color=GREEN)], valueStr='$2,400 / mo'),
+vc(78, hbars([dict(label='3.5% of $837,000', at=W(78, '$2400') - 0.15, segs=[dict(v=2400, color=GREEN)], valueStr='$2,400 / mo'),
               dict(label='Life in Portugal', at=W(78, 'costs'), segs=[dict(v=3450, color=RED)], valueStr='$3,450 / mo')], 3450, 430, 260, 'FREEDOM IN PORTUGAL', a0(78)))
 vc(79, [T('SHORT EACH MONTH', a0(79), 960, 330, 46, color=DIM), BIG('−$1,000', a0(79) + 0.1, 600, 200, RED), T('not fully retired', W(79, 'retired', 1, 0.7), 960, 780, 60)])
 vc(84, [T('LEFT OVER EVERY MONTH', a0(84), 960, 330, 46, color=DIM), T('$1,000', a0(84) + 0.1, 600, 600, 140, fam=POP, color=DIM, strike=W(84, 'today')), T('→', W(84, 'today'), 960, 600, 110),
@@ -203,7 +204,8 @@ vc(95, [T("FREEDOM'S $4,000 A MONTH", a0(95), 960, 300, 46, color=DIM),
         dict(type='split', at=a0(95), x=260, y=430, w=1400, h=190, fs=52, total=4000, segs=[dict(v=800, color='rgba(255,255,255,0.28)', label='$800', sub='house', at=a0(95)),
              dict(v=900, color=RED, label='health?', sub='coverage', at=W(95, 'fit', 1, 0.2)), dict(v=2300, color='rgba(255,255,255,0.18)', label='', sub='the rest', at=W(95, 'fit', 1, 0.2) + 0.3)]),
         T('Get a real quote first', W(95, 'longer', 1, 0.8), 960, 860, 56)])
-vc(97, [T('RISK 2 OF 3', a0(97), 960, 150, 46, color=DIM), ICONS(RK, 1, a0(97)), T('Before 59½: usually a 10% penalty', W(97, 'penalty', 1, 0.85), 960, 960, 50, color=GOLD)])
+vc(97, [T('RISK 2 OF 3', a0(97), 960, 150, 46, color=DIM), ICONS(RK, 1, a0(97)), T('Savings inside a retirement account', W(97, 'retirement') - 0.1, 960, 870, 50),
+        T('Before 59½: usually a 10% penalty', W(97, 'before') - 0.1, 960, 960, 50, color=GOLD)])
 r0, r1 = W(99, 'rule', 1, 0.4) - 0.3, W(99, 'roth', 1, 0.6) - 0.3
 card([dict(type='clipboard', at=a0(99), x=560, y=110, w=800, h=880, title='LEGAL WAYS IN EARLY', lines=[dict(s='Some of it, early', at=a0(99) + 0.3)])], a0(99), r0)
 receipt(99, 'irs72t', r0, r1, 'IRS · Exceptions to tax on early distributions · separation from service at 55')
@@ -218,16 +220,14 @@ vc(103, [T('CASH CUSHION', a0(103), 960, 300, 60, fam=POP), dict(type='squares',
          T('6 months, at least', W(103, 'six', 1, 0.4) + 0.4, 960, 760, 60), T("so one bad year doesn't decide for you", W(103, 'bad', 1, 0.8), 960, 880, 46, color=DIM)])
 # ---------- PEOPLE
 TUE = 'Describe a normal Tuesday'
-vc(118, [dict(type='clipboard', at=a0(118), x=560, y=110, w=800, h=880, title='BEFORE YOU MOVE',
-               lines=[dict(s=TUE, at=W(118, 'tuesday', 1, 0.5)), dict(s='Write it separately, compare', at=W(118, 'write', 1, 0.8))])])
-vc(119, [dict(type='clipboard', at=a0(119) - 0.0, x=560, y=110, w=800, h=880, title='BEFORE YOU MOVE',
-               lines=[dict(s=TUE, at=a0(119)), dict(s='Ask the kids what they\'d miss', at=W(119, 'ask', 1, 0.3))])])
-vc(120, [dict(type='clipboard', at=a0(120), x=560, y=110, w=800, h=880, title='BEFORE YOU MOVE',
-               lines=[dict(s=TUE, at=a0(120)), dict(s='Ask the kids what they\'d miss', at=a0(120)), dict(s='Flights home in the budget', at=W(120, 'flights', 1, 0.3))])])
+card([dict(type='clipboard', at=a0(118), x=560, y=110, w=800, h=880, title='BEFORE YOU MOVE', gap=116,
+             lines=[dict(s='Sit down together', at=W(118, 'sit') - 0.1), dict(s=TUE, at=W(118, 'describe') - 0.1),
+                    dict(s='Write it separately, compare', at=W(118, 'write') - 0.1), dict(s='Ask the kids what they\'d miss', at=W(119, 'ask') - 0.1),
+                    dict(s='Flights home in the budget', at=W(120, 'flights') - 0.1)])], a0(118), a1(120))
 vc(124, [dict(type='clipboard', at=a0(124), x=560, y=110, w=800, h=880, title='MY TUESDAY',
-               lines=[dict(s='Dinner with: ______', at=W(124, 'dinner', 1, 0.55)), dict(s='Call when sick: ______', at=W(124, 'sick', 1, 0.85))])])
+               lines=[dict(s='Dinner with: ______', at=W(124, 'dinner', 1, 0.55)), dict(s='Call when sick: ______', at=W(124, 'call') - 0.1)])])
 # ---------- CLOSE
-fourp(131, 0, a0(131), a1(131))
+fourp(131, 0, a0(131), a1(131), times=[W(131, 'price') - 0.1, W(131, 'place') - 0.1, W(131, 'paycheck') - 0.1, W(131, 'people') - 0.1])
 c = a0(133) + 0.2
 vc(133, [T('YOUR NUMBER, TONIGHT', a0(133), 960, 200, 46, color=DIM),
          dict(type='rows', x=460, y=380, gap=150, w=1000, size=66, rule=True, rows=[dict(s='What your home would sell for', at=a0(133) - 0.0, v=''), dict(s='− what you owe', at=W(133, 'owe', 1, 0.2), tcolor=RED),
