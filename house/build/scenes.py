@@ -185,7 +185,7 @@ vc(76, [T('MORNINGSTAR · 2026', a0(76), 960, 260, 46, color=DIM), T('safe start
         NUM(W(76, '.5') - 0.35, 3.5, y=650, size=260, color=GOLD, dur=0.7, fmt='plain', suffix='%', dec=1), T('a year', W(76, 'year', 2) - 0.05, 960, 790, 56),
         SRC("Morningstar · The State of Retirement Income, 2026", a0(76) + 0.3)])
 vc(78, hbars([dict(label='3.5% of $837,000', at=W(78, '$2400') - 0.15, segs=[dict(v=2400, color=GREEN)], valueStr='$2,400 / mo'),
-              dict(label='Life in Portugal', at=W(78, 'costs'), segs=[dict(v=3450, color=RED)], valueStr='$3,450 / mo')], 3450, 430, 260, 'FREEDOM IN PORTUGAL', a0(78)))
+              dict(label='Life in Portugal', at=W(78, 'costs'), segs=[dict(v=3450, color=RED)], valueStr='$3,450 / mo')], 3450, 430, 260, 'FREEDOM IN PORTUGAL', a0(78)) + [T('3.5% × $837,000', W(78, '3') - 0.1, 960, 700, 90, fam=POP, color=GOLD, until=W(78, '$2400') - 0.2)])
 vc(79, [T('SHORT EACH MONTH', a0(79), 960, 330, 46, color=DIM), BIG('−$1,000', a0(79) + 0.1, 600, 200, RED), T('not fully retired', W(79, 'retired', 1, 0.7), 960, 780, 60)])
 vc(84, [T('LEFT OVER EVERY MONTH', a0(84), 960, 330, 46, color=DIM), T('$1,000', a0(84) + 0.1, 600, 600, 140, fam=POP, color=DIM, strike=W(84, 'today')), T('→', W(84, 'today'), 960, 600, 110),
         T('$4,000', W(84, 'today') + 0.1, 1320, 600, 140, fam=POP, color=GREENL), T('after taxes and insurance', W(84, 'after', 1, 0.7), 960, 800, 52, color=DIM)])
