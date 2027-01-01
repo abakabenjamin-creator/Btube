@@ -189,7 +189,7 @@ PH = f'file://{ROOT}/assets/people/'; images.append(PH + 'ronald_read_face.jpg')
 card([dict(type='photo', fit='full', cx=960, src=PH + 'ronald_read_face.jpg', at=a0(109), x=0, y=0, w=1920, h=1080, dur=D(109), credit='Photo: estate of Ronald Read / AP'),
       dict(type='shade', at=a0(109)), dict(type='namepill', at=round(W(109, 'ronald') - 0.1, 2), x=90, y=930, name='Ronald Read', role='Brattleboro, Vermont', color=GOLD)], a0(109), a1(109), kind='receipt')
 caps(110, [('GAS STATION · 25 YEARS', 'gas', 0, WHITE), ('JANITOR · 17 MORE', 'janitor', 0, WHITE)])
-caps(111, [('RONALD READ · DROVE A USED CAR', 'used', 0, WHITE), ('COAT HELD WITH SAFETY PINS', 'safety', 0, GOLD)])
+caps(111, [('RONALD READ · DROVE A USED CAR', 'used', 0, WHITE), ('COAT HELD WITH SAFETY PINS', 'held', 0, GOLD)])
 ov(a0(111), W(111, 'held') - 0.05, [T('Photo: Kristopher Radder / Brattleboro Reformer via AP, 2011', a0(111), 1880, 1060, 20, align='right', weight=600, color='rgba(255,255,255,0.7)')])
 vc(114, [T('HE DIED IN', a0(114), 960, 320, 46, color=DIM), BIG('2014', W(114, 'two', 1, 0.3) - 0.1, 560, 200), T('at 92', W(114, 'ninety', 1, 0.75) - 0.1, 960, 720, 80, fam=POP)])
 vc(115, [T('THEN PEOPLE FOUND OUT', a0(115), 960, 300, 46, color=DIM), NUM(W(115, 'eight', 1, 0.5) - 0.3, 8000000, y=600, size=200, frm=0, dur=1.2, fmt='money', color=GOLD),
@@ -220,7 +220,7 @@ caps(160, [('KEROSENE', 'kerosene', 0, WHITE)])
 cap(161, '"THE KEROSENE SELLER IS HERE"', W(161, 'shouting', 1, 0.6) - 0.1, a1(161) - 0.05, 930, 60)
 MOM = [('M', 'Model it', 167, 'model'), ('O', 'Open the door', 168, 'open'), ('M', 'More than once', 169, 'more')]
 acro(167, 169, "MOM", MOM)
-caps(170, [('LET THEM HOLD THE PEN', 'hold', 0, GOLD)])
+caps(170, [('LET THEM SEE YOU PAY A BILL', 'pay', 0, WHITE), ('LET THEM HOLD THE PEN', 'let', 2, GOLD)])
 # ======================= CLOSE
 vc(174, split2(174, a0(174), '$1,000,000', '1¢', '', 'that penny'))
 # ======================= SIDE view: his words rise beside him (locked DNA); badges; bell; disclaimer; end card
