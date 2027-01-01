@@ -5,8 +5,15 @@ END=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work/base.mp4)
 for i in $(seq 0 $((N-1))); do
   T0=$(python3 -c "print(round($END*$i/$N*25)/25)"); T1=$(python3 -c "print(round($END*($i+1)/$N*25)/25)")
   bash build/comp4k.sh $i $T0 $T1 &
-done; wait
+done
+# end card (owner's Subscribe or Follow card), drawn natively at 4K on black after the last line
+EC=$(python3 -c "import json;e=json.load(open('build/scenes.json')).get('endcard');print(f\"{e['t0']} {e['t0']+e['dur']}\" if e else '')")
+if [ -n "$EC" ]; then set -- $EC; mkdir -p work/comp4k
+  ( SCALE=2 node build/render.js pipe $1 $2 25 2> work/comp4k/render_end.log | ffmpeg -v error -y -f lavfi -i color=black:s=3840x2160:r=25 -f image2pipe -framerate 25 -c:v png -i - \
+    -filter_complex "[0:v][1:v]overlay=0:0:format=auto:shortest=1,format=yuv420p[v]" -map "[v]" -r 25 -c:v libx264 -preset veryfast -crf 16 work/comp4k/part_end.mp4 ) & fi
+wait
 for i in $(seq 0 $((N-1))); do echo "file '$PWD/work/comp4k/part_$i.mp4'"; done > work/comp4k/list.txt
+[ -n "$EC" ] && echo "file '$PWD/work/comp4k/part_end.mp4'" >> work/comp4k/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i work/comp4k/list.txt -c copy work/comp4k/video.mp4
 M=$(ffmpeg -nostats -i work/mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p')
 get(){ echo "$M" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
