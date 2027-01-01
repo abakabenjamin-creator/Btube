@@ -880,26 +880,28 @@
   "c1": 317.16
  },
  {
-  "n": 81,
-  "sec": "2 EARLY",
-  "ang": "S",
-  "text": "Now, let me tell you about me and credit cards.",
-  "vis": "",
-  "t0": 317.88,
-  "t1": 320.44,
-  "c0": 317.16,
-  "c1": 321.08
- },
- {
   "n": 82,
   "sec": "3 SIDE",
   "ang": "VO",
   "text": "Number three: Pick your side.",
   "vis": "CHAPTER CARD 3 (red tile): \"PICK YOUR\" + \"SIDE\" pill; badge 3",
-  "t0": 321.72,
-  "t1": 323.18,
-  "c0": 321.08,
-  "c1": 323.71
+  "t0": 317.8,
+  "t1": 319.26,
+  "c0": 317.16,
+  "c1": 319.79,
+  "src": 321.08
+ },
+ {
+  "n": 81,
+  "sec": "3 SIDE",
+  "ang": "S",
+  "text": "Now, let me tell you about me and credit cards.",
+  "vis": "",
+  "t0": 320.51,
+  "t1": 323.07,
+  "c0": 319.79,
+  "c1": 323.71,
+  "src": 317.16
  },
  {
   "n": 83,

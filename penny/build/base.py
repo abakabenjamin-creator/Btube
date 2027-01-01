@@ -20,7 +20,7 @@ for o in SH:
         if o['ang'] == 'F' and b - a >= 6:
             nlong += 1; mv = 'in' if nlong % 2 else 'out'
         if o is SH[-1]: mv = 'close'
-        segs.append(dict(kind=o['ang'], t0=a, t1=b, move=mv))
+        segs.append(dict(kind=o['ang'], t0=a, t1=b, move=mv, src=o.get('src', a) - a))   # src: shot moved on the timeline, render read at its old time
 d = f'{ROOT}/work/base'; os.makedirs(d, exist_ok=True); lst = []
 enc = ['-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-an']
 LOOK = 'null'  # Main Monk look already in the footage;   # presenter: gentle contrast, keep skin natural
@@ -32,6 +32,8 @@ for i, s in enumerate(segs):
     if n <= 0: continue
     out = f'{d}/s{i:03d}.mp4'; lst.append(out); T0 = f0 / FPS; D = (f1 - f0) / FPS
     if os.environ.get('SKIP') and os.path.exists(out): continue
+    if os.environ.get('ONLY') and i not in map(int, os.environ['ONLY'].split(',')): continue   # re-make just these segments
+    if os.environ.get('ONLY'): print('seg', i, s['kind'], f0, f1)
     if s['kind'] == 'black':
         cmd = ['-f', 'lavfi', '-i', f'color=c=0x0A0A0A:s=1920x1080:r={FPS}']; vf = 'null'
     elif s['kind'] == 'broll':
@@ -51,8 +53,9 @@ for i, s in enumerate(segs):
         else: Z, cx, cy = None, 0, 0
         vf = (f"scale=w='2*trunc(960*{Z})':h='2*trunc(540*{Z})':eval=frame:flags=lanczos,"
               f"crop=1920:1080:'min(iw-1920\\,max(0\\,{cx}*{Z}-{cx}))':'min(ih-1080\\,max(0\\,{cy}*{Z}-{cy}))'," if Z else '') + LOOK
-        cmd = ['-ss', f'{T0:.3f}', '-i', src]
+        cmd = ['-ss', f"{T0 + s.get('src', 0):.3f}", '-i', src]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *cmd, '-vf', vf, '-frames:v', str(n), *enc, out], check=True)
+if os.environ.get('ONLY'): raise SystemExit
 open(f'{d}/list.txt', 'w').write(''.join(f"file '{x}'\n" for x in lst))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{d}/list.txt', '-c', 'copy', f'{ROOT}/work/base.mp4'], check=True)
 print(len(lst), 'segments', round(f_prev / FPS, 2), 's')
