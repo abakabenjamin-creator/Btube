@@ -12,20 +12,11 @@
 
 From scarcity to abundance.
 
-This is a community for people who want financial peace, the freedom to retire early, and the courage to build a business of their own.
+Simple, honest money lessons to help you find financial peace, retire early, and own yourself by building your own business.
 
-I grew up in Ghana, came to America, and learned about money the hard way. Here I share what I learned, simply and honestly:
+Subscribe and join the community.
 
-• Financial peace: get out of debt and stop living paycheck to paycheck
-• Retire early: save, invest, and let compound interest work for you
-• Own yourself: turn a business into your main work
-• Abundance mindset: make money decisions from vision, not fear
-
-No hype, no get-rich-quick. Just real lessons from real life.
-
-Subscribe and join the community. New videos are coming.
-
-Education and entertainment only. Not financial advice.
+Not financial advice.
 
 ## Keywords (Settings → Channel → Keywords)
 financial freedom, financial peace, abundance mindset, scarcity mindset, FIRE movement, retire early, compound interest, personal finance, investing for beginners, get out of debt, build a business, entrepreneurship, money mindset, wealth building, side hustle to business, Abaka Sika
